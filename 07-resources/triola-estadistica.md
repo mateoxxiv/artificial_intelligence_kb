@@ -8,7 +8,7 @@ domain: probability
 sources:
   - "Triola, Mario F. Estadística. 11ª edición (technology update). Pearson Educación, México, 2013. ISBN 978-607-32-1768-2."
 author: "Mario F. Triola"
-date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08)"
+date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09)"
 ---
 
 ## Summary
@@ -31,7 +31,7 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 | 6   | Normal Probability Distributions                         | [[normal-distribution]], [[probability-density-function]], [[uniform-distribution]], [[standard-normal-distribution]], [[critical-values-and-z-alpha]], [[cdf-and-quantiles]], [[normal-probabilities-via-standardization]], [[finding-values-from-normal-areas]], [[sampling-distribution]], [[unbiased-and-biased-estimators]], [[bias-correction]], [[central-limit-theorem]], [[standard-error-of-the-mean]], [[probabilities-for-sample-means]], [[normal-approximation-to-binomial]], [[continuity-correction]]                                                                                                                                                                                                                |
 | 7   | Estimates and Sample Sizes                               | [[point-estimate]], [[confidence-interval]], [[confidence-interval-for-proportion]], [[margin-of-error]], [[interpreting-confidence-intervals]], [[sample-size-for-proportion]], [[adjusted-wald-and-wilson-intervals]], [[estimating-from-published-interval]], [[confidence-interval-for-mean]], [[sample-size-for-mean]], [[estimating-sigma-for-sample-size]], [[chi-squared-distribution]], [[confidence-interval-for-variance]]                                                                                                                                                                                     |
 | 8   | Hypothesis Testing | [[null-and-alternative-hypotheses]], [[test-statistic]], [[critical-region-and-significance-level]], [[p-value]], [[one-tailed-vs-two-tailed-tests]], [[type-i-and-type-ii-errors]], [[statistical-power]], [[hypothesis-test-decision-methods]], [[concluding-hypothesis-tests-in-plain-language]], [[multiple-testing-problem]], [[one-proportion-z-test]], [[exact-binomial-test]], [[one-mean-z-test]], [[one-mean-t-test]], [[chi-squared-test-for-variance]] |
-| 9   | Inferences from Two Samples                              |                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 9   | Inferences from Two Samples | [[two-proportion-z-test]] |
 | 10  | Correlation and Regression                               |                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 11  | Multinomial Experiments and Contingency Tables           |                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 12  | Analysis of Variance (ANOVA)                             |                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -146,6 +146,9 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 - [[one-mean-z-test]] — §8-4: $z=(\bar x-\mu_0)/(\sigma/\sqrt n)$ with σ known, requirements and robustness, overloaded-boats example (z = 1.52, P = 0.0643, fail to reject) by all three methods, and why the CI *is* equivalent for means
 - [[one-mean-t-test]] — §8-5: $t=(\bar x-\mu_0)/(s/\sqrt n)$ with df = n − 1 when σ is unknown; why t (Z over √(χ²/k), independence needs normal data); boats t = 1.501 by all three methods; Table A-3 P-value ranges; WTC lead (n = 6) where the requirements fail
 - [[chi-squared-test-for-variance]] — §8-6: $\chi^2=(n-1)s^2/\sigma_0^2$ with df = n − 1; strict normality requirement (not robust); right-tailed Table A-4 lookups for left/right/two tails; pennies χ² = 18.483 < 23.269, P = 0.0069, 90% CI 0.01385–0.02050 g
+
+**Ch 9 — Inferences from Two Samples**
+- [[two-proportion-z-test]] — §9-2: pooled $ar p$ for testing $p_1=p_2$, separate $\hat p_i$ for the CI of $p_1-p_2$; why the CI is not equivalent, the CI-overlap trap; airbags z = −1.91, P = 0.0281, 90% CI −0.00323 to −0.000218
 
 *(remaining chapters to fill in as read — see [[probability-distributions]] for the overview note this book's Ch. 4-6 will extend)*
 
@@ -276,6 +279,7 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[one-mean-z-test]] — from Ch. 8, §8-4 (Ejemplos 1–3): requirements (SRS, σ known, normal or n > 30), derivation from Var(x̄) = σ²/n, boats example via P-value / critical value / 90% CI (165.8 < μ < 179.3), the 1 − 2α CI rule, and the rare-event rule
 - [[one-mean-t-test]] — from Ch. 8, §8-5 (Ejemplos 1–5): requirements and robustness, Z/√(V/k) derivation, t-distribution properties, boats (t = 1.501, crit 1.685, P = 0.0707, 90% CI 165.54–179.56), women t = 4.408 → P < 0.01, WTC lead failed-requirement case
 - [[chi-squared-test-for-variance]] — from Ch. 8, §8-6 (Ejemplos 1–3): requirements, the χ² pivot with σ0, Table A-4 column choice per tail, pennies example by all three methods, and a simulation showing ~27% false rejections for exponential data
+- [[two-proportion-z-test]] — from Ch. 9, §9-2 (Ejemplos 1–2): requirements, variance-of-a-difference derivation, pooled vs. separate SE table, airbags by P-value / critical value / 90% CI, the two warnings, Salk polio as an exercise
 
 ## Gaps — Notes Still to Create
 
