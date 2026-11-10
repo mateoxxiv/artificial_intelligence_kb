@@ -148,7 +148,7 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 - [[chi-squared-test-for-variance]] — §8-6: $\chi^2=(n-1)s^2/\sigma_0^2$ with df = n − 1; strict normality requirement (not robust); right-tailed Table A-4 lookups for left/right/two tails; pennies χ² = 18.483 < 23.269, P = 0.0069, 90% CI 0.01385–0.02050 g
 
 **Ch 9 — Inferences from Two Samples**
-- [[two-proportion-z-test]] — §9-2: pooled $ar p$ for testing $p_1=p_2$, separate $\hat p_i$ for the CI of $p_1-p_2$; why the CI is not equivalent, the CI-overlap trap; airbags z = −1.91, P = 0.0281, 90% CI −0.00323 to −0.000218
+- [[two-proportion-z-test]] — §9-2: pooled $\bar p$ for testing $p_1=p_2$, separate $\hat p_i$ for the CI of $p_1-p_2$; why the CI is not equivalent, the CI-overlap trap; airbags z = −1.91, P = 0.0281, 90% CI −0.00323 to −0.000218
 
 *(remaining chapters to fill in as read — see [[probability-distributions]] for the overview note this book's Ch. 4-6 will extend)*
 
