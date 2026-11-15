@@ -11,6 +11,7 @@ related:
   - "[[margin-of-error]]"
   - "[[normal-approximation-to-binomial]]"
   - "[[binomial-mean-and-variance]]"
+  - "[[variance-of-a-difference]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §9-2 (Ejemplos 1–2; Fundamentos)"
@@ -30,7 +31,7 @@ Two groups, two success rates. Is the gap between $\hat p_1$ and $\hat p_2$ real
 
 **Requirements** — (1) two **independent** simple random samples (not paired); (2) in each sample, at least 5 successes and at least 5 failures.
 
-**Derivation** — each $\hat p_i$ is approximately $N(p_i,\ p_iq_i/n_i)$ ([[normal-approximation-to-binomial]]). For independent variables the variances of a difference **add**:
+**Derivation** — each $\hat p_i$ is approximately $N(p_i,\ p_iq_i/n_i)$ ([[normal-approximation-to-binomial]]). For independent variables the variances of a difference **add** ([[variance-of-a-difference]]):
 $$\sigma^2_{\hat p_1 - \hat p_2} = \frac{p_1q_1}{n_1} + \frac{p_2q_2}{n_2}$$
 Under H0, $p_1 = p_2$, so replace both with $\bar p$ to get the test's standard error. For the interval, plug in $\hat p_1, \hat p_2$ and solve $|z| \le z_{\alpha/2}$ for $p_1 - p_2$:
 $$(\hat p_1 - \hat p_2) \pm E, \qquad E = z_{\alpha/2}\sqrt{\frac{\hat p_1\hat q_1}{n_1} + \frac{\hat p_2\hat q_2}{n_2}}$$
