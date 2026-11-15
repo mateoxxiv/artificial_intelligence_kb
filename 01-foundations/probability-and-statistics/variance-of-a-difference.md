@@ -13,7 +13,8 @@ related:
   - "[[binomial-mean-and-variance]]"
 domain: probability
 sources:
-  - "Triola, Estadística 11e, §9-3 (Fundamentos); also used in §9-2 (Fundamentos)"
+  - "Triola, Estadística 11e, §9-3 (Fundamentos); also used in §9-2 (Fundamentos) — independent case only (variances add); Triola does not give the covariance term"
+  - "Blitzstein, J. K. & Hwang, J. Introduction to Probability, 2nd ed., §7.3 (Covariance and correlation) — general rule Var(X ± Y) = Var X + Var Y ± 2 Cov(X, Y), independently sourced"
 ---
 
 > **TL;DR** — $\operatorname{Var}(X \pm Y) = \operatorname{Var}X + \operatorname{Var}Y \pm 2\operatorname{Cov}(X,Y)$: for independent variables the variances **add even when you subtract**, and the covariance term is the only thing that can shrink the noise of a difference.
