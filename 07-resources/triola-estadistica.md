@@ -8,7 +8,7 @@ domain: probability
 sources:
   - "Triola, Mario F. Estadística. 11ª edición (technology update). Pearson Educación, México, 2013. ISBN 978-607-32-1768-2."
 author: "Mario F. Triola"
-date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18)"
+date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21)"
 ---
 
 ## Summary
@@ -32,7 +32,7 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 | 7   | Estimates and Sample Sizes                               | [[point-estimate]], [[confidence-interval]], [[confidence-interval-for-proportion]], [[margin-of-error]], [[interpreting-confidence-intervals]], [[sample-size-for-proportion]], [[adjusted-wald-and-wilson-intervals]], [[estimating-from-published-interval]], [[confidence-interval-for-mean]], [[sample-size-for-mean]], [[estimating-sigma-for-sample-size]], [[chi-squared-distribution]], [[confidence-interval-for-variance]]                                                                                                                                                                                     |
 | 8   | Hypothesis Testing | [[null-and-alternative-hypotheses]], [[test-statistic]], [[critical-region-and-significance-level]], [[p-value]], [[one-tailed-vs-two-tailed-tests]], [[type-i-and-type-ii-errors]], [[statistical-power]], [[hypothesis-test-decision-methods]], [[concluding-hypothesis-tests-in-plain-language]], [[multiple-testing-problem]], [[one-proportion-z-test]], [[exact-binomial-test]], [[one-mean-z-test]], [[one-mean-t-test]], [[chi-squared-test-for-variance]] |
 | 9   | Inferences from Two Samples | [[two-proportion-z-test]], [[variance-of-a-difference]], [[independent-vs-dependent-samples]], [[two-mean-t-test]], [[welch-satterthwaite-degrees-of-freedom]], [[pooled-two-mean-t-test]], [[choosing-a-two-means-method]], [[f-distribution]], [[f-test-for-two-variances]], [[robust-tests-for-equal-variances]] |
-| 10  | Correlation and Regression                               |                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 10  | Correlation and Regression | [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]] |
 | 11  | Multinomial Experiments and Contingency Tables           |                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 12  | Analysis of Variance (ANOVA)                             |                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -150,16 +150,19 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 **Ch 9 — Inferences from Two Samples**
 - [[two-proportion-z-test]] — §9-2: pooled $\bar p$ for testing $p_1=p_2$, separate $\hat p_i$ for the CI of $p_1-p_2$; why the CI is not equivalent, the CI-overlap trap; airbags z = −1.91, P = 0.0281, 90% CI −0.00323 to −0.000218
 - [[variance-of-a-difference]] — §9-3 Fundamentos (independent case only; covariance term **independently sourced**): $\operatorname{Var}(X\pm Y)=\operatorname{Var}X+\operatorname{Var}Y\pm 2\operatorname{Cov}$; independent variances add even when subtracting, giving the SE of §9-2 and §9-3; the covariance term is why pairing (§9-4) works
-- [[independent-vs-dependent-samples]] — §9-3 Parte 1: dependent = each value has a specific partner (same subject, natural pair); croup 46/46 trap; same signal $ar d=ar y-ar x$, different SE via $-2s_{xy}$; weights t = 3.46 paired vs. 0.25 independent
+- [[independent-vs-dependent-samples]] — §9-3 Parte 1: dependent = each value has a specific partner (same subject, natural pair); croup 46/46 trap; same signal $\bar d=\bar y-\bar x$, different SE via $-2s_{xy}$; weights t = 3.46 paired vs. 0.25 independent
 - [[two-mean-t-test]] — §9-3 Parte 1: Welch (unpooled) t for $\mu_1-\mu_2$, separate $s_i^2/n_i$, df = min($n_1-1,n_2-1$) by hand vs. Formula 9-1 in software; test and CI equivalent; word counts t = −0.676, P = 0.4998, 95% CI −2141.9 to 1048.9
-- [[welch-satterthwaite-degrees-of-freedom]] — §9-3 Fórmula 9-1: ν from matching mean and variance of $A+B$ to a scaled χ²; $\min(n_1-1,n_2-1)\le
-u\le n_1+n_2-2$ (Cauchy–Schwarz); word counts ν = 364.26 vs. 185
+- [[welch-satterthwaite-degrees-of-freedom]] — §9-3 Fórmula 9-1: ν from matching mean and variance of $A+B$ to a scaled χ²; $\min(n_1-1,n_2-1)\le\nu\le n_1+n_2-2$ (Cauchy–Schwarz); word counts ν = 364.26 vs. 185
 - [[pooled-two-mean-t-test]] — §9-3 Parte 2: assume σ1 = σ2, pool $s_p^2$ as a df-weighted average, exact t with df $n_1+n_2-2$; Moser–Stevens: don't pre-test, default to Welch; fails when variances and sizes both differ (Type I 0.258 vs. 0.05)
 - [[choosing-a-two-means-method]] — §9-3 Figura 9-3: paired? → §9-4; σ's known → z (almost never); σ1 = σ2 by design → pooled; otherwise Welch (default); don't pre-test variances (two-step α 0.085 vs. Welch 0.052)
-- [[f-distribution]] — §9-5 Parte 1: ratio of two χ²/df, right-skewed, two df (order matters); reciprocal rule for left-tail values; $t^2=F_{1,
-u}$
+- [[f-distribution]] — §9-5 Parte 1: ratio of two χ²/df, right-skewed, two df (order matters); reciprocal rule for left-tail values; $t^2=F_{1,\nu}$
 - [[f-test-for-two-variances]] — §9-5 Parte 1: larger $s^2$ on top, right-tail Table A-5 (α/2 for two tails); strictly normal populations; quarters F = 1.9729 > 1.8907, P = 0.0368; Type I 0.27 on exponential data
-- [[robust-tests-for-equal-variances]] — §9-5 Parte 2: Levene–Brown–Forsythe (t test on $|x-	ilde x|$) and Count Five (≥ 5 extreme deviations); hold α on non-normal data at a small power cost
+- [[robust-tests-for-equal-variances]] — §9-5 Parte 2: Levene–Brown–Forsythe (t test on $|x-\tilde x|$) and Count Five (≥ 5 extreme deviations); hold α on non-normal data at a small power cost
+
+**Ch 10 — Correlation and Regression**
+- [[linear-correlation-coefficient]] — §10-2 Parte 1 y Fundamentos: $r=\sum z_xz_y/(n-1)$ as the average product of z-scores (four-quadrant picture); Formulas 10-1 and 10-2 are equal; $|r|\le1$ by Cauchy–Schwarz; properties (scale, symmetry, linear only, outliers); pizza vs. subway r = 0.988, $r^2$ = 0.976
+- [[correlation-hypothesis-test]] — §10-2 Parte 2: H0: ρ = 0, $t=r\sqrt{(n-2)/(1-r^2)}$ with df n − 2 under bivariate normality; Table A-6 as $r_c=t/\sqrt{t^2+n-2}$; pizza t = 12.692, P = 0.00022; paper vs. glass r = 0.117 < 0.254, P = 0.365
+- [[correlation-pitfalls]] — §10-2 Errores comunes: correlation ≠ causation (lurking variable), averages inflate r (ecological correlation, 0.4 → 0.7), nonlinear relations with r ≈ 0, one outlier flips the sign
 
 *(remaining chapters to fill in as read — see [[probability-distributions]] for the overview note this book's Ch. 4-6 will extend)*
 
@@ -300,6 +303,9 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[f-distribution]] — from Ch. 9, §9-5 (Figura 9-5, Ejercicio 23; derivation **independently sourced** from Casella & Berger): χ²-ratio definition, properties table, reciprocal and $t^2$ links with scipy checks; ANOVA/regression F and `f_classif` links
 - [[f-test-for-two-variances]] — from Ch. 9, §9-5 Parte 1 (Ejemplo 1, Ejercicio 24): requirements, larger-on-top convention and proof that it is an exact two-tailed test, CI for σ1²/σ2², quarters example, non-robustness simulation; pre-testing and Goldfeld–Quandt links
 - [[robust-tests-for-equal-variances]] — from Ch. 9, §9-5 Parte 2 (Ejercicios 21–22): Brown–Forsythe and Count Five procedures, size/power simulation vs. F, scipy `levene(center='median')` equivalence; skewed A/B metrics and seed-stability links
+- [[linear-correlation-coefficient]] — from Ch. 10, §10-2 Parte 1 y Fundamentos (Ejemplos 1–3, 6; Tablas 10-2 a 10-4): z-score quadrant intuition, equivalence of the four formulas for r, Cauchy–Schwarz bound (**independently sourced**), properties table incl. sign flip for negative rescaling, pizza example by both formulas, $r^2$ preview (proved in §10-4); correlation-matrix and cosine-similarity links
+- [[correlation-hypothesis-test]] — from Ch. 10, §10-2 Parte 2 (Ejemplos 4, 5, 7, 8): requirements incl. bivariate normality, t statistic with n − 2 df (slope-test link **independently sourced** from Casella & Berger), derivation of Table A-6 critical values, pizza and paper/glass by both methods, one-tailed variants; big-n significance and feature-screening multiple-testing links
+- [[correlation-pitfalls]] — from Ch. 10, §10-2 (Errores comunes; Figura 10-2d): causation/lurking variable, ecological correlation with group-mean derivation (Robinson 1950), nonlinearity (parabola r = 0), outlier flip (0.988 → −0.267), Duke teacher-evaluation box; shortcut-learning and aggregated-metric links
 
 ## Gaps — Notes Still to Create
 
@@ -318,7 +324,9 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - ✅ [[hypothesis-test-decision-methods]] — §8-2 written as ten atomic notes (see Permanent Notes Created); the planned umbrella slug is replaced by this one
 - ✅ [[confidence-interval]] / [[confidence-interval-for-mean]] / [[sample-size-for-mean]] — §7-2 and §7-3 estimation and sample size are written (proportion and known-σ mean)
 - [[t-interval-for-mean]] — §7-4: confidence intervals for μ when σ is unknown (t distribution, n-1 degrees of freedom); the natural next step after §7-3
-- [[correlation-and-regression]] — bridges directly to supervised ML's linear regression (T4)
+- ✅ §10-2 correlation written as [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]] (replaces the planned `correlation-and-regression` umbrella)
+- [[regression-line]] — §10-3: least-squares line $\hat y=b_0+b_1x$, $b_1=r\,s_y/s_x$; bridges directly to supervised ML's linear regression (T4)
+- [[coefficient-of-determination]] — §10-4: explained vs. unexplained variation, proof that $r^2$ = explained / total variation
 - [[analysis-of-variance]] — ANOVA, comparing more than two group means
 - [[sample-size-for-variance]] — §7-5: Table 7-2 for estimating σ² or σ to within a chosen percentage (Ejemplo 3: 95% confidence, 20% error for σ → n = 48); the complex-formula alternative is replaced by tables and software
 - [[chi-squared-and-contingency-tables]] — categorical-data inference
