@@ -164,6 +164,9 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 - [[correlation-hypothesis-test]] — §10-2 Parte 2: H0: ρ = 0, $t=r\sqrt{(n-2)/(1-r^2)}$ with df n − 2 under bivariate normality; Table A-6 as $r_c=t/\sqrt{t^2+n-2}$; pizza t = 12.692, P = 0.00022; paper vs. glass r = 0.117 < 0.254, P = 0.365
 - [[correlation-pitfalls]] — §10-2 Errores comunes: correlation ≠ causation (lurking variable), averages inflate r (ecological correlation, 0.4 → 0.7), nonlinear relations with r ≈ 0, one outlier flips the sign
 
+**Cross-chapter**
+- [[requirements-of-inference-procedures]] — Ch. 7–10: the requisitos of every CI and test side by side; proportions need np, nq ≥ 5, means are saved by the CLT, variances need strict normality because Var(s²) depends on kurtosis
+
 *(remaining chapters to fill in as read — see [[probability-distributions]] for the overview note this book's Ch. 4-6 will extend)*
 
 ---
@@ -306,6 +309,7 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[linear-correlation-coefficient]] — from Ch. 10, §10-2 Parte 1 y Fundamentos (Ejemplos 1–3, 6; Tablas 10-2 a 10-4): z-score quadrant intuition, equivalence of the four formulas for r, Cauchy–Schwarz bound (**independently sourced**), properties table incl. sign flip for negative rescaling, pizza example by both formulas, $r^2$ preview (proved in §10-4); correlation-matrix and cosine-similarity links
 - [[correlation-hypothesis-test]] — from Ch. 10, §10-2 Parte 2 (Ejemplos 4, 5, 7, 8): requirements incl. bivariate normality, t statistic with n − 2 df (slope-test link **independently sourced** from Casella & Berger), derivation of Table A-6 critical values, pizza and paper/glass by both methods, one-tailed variants; big-n significance and feature-screening multiple-testing links
 - [[correlation-pitfalls]] — from Ch. 10, §10-2 (Errores comunes; Figura 10-2d): causation/lurking variable, ecological correlation with group-mean derivation (Robinson 1950), nonlinearity (parabola r = 0), outlier flip (0.988 → −0.267), Duke teacher-evaluation box; shortcut-learning and aggregated-metric links
+- [[requirements-of-inference-procedures]] — synthesis of the Requisitos sections of Ch. 7–10: comparison table of 13 procedures, why np ≥ 5, CLT robustness for means, Var(s²) kurtosis formula for variance non-robustness, t vs. χ² Type I error simulation (0.071 vs. 0.298); paired-classifier, skewed A/B, and regression-diagnostics links
 
 ## Gaps — Notes Still to Create
 
