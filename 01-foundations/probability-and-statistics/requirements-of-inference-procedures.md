@@ -47,6 +47,7 @@ A test statistic is only useful if you know its distribution under H0. The requi
 | σ: [[chi-squared-test-for-variance]] | SRS | **strictly** normal, any n | **No** |
 | σ₁/σ₂: [[f-test-for-two-variances]] | 2 independent SRS | **both strictly** normal | **No** |
 | ρ: [[correlation-hypothesis-test]] | SRS of paired data | bivariate normal, linear, outliers checked | Moderately |
+| β₀, β₁: [[regression-requirements]] | SRS of paired data | for each x: normal y, equal SD, means on one line | Yes for normality and equal SD; no for linearity, independence |
 
 **Why proportions need np ≥ 5.** x is binomial. The z statistic treats it as normal, and that is only accurate when the distribution is not piled against 0 or n ([[normal-approximation-to-binomial]]). The test uses p₀ because the H0 distribution is the one being approximated.
 
