@@ -11,6 +11,7 @@ related:
   - "[[scatterplot]]"
   - "[[predicting-with-regression]]"
   - "[[exponent-log-root-properties]]"
+  - "[[statsmodels]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §10-6 Elaboración de modelos (modelos genéricos de la TI-83/84; reglas para un buen modelo; Ejemplos 1–2, Tabla 10-9; Gordon, 'Modeling the U.S. Population')"
@@ -28,15 +29,15 @@ A straight line is one lens. Some data curve, like population growing faster eac
 
 **Generic models (TI-83/84) and how each becomes linear regression:**
 
-| Model | Equation | Linearized form | Fit by |
-|---|---|---|---|
-| Linear | $y=a+bx$ | as is | [[regression-line]] |
-| Quadratic | $y=ax^2+bx+c$ | linear in $x$ and $x^2$ | [[multiple-regression]] with $x_1=x$, $x_2=x^2$ |
-| Logarithmic | $y=a+b\ln x$ | linear in $\ln x$ | regress y on $\ln x$ |
-| Exponential | $y=ab^x$ | $\ln y=\ln a+x\ln b$ | regress $\ln y$ on x |
-| Power | $y=ax^b$ | $\ln y=\ln a+b\ln x$ | regress $\ln y$ on $\ln x$ |
+| Model | Equation | Linearized form | Fit by | [[statsmodels]] formula |
+|---|---|---|---|---|
+| Linear | $y=a+bx$ | as is | [[regression-line]] | `y ~ x` |
+| Quadratic | $y=ax^2+bx+c$ | linear in $x$ and $x^2$ | [[multiple-regression]] with $x_1=x$, $x_2=x^2$ | `y ~ x + I(x**2)` |
+| Logarithmic | $y=a+b\ln x$ | linear in $\ln x$ | regress y on $\ln x$ | `y ~ np.log(x)` |
+| Exponential | $y=ab^x$ | $\ln y=\ln a+x\ln b$ | regress $\ln y$ on x | `np.log(y) ~ x` |
+| Power | $y=ax^b$ | $\ln y=\ln a+b\ln x$ | regress $\ln y$ on $\ln x$ | `np.log(y) ~ np.log(x)` |
 
-The log rules come from [[exponent-log-root-properties]]. "Linear regression" means linear **in the coefficients**, not in x. That is why curves fit the same machinery.
+The log rules come from [[exponent-log-root-properties]]. "Linear regression" means linear **in the coefficients**, not in x. That is why curves fit the same machinery. In `smf.ols`, `I()` is required, because `**` inside a formula means interaction power. For log-y models, back-transform: $a=e^{b_0}$, and predict with `np.exp(res.predict(new))`.
 
 **Triola's three rules:** (1) **look for a pattern** in the [[scatterplot]] that matches a generic shape; (2) **compare $R^2$**, ignoring small gaps like 0.984 vs. 0.989 (SSE is another criterion, Ej. 19); (3) **reflect**: predict past, future and missing values, and discard models that give unrealistic results.
 
