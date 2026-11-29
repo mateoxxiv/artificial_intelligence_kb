@@ -44,12 +44,14 @@ The log rules come from [[exponent-log-root-properties]]. "Linear regression" me
 
 **A trap Triola doesn't mention.** The TI fits exponential and power models on the **log scale**, so their $R^2$ measures the fit of $\ln y$, not y. Comparing that with the quadratic's $R^2$ isn't fair. Independently computed:
 
-| Model | $R^2$ on its fitting scale | $R^2$ on y | 2020 prediction |
-|---|---|---|---|
-| Linear | 0.925 | 0.925 | 264: below 2000's 281, absurd |
-| Quadratic | 0.9992 | 0.9992 | 336 |
-| Exponential | 0.963 (ln y) | 0.806 | 592: absurd |
-| Power | 0.976 (ln y) | 0.956 | 270: below 2000's 281, absurd |
+| Model | $R^2$ on its fitting scale | $R^2$ on y | SSE on y (lower = better) | 2020 prediction |
+|---|---|---|---|---|
+| Linear | 0.925 | 0.925 | 6,642 | 264: below 2000's 281, absurd |
+| Quadratic | 0.9992 | 0.9992 | **73** | 336 |
+| Exponential | 0.963 (ln y) | 0.806 | 17,087 | 592: absurd |
+| Power | 0.976 (ln y) | 0.956 | 3,880 | 270: below 2000's 281, absurd |
+
+**SSE, $\sum(y-\hat y)^2$, the lower the better (Ej. 19).** Compute it on the **original y** for every model, so all of them are measured in the same units, million². The data are the same for all models, so SST = 88,024 is shared, and ranking by SSE is the same as ranking by $R^2$ on y ($R^2=1-SSE/SST$). Neither one penalizes the quadratic's extra coefficient. For that, use $s_e=\sqrt{SSE/(n-p)}$ or [[adjusted-r-squared]].
 
 ```python
 import numpy as np; x = np.arange(1, 12); y = np.array([5, 10, 17, 31, 50, 76, 106, 132, 179, 227, 281])
