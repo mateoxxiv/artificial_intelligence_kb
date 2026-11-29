@@ -45,7 +45,19 @@ Fitting a line gives you $b_0$ and $b_1$. Then the real questions start: is the 
 | `get_prediction(new).summary_frame(alpha=0.05)` | `obs_ci_*` = [[prediction-interval]], `mean_ci_*` = CI for the mean |
 | `resid`, `fittedvalues`, `get_influence()` | [[residual-plot]], [[influential-points]] (Cook's distance) |
 
-**Models (all with the same formula syntax):** linear (`ols`, `wls`, `gls`, `glsar`, robust `rlm`, `quantreg`); GLMs (`glm` with a family, plus `logit` ([[logistic-regression]]), `probit`, `mnlogit`, `poisson` ([[poisson-distribution]]), `negativebinomial`); grouped data (`mixedlm`, `gee`); survival (`phreg`); smooth curves (`bs()` splines, `glmgam`). Curves that are linear in the coefficients use `I(x**2)` or `np.log(y)` inside `ols` ([[mathematical-modeling]]).
+**Models (all with the same formula syntax):** linear (`ols`, `wls`, `gls`, `glsar`, robust `rlm`, `quantreg`); GLMs (`glm` with a family, plus `logit` ([[logistic-regression]]), `probit`, `mnlogit`, `poisson` ([[poisson-distribution]]), `negativebinomial`); grouped data (`mixedlm`, `gee`); survival (`phreg`); smooth curves (`bs()` splines, `glmgam`).
+
+**Nonlinear curves with `ols`.** OLS only needs the model to be linear in the **coefficients**, so you can transform x or y inside the formula ([[mathematical-modeling]]):
+
+| Model | Formula | Back to y |
+|---|---|---|
+| Quadratic $y=c+bx+ax^2$ | `y ~ x + I(x**2)` | as is. `I()` is required: in a formula, `**` means interaction power |
+| Logarithmic $y=a+b\ln x$ | `y ~ np.log(x)` | as is |
+| Exponential $y=ab^x$ | `np.log(y) ~ x` | $a=e^{b_0}$, $b=e^{b_1}$; predict with `np.exp(res.predict(new))` |
+| Power $y=ax^b$ | `np.log(y) ~ np.log(x)` | $a=e^{b_0}$, $b=b_1$ |
+| Unknown smooth shape | `y ~ bs(x, df=4)` | as is |
+
+For log-y models, `rsquared` and `ssr` are measured on ln y. To compare them with the other models, use SSE on y: `((df.y - np.exp(res.fittedvalues))**2).sum()`. Models that are nonlinear in the coefficients, such as logistic growth $K/(1+e^{-r(x-x_0)})$, need `scipy.optimize.curve_fit` instead.
 
 **Beyond regression (`statsmodels.stats`, `tsa`):** t and z tests (`weightstats`), [[confidence-interval-for-proportion|Wilson intervals]] (`proportion_confint`), power and sample size (`stats.power`), P-value corrections for the [[multiple-testing-problem]] (`multipletests`), heteroscedasticity tests (`het_breuschpagan`), VIF for multicollinearity, ANOVA tables (`anova_lm`), Q-Q plots (`sm.qqplot`), and time series (`ARIMA`).
 
