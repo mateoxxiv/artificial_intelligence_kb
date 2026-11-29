@@ -16,7 +16,7 @@ sources:
   - "Triola, Estadística 11e, §10-4 (Intervalos de predicción; Ejemplo 3; Ejercicio 26)"
 ---
 
-> **TL;DR** — A prediction interval $\hat y\pm E$ brackets an **individual** future y at $x_0$, with $E=t_{\alpha/2}\,s_e\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$. The "1" covers the new point's own scatter, and the last term makes the interval widen as $x_0$ moves away from $\bar x$.
+> **TL;DR** — A prediction interval $\hat y\pm E$ brackets an **individual** future y at $x_0$, with $E=t_{\alpha/2}\,s_e\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$, where $S_{xx}=\sum(x-\bar x)^2$ (Triola writes this term as $\frac{n(x_0-\bar x)^2}{n\sum x^2-(\sum x)^2}$). The "1" covers the new point's own scatter, and the last term makes the interval widen as $x_0$ moves away from $\bar x$.
 
 ---
 
