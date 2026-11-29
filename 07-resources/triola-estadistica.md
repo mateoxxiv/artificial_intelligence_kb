@@ -8,7 +8,7 @@ domain: probability
 sources:
   - "Triola, Mario F. Estadística. 11ª edición (technology update). Pearson Educación, México, 2013. ISBN 978-607-32-1768-2."
 author: "Mario F. Triola"
-date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21)"
+date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21; §10-3 added 2026-11-25; §10-4 added 2026-11-28)"
 ---
 
 ## Summary
@@ -32,7 +32,7 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 | 7   | Estimates and Sample Sizes                               | [[point-estimate]], [[confidence-interval]], [[confidence-interval-for-proportion]], [[margin-of-error]], [[interpreting-confidence-intervals]], [[sample-size-for-proportion]], [[adjusted-wald-and-wilson-intervals]], [[estimating-from-published-interval]], [[confidence-interval-for-mean]], [[sample-size-for-mean]], [[estimating-sigma-for-sample-size]], [[chi-squared-distribution]], [[confidence-interval-for-variance]]                                                                                                                                                                                     |
 | 8   | Hypothesis Testing | [[null-and-alternative-hypotheses]], [[test-statistic]], [[critical-region-and-significance-level]], [[p-value]], [[one-tailed-vs-two-tailed-tests]], [[type-i-and-type-ii-errors]], [[statistical-power]], [[hypothesis-test-decision-methods]], [[concluding-hypothesis-tests-in-plain-language]], [[multiple-testing-problem]], [[one-proportion-z-test]], [[exact-binomial-test]], [[one-mean-z-test]], [[one-mean-t-test]], [[chi-squared-test-for-variance]] |
 | 9   | Inferences from Two Samples | [[two-proportion-z-test]], [[variance-of-a-difference]], [[independent-vs-dependent-samples]], [[two-mean-t-test]], [[welch-satterthwaite-degrees-of-freedom]], [[pooled-two-mean-t-test]], [[choosing-a-two-means-method]], [[f-distribution]], [[f-test-for-two-variances]], [[robust-tests-for-equal-variances]] |
-| 10  | Correlation and Regression | [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]], [[regression-line]], [[regression-requirements]], [[predicting-with-regression]], [[influential-points]], [[residual-plot]] |
+| 10  | Correlation and Regression | [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]], [[regression-line]], [[regression-requirements]], [[predicting-with-regression]], [[influential-points]], [[residual-plot]], [[coefficient-of-determination]], [[standard-error-of-estimate]], [[prediction-interval]] |
 | 11  | Multinomial Experiments and Contingency Tables           |                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 12  | Analysis of Variance (ANOVA)                             |                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -168,6 +168,9 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 - [[predicting-with-regression]] — §10-3 Parte 1: Figure 10-5 strategy (good fit + significant r + no extrapolation → $\hat y$, else $\bar y$); pizza → \$2.16, World Series runs (r = −0.332, P = 0.520) → \$1.06
 - [[influential-points]] — §10-3 Parte 2: outlier vs. influential point, with/without test, leverage; adding (2.00, −20.00) flips the slope 0.945 → −4.05
 - [[residual-plot]] — §10-3 Parte 2: plot of $(x, y-\hat y)$; curve = nonlinearity, fan = unequal SD; pizza residuals widen even with r = 0.988
+- [[coefficient-of-determination]] — §10-4 Fórmula 10-5: total = explained + unexplained variation (cross term vanishes only for least squares); $r^2$ = explained / total; pizza $r^2$ = 0.976
+- [[standard-error-of-estimate]] — §10-4 Fórmula 10-6: $s_e=\sqrt{SSE/(n-2)}$, SD of points around the line; shortcut via $SSE=\sum ey$; n − 2 from two residual constraints; pizza $s_e$ = 0.123
+- [[prediction-interval]] — §10-4: $\hat y\pm t_{\alpha/2}s_e\sqrt{1+1/n+(x_0-\bar x)^2/S_{xx}}$ for one future y; PI vs. CI for the mean (Ej. 26); pizza at \$2.25 → (1.72, 2.60)
 
 **Cross-chapter**
 - [[requirements-of-inference-procedures]] — Ch. 7–10: the requisitos of every CI and test side by side; proportions need np, nq ≥ 5, means are saved by the CLT, variances need strict normality because Var(s²) depends on kurtosis
@@ -319,6 +322,9 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[predicting-with-regression]] — from Ch. 10, §10-3 (Figura 10-5, Ejemplo 4, Tabla 10-5): three-condition gate, $\bar y$ as the squared-error-optimal fallback, extrapolation; pizza \$2.16 vs. runs \$1.06 and Triola's quarter-multiple / time-trend caveats; mean baseline and OOD links
 - [[influential-points]] — from Ch. 10, §10-3 (Valores atípicos y puntos influyentes, Ejemplo 5): definitions, with/without test, leverage $h_i$ and Cook's distance (**independently sourced**, Montgomery et al.), slope 0.945 → −4.05; influence functions and robust-loss links
 - [[residual-plot]] — from Ch. 10, §10-3 (Gráficas residuales, Ejemplo 6): construction, proof that residuals are uncorrelated with x by construction, pattern table, pizza residuals widening; residuals-vs-fitted and segment error-analysis links
+- [[coefficient-of-determination]] — from Ch. 10, §10-4 (Figura 10-7, Fórmula 10-5, Ejemplo 1): per-point deviation split, proof that the cross term vanishes via the normal equations and that explained/total = $r^2$ (**independently derived**; Triola only states it), properties table; $R^2$ score (negative on test data), PCA explained variance, adjusted-$R^2$ links
+- [[standard-error-of-estimate]] — from Ch. 10, §10-4 (Fórmula 10-6, Ejemplo 2): derivation of the shortcut formula, n − 2 degrees of freedom and $E[SSE]=(n-2)\sigma^2$ (**independently sourced**), $s$ vs. $s_e$ table, coefficient-rounding sensitivity; RMSE, irreducible-noise and variance-head links
+- [[prediction-interval]] — from Ch. 10, §10-4 (Intervalos de predicción, Ejemplo 3, Ejercicio 26): derivation of the margin of error from $\operatorname{Var}(y_0-\hat y_0)$ (**independently derived**), Triola's form = $(x_0-\bar x)^2/S_{xx}$, PI (1.72, 2.60) vs. CI for the mean (1.88, 2.44); epistemic/aleatoric, conformal-prediction and leverage links
 - [[requirements-of-inference-procedures]] — synthesis of the Requisitos sections of Ch. 7–10: comparison table of 13 procedures, why np ≥ 5, CLT robustness for means, Var(s²) kurtosis formula for variance non-robustness, t vs. χ² Type I error simulation (0.071 vs. 0.298); paired-classifier, skewed A/B, and regression-diagnostics links
 
 ## Gaps — Notes Still to Create
@@ -340,7 +346,7 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[t-interval-for-mean]] — §7-4: confidence intervals for μ when σ is unknown (t distribution, n-1 degrees of freedom); the natural next step after §7-3
 - ✅ §10-2 correlation written as [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]] (replaces the planned `correlation-and-regression` umbrella)
 - ✅ §10-3 regression written as [[regression-line]], [[regression-requirements]], [[predicting-with-regression]], [[influential-points]], [[residual-plot]]
-- [[coefficient-of-determination]] — §10-4: explained vs. unexplained variation, proof that $r^2$ = explained / total variation
+- ✅ §10-4 variation and prediction intervals written as [[coefficient-of-determination]], [[standard-error-of-estimate]], [[prediction-interval]]
 - [[analysis-of-variance]] — ANOVA, comparing more than two group means
 - [[sample-size-for-variance]] — §7-5: Table 7-2 for estimating σ² or σ to within a chosen percentage (Ejemplo 3: 95% confidence, 20% error for σ → n = 48); the complex-formula alternative is replaced by tables and software
 - [[chi-squared-and-contingency-tables]] — categorical-data inference
