@@ -8,7 +8,7 @@ domain: probability
 sources:
   - "Triola, Mario F. Estadística. 11ª edición (technology update). Pearson Educación, México, 2013. ISBN 978-607-32-1768-2."
 author: "Mario F. Triola"
-date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21; §10-3 added 2026-11-25; §10-4 added 2026-11-28)"
+date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21; §10-3 added 2026-11-28; §10-4 added 2026-11-28)"
 ---
 
 ## Summary
