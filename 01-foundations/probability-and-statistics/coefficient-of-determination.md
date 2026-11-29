@@ -28,6 +28,8 @@ Before you know x, your best guess for every y is $\bar y$, and the error is the
 **One point (Figure 10-7).** For each $(x,y)$:
 $$\underbrace{(y-\bar y)}_{\text{total}}=\underbrace{(\hat y-\bar y)}_{\text{explained}}+\underbrace{(y-\hat y)}_{\text{unexplained (residual)}}$$
 
+**The three sums of squares.** Square each deviation and add over all n points: **SST** $=\sum(y-\bar y)^2$ (*total* sum of squares), **SSR** $=\sum(\hat y-\bar y)^2$ (*regression* sum of squares, the explained part), and **SSE** $=\sum(y-\hat y)^2$ (*error* sum of squares, the unexplained part, i.e. the squared residuals). Triola calls them total, explained and unexplained *variation*.
+
 **Summing squares (Formula 10-5).** Squaring both sides and summing *does not* follow from the per-point identity alone, as Triola points out. Expanding gives a cross term:
 $$\sum(y-\bar y)^2=\sum(\hat y-\bar y)^2+\sum(y-\hat y)^2+2\sum(\hat y-\bar y)(y-\hat y)$$
 The cross term vanishes for least squares. With $e=y-\hat y$ and $\hat y-\bar y=b_1(x-\bar x)$, it is $2b_1\sum(x-\bar x)e=2b_1(\sum xe-\bar x\sum e)=0$, because the normal equations force $\sum e=0$ and $\sum xe=0$ ([[regression-line]], [[residual-plot]]). For any other line the decomposition fails.
