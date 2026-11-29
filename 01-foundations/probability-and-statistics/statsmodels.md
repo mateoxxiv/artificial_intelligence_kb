@@ -14,6 +14,7 @@ related:
   - "[[mathematical-modeling]]"
   - "[[logistic-regression]]"
   - "[[supervised-learning-algorithms]]"
+  - "[[model-formula-syntax]]"
 domain: probability
 sources:
   - "https://www.statsmodels.org/stable/index.html"
@@ -31,7 +32,7 @@ Fitting a line gives you $b_0$ and $b_1$. Then the real questions start: is the 
 
 ## Mechanics
 
-**Two ways to fit.** The formula API, `smf.ols("y ~ x", df)`, adds the intercept and the [[dummy-variables-in-regression|dummies]] for you. The array API, `sm.OLS(y, sm.add_constant(X))`, needs `add_constant`: without it you fit a line through the origin.
+**Two ways to fit.** The formula API, `smf.ols("y ~ x", df)` ([[model-formula-syntax]]), adds the intercept and the [[dummy-variables-in-regression|dummies]] for you. The array API, `sm.OLS(y, sm.add_constant(X))`, needs `add_constant`: without it you fit a line through the origin.
 
 **The results object, mapped to Triola:**
 
