@@ -13,6 +13,7 @@ domain: ml
 sources:
   - "James, Witten, Hastie & Tibshirani. An Introduction to Statistical Learning, Ch. 4."
   - "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+  - "Triola, Estadística 11e, §10-5 Parte 2 (Regresión logística; Ejemplo 4)"
 ---
 
 > **TL;DR** — **Logistic regression** predicts a *probability* by fitting a straight line to the **[[odds|log-odds]]** and squashing it back to (0,1) with the sigmoid; despite the name it's a *classifier*, and its loss is exactly the [[bernoulli-distribution|Bernoulli]] likelihood.
@@ -36,6 +37,8 @@ p = \sigma(z) = \frac{1}{1+e^{-z}}$$
 - The **[[odds|logit]]** $\ln\frac{p}{1-p}$ turns a bounded probability into an unbounded quantity a line can safely predict.
 - The **sigmoid** $\sigma$ is its inverse, squashing $(-\infty,\infty)\to(0,1)$. At $z=0$, $p=0.5$ (odds 1:1) — the decision boundary.
 - Each coefficient $\beta_j$ is a **log-odds-ratio**: $e^{\beta_j}$ is the multiplicative change in odds per unit of $x_j$.
+
+**Worked example (Triola §10-5 Ej. 4, sex from body measurements, 1 = male):** $z=-41.8193+0.679195\,\text{height}-0.0106791\,\text{weight}+0.0375373\,\text{waist}-0.0606805\,\text{pulse}$. For 72 in, 200 lb, 90 cm and 85 bpm, $z=3.168$ and $p=0.960$, so probably male. For 60 in, 90 lb, 68 cm and 85 bpm, $p=0.00962$, so probably female. This is the case where the 0/1 dummy is the *response*, not a predictor ([[dummy-variables-in-regression]]).
 
 **Loss.** With label $y\in\{0,1\}$ and prediction $p$, the negative log-likelihood of one [[bernoulli-distribution|Bernoulli]] observation is **binary [[cross-entropy]]**:
 
