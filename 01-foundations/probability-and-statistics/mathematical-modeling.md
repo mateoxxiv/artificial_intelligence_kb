@@ -29,13 +29,13 @@ A straight line is one lens. Some data curve, like population growing faster eac
 
 **Generic models (TI-83/84) and how each becomes linear regression:**
 
-| Model | Equation | Linearized form | Fit by | [[statsmodels]] formula |
-|---|---|---|---|---|
-| Linear | $y=a+bx$ | as is | [[regression-line]] | `y ~ x` |
-| Quadratic | $y=ax^2+bx+c$ | linear in $x$ and $x^2$ | [[multiple-regression]] with $x_1=x$, $x_2=x^2$ | `y ~ x + I(x**2)` |
-| Logarithmic | $y=a+b\ln x$ | linear in $\ln x$ | regress y on $\ln x$ | `y ~ np.log(x)` |
-| Exponential | $y=ab^x$ | $\ln y=\ln a+x\ln b$ | regress $\ln y$ on x | `np.log(y) ~ x` |
-| Power | $y=ax^b$ | $\ln y=\ln a+b\ln x$ | regress $\ln y$ on $\ln x$ | `np.log(y) ~ np.log(x)` |
+| Model       | Equation      | Linearized form         | Fit by                                          | [[statsmodels]] formula |
+| ----------- | ------------- | ----------------------- | ----------------------------------------------- | ----------------------- |
+| Linear      | $y=a+bx$      | as is                   | [[regression-line]]                             | `y ~ x`                 |
+| Quadratic   | $y=ax^2+bx+c$ | linear in $x$ and $x^2$ | [[multiple-regression]] with $x_1=x$, $x_2=x^2$ | `y ~ x + I(x**2)`       |
+| Logarithmic | $y=a+b\ln x$  | linear in $\ln x$       | regress y on $\ln x$                            | `y ~ np.log(x)`         |
+| Exponential | $y=ab^x$      | $\ln y=\ln a+x\ln b$    | regress $\ln y$ on x                            | `np.log(y) ~ x`         |
+| Power       | $y=ax^b$      | $\ln y=\ln a+b\ln x$    | regress $\ln y$ on $\ln x$                      | `np.log(y) ~ np.log(x)` |
 
 The log rules come from [[exponent-log-root-properties]]. "Linear regression" means linear **in the coefficients**, not in x. That is why curves fit the same machinery. In `smf.ols`, `I()` is required, because `**` inside a formula means interaction power. For log-y models, back-transform: $a=e^{b_0}$, and predict with `np.exp(res.predict(new))`.
 
@@ -77,3 +77,5 @@ print(np.exp(b0), np.exp(b1))               # a = 5.24, b = 1.48 (48% growth per
 **Intermediate** — Show how $y=ab^x$ with $a=5.24$, $b=1.48$ implies a constant percentage growth per 20 years. Why does that overshoot after 1900?
 
 **Advanced** — Fit a cubic to Tabla 10-9. Its $R^2$ must be ≥ 0.9992. Why? Then argue from rule 3 why a higher-degree polynomial is usually *worse* for 2020.
+
+$$\hat y = e^{-1.8435 + 0.0577x} = e^{-1.8435}\cdot e^{0.0577x} = e^{-1.8435}\cdot\left(e^{0.0577}\right)^{x}$$
