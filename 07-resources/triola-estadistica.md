@@ -8,7 +8,7 @@ domain: probability
 sources:
   - "Triola, Mario F. Estadística. 11ª edición (technology update). Pearson Educación, México, 2013. ISBN 978-607-32-1768-2."
 author: "Mario F. Triola"
-date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21; §10-3 added 2026-11-28; §10-4 added 2026-11-28; §10-5 added 2026-11-29; §10-6 added 2026-11-29)"
+date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2026-10-28; §8-3 added 2026-11-03; §8-4 added 2026-11-05; §8-5 added 2026-11-07; §8-6 added 2026-11-08; §9-2 added 2026-11-09; §9-3 added 2026-11-15; §9-5 added 2026-11-18; §10-2 added 2026-11-21; §10-3 added 2026-11-28; §10-4 added 2026-11-28; §10-5 added 2026-11-29; §10-6 added 2026-11-29; §11-2 added 2026-12-01)"
 ---
 
 ## Summary
@@ -33,7 +33,7 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 | 8   | Hypothesis Testing | [[null-and-alternative-hypotheses]], [[test-statistic]], [[critical-region-and-significance-level]], [[p-value]], [[one-tailed-vs-two-tailed-tests]], [[type-i-and-type-ii-errors]], [[statistical-power]], [[hypothesis-test-decision-methods]], [[concluding-hypothesis-tests-in-plain-language]], [[multiple-testing-problem]], [[one-proportion-z-test]], [[exact-binomial-test]], [[one-mean-z-test]], [[one-mean-t-test]], [[chi-squared-test-for-variance]] |
 | 9   | Inferences from Two Samples | [[two-proportion-z-test]], [[variance-of-a-difference]], [[independent-vs-dependent-samples]], [[two-mean-t-test]], [[welch-satterthwaite-degrees-of-freedom]], [[pooled-two-mean-t-test]], [[choosing-a-two-means-method]], [[f-distribution]], [[f-test-for-two-variances]], [[robust-tests-for-equal-variances]] |
 | 10  | Correlation and Regression | [[linear-correlation-coefficient]], [[correlation-hypothesis-test]], [[correlation-pitfalls]], [[regression-line]], [[regression-requirements]], [[predicting-with-regression]], [[influential-points]], [[residual-plot]], [[coefficient-of-determination]], [[standard-error-of-estimate]], [[prediction-interval]], [[multiple-regression]], [[adjusted-r-squared]], [[choosing-the-best-regression-equation]], [[dummy-variables-in-regression]], [[logistic-regression]], [[mathematical-modeling]] |
-| 11  | Multinomial Experiments and Contingency Tables           |                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 11  | Multinomial Experiments and Contingency Tables | [[chi-squared-goodness-of-fit-test]] |
 | 12  | Analysis of Variance (ANOVA)                             |                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ---
@@ -177,6 +177,9 @@ date_read: "2026-08-02 (in progress; Ch. 7 added 2026-10-17; Ch. 8 §8-2 added 2
 - [[dummy-variables-in-regression]] — §10-5 Parte 2: a 0/1 predictor shifts parallel surfaces; $b$ = group gap with other x's fixed; son vs. daughter +4.15 in (62.8 vs. 67.0); a dummy *response* needs logistic regression
 - [[logistic-regression]] — §10-5 Parte 2 Ej. 4 (existing ML note, Triola example added): $\ln\frac{p}{1-p}$ linear in height, weight, waist, pulse; p = 0.960 vs. 0.00962
 - [[mathematical-modeling]] — §10-6: five generic models (linear, quadratic, log, exponential, power), each fitted by linear regression after a transform; three rules (pattern, $R^2$, reflect); US population quadratic $\hat y=2.77x^2-6.00x+10.01$, $R^2$ = 0.9992, 2020 → 337 M, 1492 → 671 M (absurd)
+
+**Ch 11 — Multinomial Experiments and Contingency Tables**
+- [[chi-squared-goodness-of-fit-test]] — §11-2: one-way table vs. a claimed distribution; $\chi^2=\sum(O-E)^2/E$, df = k − 1, always right-tailed; E = n/k or np, every E ≥ 5 (no rule for O); last digits of 80 weights, χ² = 11.25 < 16.919, P ≈ 0.259 → consistent with measured weights
 
 **Cross-chapter**
 - [[requirements-of-inference-procedures]] — Ch. 7–10: the requisitos of every CI and test side by side; proportions need np, nq ≥ 5, means are saved by the CLT, variances need strict normality because Var(s²) depends on kurtosis
@@ -338,6 +341,7 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - [[logistic-regression]] — Ch. 10, §10-5 Parte 2 (Regresión logística, Ejemplo 4) added as a worked example to the existing ISLR-sourced ML note; Triola gives no procedure, only the fitted model
 - [[mathematical-modeling]] — from Ch. 10, §10-6 (modelos genéricos, reglas, Ejemplos 1–2, Tabla 10-9, Gordon quote): linearizing transforms for every family (**independently derived**), the log-scale $R^2$ trap for exponential/power fits with a four-model comparison table (**independently computed**); feature-transform, same-scale scoring and time-series links
 - [[requirements-of-inference-procedures]] — synthesis of the Requisitos sections of Ch. 7–10: comparison table of 13 procedures, why np ≥ 5, CLT robustness for means, Var(s²) kurtosis formula for variance non-robustness, t vs. χ² Type I error simulation (0.071 vs. 0.298); paired-classifier, skewed A/B, and regression-diagnostics links
+- [[chi-squared-goodness-of-fit-test]] — from Ch. 11, §11-2 (Notación, Requisitos, Figura 11-2, Ejemplo 1, Tabla 11-2): E = n/k vs. np, the E ≥ 5 requirement, the k = 2 identity showing Pearson's sum equals z² (**independently derived**; Triola defers it), the last-digits test χ² = 11.25, P ≈ 0.259 (**independently computed**, because the pasted text was cut off); drift-monitoring, Poisson-fit and data-forensics links
 
 ## Gaps — Notes Still to Create
 
@@ -363,4 +367,5 @@ This book is the natural next input for [[probability-fundamentals|T3 (Probabili
 - ✅ §10-6 modeling written as [[mathematical-modeling]] — Ch. 10 complete
 - [[analysis-of-variance]] — ANOVA, comparing more than two group means
 - [[sample-size-for-variance]] — §7-5: Table 7-2 for estimating σ² or σ to within a chosen percentage (Ejemplo 3: 95% confidence, 20% error for σ → n = 48); the complex-formula alternative is replaced by tables and software
-- [[chi-squared-and-contingency-tables]] — categorical-data inference
+- ✅ §11-2 goodness of fit written as [[chi-squared-goodness-of-fit-test]]
+- [[chi-squared-test-of-independence]] — §11-3: contingency tables, $E=(\text{row total})(\text{column total})/n$, df = (r − 1)(c − 1); replaces the planned `chi-squared-and-contingency-tables` umbrella
