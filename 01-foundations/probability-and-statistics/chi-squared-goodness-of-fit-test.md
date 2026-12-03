@@ -15,9 +15,12 @@ related:
   - "[[p-value]]"
   - "[[hypothesis-test-decision-methods]]"
   - "[[requirements-of-inference-procedures]]"
+  - "[[assessing-normality]]"
+  - "[[normal-quantile-plot]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §11-2 (Bondad de ajuste; Ejemplo 1, últimos dígitos de pesos, Tabla 11-2, Figura 11-2, Tabla A-4)"
+  - "Chernoff & Lehmann (1954), 'The use of maximum likelihood estimates in χ² tests for goodness of fit', Annals of Mathematical Statistics 25(3)"
 ---
 
 > **TL;DR** — To test whether category counts follow a claimed distribution, use $\chi^2 = \sum (O-E)^2/E$ with df = k − 1. The test is always right-tailed, and it needs every **expected** count E ≥ 5.
@@ -40,12 +43,12 @@ A small gap gives a small χ² and a large P-value, which means a good fit. A la
 $$\frac{(O_1-E_1)^2}{np}+\frac{(O_2-E_2)^2}{n(1-p)} = (O_1-np)^2\,\frac{1}{np(1-p)} = z^2.$$
 So Pearson's sum is exactly a squared z-score. For general k, it adds k squared standardized deviations, which are tied by one constraint, $\sum(O-E)=0$. That costs one degree of freedom, so the sum follows $\chi^2_{k-1}$ approximately.
 
-| Property | Formula | Why it matters |
-|---|---|---|
-| Statistic | $\chi^2=\sum (O-E)^2/E$ | dividing by E scales each gap by its expected size |
-| df | $k-1$ | the counts must add up to n |
-| Tail | right only | a perfect fit gives χ² = 0 |
-| Validity | all $E \ge 5$ | merge sparse categories otherwise |
+| Property  | Formula                   | Why it matters                                     |
+| --------- | ------------------------- | -------------------------------------------------- |
+| Statistic | $\chi^2=\sum ((O-E)^2/E)$ | dividing by E scales each gap by its expected size |
+| df        | $k-1$                     | the counts must add up to n                        |
+| Tail      | right only                | a perfect fit gives χ² = 0                         |
+| Validity  | all $E \ge 5$             | merge sparse categories otherwise                  |
 
 **Worked example: last digits of weights** (80 NHANES weights, α = 0.05). People who report their own weight round it, so too many end in 0. Weights measured on a scale should have uniform last digits. Claim (H1): the digits are *not* equally likely. H0: $p_0=\dots=p_9$, so E = 80/10 = 8.
 
@@ -63,6 +66,15 @@ print(round(res.statistic, 3), round(res.pvalue, 3))   # 11.25 0.259
 print(round(stats.chi2.ppf(0.95, df=len(obs) - 1), 3)) # 16.919
 # Unequal proportions: pass f_exp = n * p (it must add up to n)
 ```
+
+**Continuous distributions** (independently sourced; Triola §11-2 covers counts only): bin the data into k intervals, then compute O per bin and $E = n \cdot P(\text{bin})$ from the claimed curve. Use **equal-probability bins** (edges at the quantiles, so every $E = n/k$). Each parameter estimated from the data costs one df: $df = k-1-m$, e.g. $k-3$ for a normal fit with $\bar x, s$. Weaknesses: the result depends on the arbitrary bins, binning discards within-bin information (low power), E ≥ 5 forces wide tail bins, and with raw-data estimates the true df lies between $k-1-m$ and $k-1$ (Chernoff–Lehmann). Use χ² when the data are already grouped or discrete. Otherwise prefer:
+
+| Tool | Best for |
+|---|---|
+| Shapiro–Wilk | normality (most powerful) |
+| Anderson–Darling | any distribution, sensitive in the tails |
+| Kolmogorov–Smirnov | a fully specified distribution, or two samples |
+| [[normal-quantile-plot]] | always look first: shows *how* the fit fails ([[assessing-normality]]) |
 
 ## In ML
 
