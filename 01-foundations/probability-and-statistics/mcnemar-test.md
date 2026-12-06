@@ -31,14 +31,15 @@ Subjects whose two results **agree** (cured by both, or fractured on neither sid
 
 ## Mechanics
 
-| | X: cured | X: not cured |
-|---|---|---|
-| **Y: cured** | a (agree) | **b** (only Y worked) |
-| **Y: not cured** | **c** (only X worked) | d (agree) |
+|                  | X: cured              | X: not cured          |
+| ---------------- | --------------------- | --------------------- |
+| **Y: cured**     | a (agree)             | **b** (only Y worked) |
+| **Y: not cured** | **c** (only X worked) | d (agree)             |
 
 The total number of **subjects** is a + b + c + d, not the number of eyes or hips.
 
-**Derivation**: under H0, given n = b + c discordant pairs, b ~ Bin(n, ½). Using the [[normal-approximation-to-binomial]], $z = \dfrac{b - n/2}{\sqrt{n/4}} = \dfrac{b-c}{\sqrt{b+c}}$, so $z^2 = \dfrac{(b-c)^2}{b+c} \sim \chi^2_1$. Triola's −1 is a [[continuity-correction]]: b − c = 2b − n moves in steps of 2, so half a step is 1 (equivalently, 0.5 on b).
+**Derivation**: under H0, given n = b + c discordant pairs, b ~ Bin(n, ½). Using the [[normal-approximation-to-binomial]], $z = \dfrac{b - n/2}{\sqrt{n/4}} = \dfrac{b-c}{\sqrt{b+c}}$, so $z^2 = \dfrac{(b-c)^2}{b+c} \sim \chi^2_1$. Triola's −1 is a [[continuity-correction]]: b − c = 2b − n moves in steps of 2, so half a step is 1 (equivalently, 0.5 on b). Subtracting it from |b − c| before squaring gives Triola's formula:
+$$\chi^2 = rac{(|b-c|-1)^2}{b+c} \qquad 	ext{(uncorrected: } (b-c)^2/(b+c)	ext{)}$$
 
 | Item | Rule |
 |---|---|
