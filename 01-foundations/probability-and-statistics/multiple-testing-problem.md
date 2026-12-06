@@ -44,7 +44,7 @@ print(round(alpha / m, 4))                   # Bonferroni per-test level: 0.0042
 pvals = np.random.default_rng(0).uniform(size=(100_000, m))
 print(round((pvals <= alpha).any(axis=1).mean(), 2))      # ~0.46
 print(round((pvals <= alpha / m).any(axis=1).mean(), 3))  # ~0.049 with Bonferroni
-# statsmodels: correct a family of P-values (two "significant" signs out of 12)
+# statsmodels: correct a family of P-values (illustrative values: two "significant" signs out of 12)
 p_signs = [0.03, 0.04] + [0.50] * 10
 reject, p_adj, _, _ = multipletests(p_signs, alpha=alpha, method="bonferroni")
 print(reject.any(), p_adj[:2])               # False [0.36 0.48]
