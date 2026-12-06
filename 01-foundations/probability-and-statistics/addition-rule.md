@@ -47,9 +47,11 @@ $$P(\text{positive or lied}) = \tfrac{57}{98}+\tfrac{51}{98}-\tfrac{42}{98} = \t
 Adding $57+51=108$ without subtracting the 42 overlap would give $>1$ — the classic double-counting error.
 
 ```python
-def p_a_or_b(p_a, p_b, p_and):
-    return p_a + p_b - p_and          # p_and = 0 if disjoint
-p_a_or_b(57/98, 51/98, 42/98)          # 0.673
+# counts from Triola's polygraph table (98 subjects)
+n, positive, lied, both = 98, 57, 51, 42
+p_or = positive/n + lied/n - both/n        # subtract the overlap once
+print(round(p_or, 3))                      # 0.673  (= 66/98)
+print(round(positive/n + lied/n, 3))       # 1.102  -> > 1: the double-counting error
 ```
 
 ## In ML

@@ -55,9 +55,10 @@ $$P(D\mid +)=\frac{0.99\cdot 0.01}{0.99\cdot 0.01 + 0.05\cdot 0.99}=\frac{0.0099
 A positive test means only a **17%** chance of disease — the base-rate fallacy in action.
 
 ```python
-prior, sens, fpr = 0.01, 0.99, 0.05
-post = sens*prior / (sens*prior + fpr*(1-prior))
-print(round(post, 3))   # 0.167
+prior, sens, fpr = 0.01, 0.99, 0.05        # P(D), P(+|D), P(+|not D)
+evidence = sens*prior + fpr*(1 - prior)    # P(+) by the law of total probability
+post = sens*prior / evidence               # posterior P(D|+)
+print(round(evidence, 4), round(post, 3))  # 0.0594 0.167
 ```
 
 ## In ML

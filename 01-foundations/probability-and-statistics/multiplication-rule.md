@@ -47,9 +47,10 @@ $P(B\mid A)$ = "probability of B **given** A already occurred." Two cases:
 **5% guideline** — if the sample is ≤ 5% of the population, treating without-replacement draws as *independent* is accurate enough (the shrink is negligible), saving painful exact products.
 
 ```python
-# without replacement, sequential adjustment
-good, total = 3, 5
-p = (good/total) * ((good-1)/(total-1))   # 0.3
+good, total = 3, 5                                # 3 good pacemakers, 2 defective
+p_with = (good/total) * (good/total)              # with replacement: pool resets
+p_without = (good/total) * ((good-1)/(total-1))   # without: 2nd term adjusted given 1st
+print(round(p_with, 2), round(p_without, 2))      # 0.36 0.3
 ```
 
 ## In ML

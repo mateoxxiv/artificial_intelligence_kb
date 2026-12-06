@@ -46,9 +46,12 @@ $$P(\text{lied}\mid\text{positive}) = \frac{42}{57} = 0.737$$
 **Same numerator (42), different denominators** — that's why the two conditionals differ. Confusing them is the confusion of the inverse.
 
 ```python
-# reduce the sample space, then take the fraction
-lied, positive_and_lied = 51, 42
-p_positive_given_lied = positive_and_lied / lied   # 0.824
+# reduce the sample space to the condition, then take the fraction
+lied, positive, positive_and_lied = 51, 57, 42
+p_positive_given_lied = positive_and_lied / lied       # space = the 51 liars
+p_lied_given_positive = positive_and_lied / positive   # space = the 57 positives
+print(round(p_positive_given_lied, 3))   # 0.824
+print(round(p_lied_given_positive, 3))   # 0.737  (same numerator, different denominator)
 ```
 
 ## In ML

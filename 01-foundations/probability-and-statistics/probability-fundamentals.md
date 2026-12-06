@@ -51,11 +51,13 @@ P(eng | above 5k)   = 0.70 × 0.5 / 0.45 = 0.778  ← Bayes
 ```
 
 ```python
-p_above_given_eng   = 70 / 100        # 0.70
-p_eng               = 100 / 200       # 0.50
-p_above             = 90 / 200        # 0.45  (law of total probability)
-p_eng_given_above   = (p_above_given_eng * p_eng) / p_above
-print(f"P(eng | above 5k) = {p_eng_given_above:.3f}")  # 0.778
+p_eng, p_sales = 100/200, 100/200                 # priors: department sizes
+p_above_given_eng, p_above_given_sales = 70/100, 20/100
+
+# law of total probability: P(above) = sum of P(above|dept) * P(dept)
+p_above = p_above_given_eng*p_eng + p_above_given_sales*p_sales   # 0.45
+p_eng_given_above = p_above_given_eng * p_eng / p_above           # Bayes
+print(round(p_above, 2), round(p_eng_given_above, 3))             # 0.45 0.778
 ```
 
 > Runnable: [[code/foundations/probability_fundamentals.py]]

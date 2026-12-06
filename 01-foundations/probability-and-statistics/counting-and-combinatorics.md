@@ -43,9 +43,17 @@ Notation: $n! = n(n-1)\cdots 1$, and by definition $0! = 1$.
 - *Lottery* — pick 6 of 53, order irrelevant: $_{53}C_6 = 53!/(47!\,6!) = 22{,}957{,}480$, so P(jackpot) = 1/22,957,480.
 
 ```python
-from math import comb, perm, factorial
-print(perm(20, 2))   # 380   (order matters)
-print(comb(53, 6))   # 22957480 (order ignored)
+from math import comb, factorial, perm
+
+# manual: straight from the formulas
+exacta = factorial(20) // factorial(20 - 2)                      # nPr = n!/(n-r)!
+lottery = factorial(53) // (factorial(53 - 6) * factorial(6))    # nCr = n!/((n-r)! r!)
+print(exacta, lottery)                     # 380 22957480
+
+# stdlib one-liners give the same counts
+print(perm(20, 2), comb(53, 6))            # 380 22957480
+print(perm(53, 6) == factorial(6) * comb(53, 6))   # True: nPr = r! * nCr
+print(f"{1 / comb(53, 6):.2e}")            # 4.36e-08  P(jackpot)
 ```
 
 ## In ML
