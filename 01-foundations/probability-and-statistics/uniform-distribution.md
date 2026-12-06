@@ -45,11 +45,14 @@ $P(X > 124.5) = (125.0-124.5)\times 0.5 = 0.25$.
 | CDF | $(x-a)/(b-a)$ | a straight line from 0 to 1, see [[cdf-and-quantiles]] |
 
 ```python
-from scipy import stats
-# scipy parameterizes U(a, b) as loc=a, scale=b-a  (a classic gotcha)
-V = stats.uniform(loc=123.0, scale=2.0)
-print(V.pdf(124))        # 0.5  → the height
-print(1 - V.cdf(124.5))  # 0.25 → area to the right of 124.5
+from scipy.stats import uniform
+a, b = 123.0, 125.0                       # voltage ~ U(123.0, 125.0)
+height = 1 / (b - a)                      # 0.5   forced by total area = 1
+print((b - 124.5) * height)               # 0.25  P(X > 124.5) = width × height
+print((a + b) / 2, (b - a) ** 2 / 12)     # 124.0 0.333  mean and variance
+V = uniform(loc=a, scale=b - a)           # scipy: loc = a, scale = b − a (NOT b: classic gotcha)
+print(V.pdf(124), V.sf(124.5))            # 0.5 0.25
+print(V.mean(), V.var())                  # 124.0 0.333
 ```
 
 ## In ML

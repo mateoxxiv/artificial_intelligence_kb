@@ -46,13 +46,17 @@ $$P(a \le X \le b) = \int_a^b f(x)\,dx$$
 **Height is not probability.** $f(x)$ can exceed 1. Uniform on $[0, 0.5]$ has height 2 so that $0.5 \times 2 = 1$.
 
 ```python
-from scipy import stats
-from scipy.integrate import quad
+import numpy as np
+from scipy.stats import norm, uniform
 
-f = stats.norm(0, 1).pdf
-print(quad(f, -float("inf"), float("inf"))[0])  # 1.0  → requirement 1
-print(quad(f, -1, 1)[0])                         # 0.6827 = P(-1 ≤ Z ≤ 1), an area
-print(stats.uniform(0, 0.5).pdf(0.2))            # 2.0 → density > 1 is fine
+phi = lambda x: np.exp(-x**2 / 2) / np.sqrt(2 * np.pi)   # N(0,1) density
+x = np.linspace(-10, 10, 200_001)
+print(np.trapezoid(phi(x), x))                 # 1.0     requirement 1: total area
+inside = (x >= -1) & (x <= 1)
+print(np.trapezoid(phi(x[inside]), x[inside])) # 0.6827  P(-1 ≤ Z ≤ 1) is an AREA
+print(norm.cdf(1) - norm.cdf(-1))              # 0.6827  same area from the CDF
+print(np.trapezoid(phi(np.array([1.0, 1.0])), [1.0, 1.0]))  # 0.0  a single point has no area
+print(1 / (0.5 - 0), uniform(0, 0.5).pdf(0.2)) # 2.0 2.0  U(0, 0.5) height: density > 1 is fine
 ```
 
 ## In ML

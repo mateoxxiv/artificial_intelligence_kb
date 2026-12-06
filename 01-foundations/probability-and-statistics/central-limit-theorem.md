@@ -54,11 +54,14 @@ So n > 30 is a rule of thumb, not a theorem. Symmetric populations converge by n
 
 ```python
 import numpy as np
-from scipy import stats
 rng = np.random.default_rng(0)
 for n in [1, 5, 30, 100]:
-    xbar = rng.exponential(1.0, size=(100_000, n)).mean(axis=1)  # 100k sample means
-    print(n, xbar.std().round(3), stats.skew(xbar).round(2))     # SD -> 1/sqrt(n), skew -> 2/sqrt(n)
+    xbar = rng.exponential(1.0, size=(100_000, n)).mean(axis=1)  # 100k sample means (μ = σ = 1)
+    sd = xbar.std()                                              # SD of x̄
+    skew = np.mean((xbar - xbar.mean()) ** 3) / sd**3            # 3rd standardized moment
+    print(n, sd.round(3), (1 / np.sqrt(n)).round(3), skew.round(2), (2 / np.sqrt(n)).round(2))
+# simulated vs theory -> SD: 1.002|1.0  0.448|0.447  0.182|0.183  0.1|0.1
+#                        skew: 2.01|2.0  0.89|0.89   0.36|0.37    0.2|0.2
 ```
 
 ## In ML

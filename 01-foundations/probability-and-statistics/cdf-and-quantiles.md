@@ -49,22 +49,25 @@ This works because F^{−1} maps uniform probability to the correct density.
 
 ```python
 import numpy as np
-from scipy import stats
+from scipy.stats import norm
 
-# CDF and inverse CDF
-print(stats.norm.cdf(1.96))    # 0.9750
-print(stats.norm.ppf(0.975))   # 1.96
+# CDF by hand: accumulate the N(0,1) density from the left (area = probability)
+x = np.linspace(-8, 8, 160_001)
+pdf = np.exp(-x**2 / 2) / np.sqrt(2 * np.pi)
+cdf = np.cumsum(pdf) * (x[1] - x[0])              # F(x) on the grid
+print(cdf[np.searchsorted(x, 1.96)])              # 0.9750  F(1.96)
+print(x[np.searchsorted(cdf, 0.975)])             # 1.96    F⁻¹(0.975): first x with F(x) ≥ p
+print(norm.cdf(1.96), norm.ppf(0.975))            # 0.9750 1.96  library (replaces Table A-2)
 
-# 95% confidence interval
-alpha = 0.05
-lo, hi = stats.norm.ppf(alpha/2), stats.norm.ppf(1 - alpha/2)
-print(f"95% CI: [{lo:.4f}, {hi:.4f}]")  # [-1.96, 1.96]
+alpha = 0.05                                      # 95% interval: F⁻¹(α/2), F⁻¹(1 − α/2)
+print(norm.ppf([alpha / 2, 1 - alpha / 2]))       # [-1.96  1.96]
 
-# Inverse transform sampling for Exponential(2) from Uniform only
+# Inverse transform sampling: Exponential(λ = 2) from Uniform(0, 1) only
+rng = np.random.default_rng(0)
 lam = 2.0
-u = np.random.uniform(0, 1, size=100000)
-x = -np.log(1 - u) / lam      # F^{-1}(u) for Exponential
-print(f"Mean: {x.mean():.4f}  (expected {1/lam:.4f})")
+u = rng.uniform(0, 1, size=100_000)
+x_exp = -np.log(1 - u) / lam                      # F⁻¹(u) = −ln(1 − u)/λ
+print(x_exp.mean())                               # ≈ 0.50 = 1/λ
 ```
 
 > Runnable: [[code/foundations/cdf_and_quantiles.py]]

@@ -48,10 +48,17 @@ $$P(X = x) \approx P(Z \le \tfrac{(x+0.5) - \mu}{\sigma}) - P(Z \le \tfrac{(x-0.
 - Difference: about 0.0009 (rounded z); exact binomial 0.00087
 
 ```python
+import numpy as np
 from scipy.stats import norm, binom
-mu, sd = 2822 * 0.75, (2822 * 0.75 * 0.25) ** 0.5
-approx = norm.cdf(2060.5, mu, sd) - norm.cdf(2059.5, mu, sd)
-print(approx, binom.pmf(2060, 2822, 0.75))   # ~0.00085 vs 0.00087
+n, p, x = 2822, 0.75, 2060                          # "exactly 2060" -> slice [2059.5, 2060.5]
+mu, sd = n * p, np.sqrt(n * p * (1 - p))            # 2116.5, 23.00
+z = (np.array([x + 0.5, x - 0.5]) - mu) / sd        # standardize both edges of the slice
+print(z.round(2))                                   # [-2.43 -2.48]
+# Triola: z to 2 decimals, Table A-2 areas to 4 decimals (norm.cdf stands in for the table)
+areas = np.round(norm.cdf(z.round(2)), 4)           # [0.0075 0.0066]
+print(areas[0] - areas[1])                          # 0.0009  upper minus lower area
+print(norm.cdf(z[0]) - norm.cdf(z[1]))              # 0.00085 unrounded z (rounding inflates it)
+print(binom.pmf(x, n, p))                           # 0.00087 exact binomial
 ```
 
 ## In ML

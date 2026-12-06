@@ -52,11 +52,20 @@ $$z_\alpha = \Phi^{-1}(1-\alpha)$$
 By symmetry, the left-tail critical value is $-z_\alpha$. Two tails with total area $\alpha$ use $\pm z_{\alpha/2}$, which is why 95% becomes ±1.96, not ±1.645.
 
 ```python
+import numpy as np
 from scipy.stats import norm
+# Rebuild Table A-2: z = -3.49..3.49 by 0.01, body = left area Φ(z) to 4 decimals
+z_tab = np.round(np.arange(-3.49, 3.50, 0.01), 2)
+area_tab = np.round(norm.cdf(z_tab), 4)
+def z_from_area(left_area):                      # area -> z: closest area in the table body
+    return z_tab[np.argmin(np.abs(area_tab - left_area))]
 alpha = 0.025
-print(norm.ppf(1 - alpha))  # 1.96   z_alpha = Φ⁻¹(1-α)
-print(norm.isf(alpha))      # 1.96   same thing: inverse *survival* (right-tail) fn
-print(norm.ppf(0.95))       # 1.645  P95
+print(z_from_area(1 - alpha))                    # 1.96   z_α has area α to its RIGHT -> look up 1 − α
+print(z_from_area(alpha))                        # -1.96  left of center -> negative
+print(area_tab[np.isin(z_tab, [1.64, 1.65])])    # [0.9495 0.9505]  0.95 is a tie -> Triola uses 1.645
+# Technology: exact inverse CDF, z_α = Φ⁻¹(1 − α)
+print(norm.ppf(1 - alpha), norm.isf(alpha))      # 1.96 1.96   isf = inverse of the right-tail area
+print(norm.ppf([0.95, 0.995]))                   # [1.645 2.576]  table tie gives Triola's 2.575
 ```
 
 ## In ML

@@ -45,12 +45,15 @@ The safety rating depends on the **mean** of the group, so the second row is the
 **Rare-event rule** ([[identifying-unusual-results]]): if a result is unlikely under an assumption (P ≤ 0.05), the assumption is probably wrong. Suppose 25 random riders average 182 lb. Then z = 2.0 and P(x̄ ≥ 182) = 0.023, which casts doubt on μ = 170. That is a one-tailed [[p-value]] before the name appears. Ch. 8 formalizes it in the [[one-mean-z-test]].
 
 ```python
-from math import sqrt
-from scipy import stats
+import numpy as np
+from scipy.stats import norm
 mu, sigma, n, cut = 170, 30, 25, 180
-p_one  = stats.norm.sf((cut - mu) / sigma)             # one person: SD = sigma
-p_mean = stats.norm.sf((cut - mu) / (sigma / sqrt(n))) # mean of n: SD = sigma/sqrt(n)
-print(round(p_one, 4), round(p_mean, 4))               # 0.3694 0.0478
+z_one = (cut - mu) / sigma                      # 0.33  one rider: SD = σ
+se = sigma / np.sqrt(n)                         # 6.0   SD of x̄ (standard error)
+z_mean = (cut - mu) / se                        # 1.67  mean of 25 riders
+print(1 - norm.cdf([z_one, z_mean]))            # [0.3694 0.0478]  exact z
+print(1 - norm.cdf([0.33, 1.67]))               # [0.3707 0.0475]  z rounded for Table A-2
+print(norm.sf((182 - mu) / se))                 # 0.0228  rare-event check: x̄ = 182 casts doubt on μ = 170
 ```
 
 ## In ML

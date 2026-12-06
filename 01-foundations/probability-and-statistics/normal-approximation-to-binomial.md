@@ -55,11 +55,17 @@ $$z = \frac{1149.5 - 1200}{34.12} \approx -1.48, \qquad P(X \ge 1150) \approx 1 
 The exact binomial value is 0.9313, so the approximation is close.
 
 ```python
+import numpy as np
 from scipy.stats import norm, binom
 n, p = 40_000, 0.03
-mu, sd = n * p, (n * p * (1 - p)) ** 0.5
-print(norm.sf(1149.5, mu, sd))     # 0.9306  (approximation)
-print(binom.sf(1149, n, p))        # 0.9313  (exact)
+q = 1 - p
+print(n * p >= 5 and n * q >= 5)                # True: np = 1200, nq = 38,800
+mu, sigma = n * p, np.sqrt(n * p * q)           # 1200, 34.12
+z = (1149.5 - mu) / sigma                       # "at least 1150" -> continuity boundary 1149.5
+print(round(z, 2))                              # -1.48
+print(1 - norm.cdf(round(z, 2)))                # 0.9306  Table A-2 route: 1 − 0.0694
+print(norm.sf(1149.5, loc=mu, scale=sigma))     # 0.9306  one-liner (scale = σ, not σ²)
+print(binom.sf(1149, n, p))                     # 0.9313  exact: P(X ≥ 1150) = P(X > 1149)
 ```
 
 ## In ML

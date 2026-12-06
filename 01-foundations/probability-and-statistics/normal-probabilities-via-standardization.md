@@ -44,11 +44,15 @@ The $\sigma$ from $dt$ cancels the $\frac1\sigma$ in the density. That cancellat
 So 99.99% of men fit through a standard 80 in door, and 95% of babies need no special treatment. The birth-weight limits sit at exactly $\mu\pm1.96\sigma$, which is why the answer is the familiar 95%.
 
 ```python
+import numpy as np
 from scipy.stats import norm
-print(norm.cdf(80, loc=69.0, scale=2.8))   # 0.999957  no manual z needed
-z = (80 - 69.0) / 2.8                       # 3.93 (rounded)
-print(norm.cdf(z))                          # same area on N(0,1)
-print(norm.cdf(4390, 3420, 495) - norm.cdf(2450, 3420, 495))  # ≈ 0.9500
+z = (80 - 69.0) / 2.8                           # door of 80 in, men N(69.0, 2.8): z = 3.93
+print(norm.cdf(round(z, 2)))                    # 0.99996  Table A-2 stops at 3.49 -> "0.9999"
+print(norm.cdf(80, loc=69.0, scale=2.8))        # 0.999957  same area; scale = σ, not σ²
+mu, sigma = 3420, 495                           # birth weights between 2450 and 4390 g
+z1, z2 = (np.array([2450, 4390]) - mu) / sigma  # ±1.9596 -> ±1.96 for the table
+print(norm.cdf(round(z2, 2)) - norm.cdf(round(z1, 2)))        # 0.9500 = 0.9750 − 0.0250
+print(norm.cdf(4390, mu, sigma) - norm.cdf(2450, mu, sigma))  # 0.94996 unrounded z
 ```
 
 ## In ML

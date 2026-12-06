@@ -46,20 +46,22 @@ $$E[X] = \mu \qquad \text{Var}(X) = \sigma^2$$
 
 ```python
 import numpy as np
+from scipy.stats import norm
 
 def normal_pdf(x, mu, sigma):
-    coeff = 1.0 / (sigma * np.sqrt(2 * np.pi))
+    coeff = 1.0 / (sigma * np.sqrt(2 * np.pi))          # normalizing constant -> total area 1
     return coeff * np.exp(-0.5 * ((x - mu) / sigma) ** 2)
 
-# Verify integrates to 1
-x = np.linspace(-10, 10, 10000)
-area = np.sum(normal_pdf(x, 0, 1)) * (x[1] - x[0])
-print(f"Area: {area:.6f}")  # ~1.0
+x = np.linspace(-10, 10, 10_001)
+print(np.trapezoid(normal_pdf(x, 0, 1), x))             # 1.0  verify it integrates to 1
+print(normal_pdf(1.0, 0, 1), norm.pdf(1.0))             # 0.2420 0.2420  library agrees
 
-# 68-95-99.7 rule
-samples = np.random.normal(0, 1, 100000)
+# 68-95-99.7 rule: simulation vs exact area Φ(k) − Φ(−k)
+rng = np.random.default_rng(0)
+samples = rng.normal(0, 1, 100_000)
 for k in [1, 2, 3]:
-    print(f"Within {k}σ: {np.mean(np.abs(samples) <= k):.4f}")
+    print(k, np.mean(np.abs(samples) <= k), norm.cdf(k) - norm.cdf(-k))
+# sim ≈ exact: 0.6839|0.6827  0.9546|0.9545  0.9971|0.9973
 ```
 
 > Runnable: [[code/foundations/normal_distribution.py]]

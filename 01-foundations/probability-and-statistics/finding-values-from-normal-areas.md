@@ -46,9 +46,16 @@ With technology, the exact z values give 2489.0 g and 4571.5 g. The gap is cause
 **Which direction? (Figure 6-16).** First ask: *is x known, or is the probability known?* If x is known, standardize and then look up the area ([[normal-probabilities-via-standardization]]). If the area is known, look up z and then compute $x=\mu+z\sigma$.
 
 ```python
+import numpy as np
 from scipy.stats import norm
-print(norm.ppf(0.95, loc=69.0, scale=2.8))   # 73.61 in
-print(norm.ppf([0.03, 0.99], 3420, 495))     # [2489.0, 4571.5] g
+print(69.0 + 1.645 * 2.8)                       # 73.606 -> 73.6 in  door for 95% of men, x = μ + zσ
+mu, sigma = 3420, 495                           # birth weights N(3420, 495)
+left = np.array([0.03, 0.99])                   # bottom 3%; top 1% = left area 0.99
+z_exact = norm.ppf(left)                        # Φ⁻¹ replaces the reverse Table A-2 lookup
+z_table = z_exact.round(2)                      # Triola rounds z to 2 decimals: [-1.88  2.33]
+print(mu + z_table * sigma)                     # [2489.4  4573.35]  book answers
+print(mu + z_exact * sigma)                     # [2489.0  4571.5]   tech: the gap is only z rounding
+print(norm.ppf(left, loc=mu, scale=sigma))      # same one-liner; scale = σ (SD), not σ²
 ```
 
 ## In ML
