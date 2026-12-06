@@ -52,14 +52,18 @@ $$\chi^2 = \frac{(|b-c|-1)^2}{b+c} \qquad \text{(uncorrected: } (b-c)^2/(b+c)\te
 **Hip protectors (Table 11-10)**: 309 no fracture on either side, 2 fractured on both, b = 10 fractured only on the unprotected side, c = 15 fractured only on the protected side. Then χ² = (|10 − 15| − 1)²/25 = **0.640** < 3.841, P = 0.424, so you fail to reject H0. The data do not show that protectors help. That is weaker than showing they don't help ([[concluding-hypothesis-tests-in-plain-language]]). The pasted text says the P-value "indica que se debe rechazar", which is a typo: P > 0.05 means *don't* reject.
 
 ```python
-import math
-b, c = 10, 15
-chi2 = (abs(b - c) - 1) ** 2 / (b + c)         # 0.640, Triola's corrected form
-p = math.erfc(math.sqrt(chi2 / 2))             # chi2 df=1 right tail: 0.4237
-n = b + c                                      # exact version: b ~ Bin(25, 1/2)
-p_exact = 2 * sum(math.comb(n, k) for k in range(min(b, c) + 1)) / 2**n  # 0.4244
-print(round(chi2, 3), round(p, 4), round(p_exact, 4))
-# statsmodels: mcnemar([[a, b], [c, d]], exact=False, correction=True)
+import numpy as np
+from scipy import stats
+from statsmodels.stats.contingency_tables import mcnemar
+table = np.array([[309, 10], [15, 2]])               # hip protectors: [[a, b], [c, d]]
+b, c = table[0, 1], table[1, 0]                      # only the discordant cells matter
+# Manual: Triola's corrected statistic, chi2 with df = 1
+chi2 = (abs(b - c) - 1) ** 2 / (b + c)               # 0.640
+p = stats.chi2.sf(chi2, df=1)                        # 0.424
+# SciPy: exact version, b ~ Bin(b + c, 1/2)
+p_exact = stats.binomtest(b, n=b + c, p=0.5).pvalue  # 0.424
+# statsmodels: default exact=True returns the binomial P and statistic = min(b, c) = 10
+res = mcnemar(table, exact=False, correction=True)   # these flags reproduce Triola: 0.640, 0.424
 ```
 
 ## In ML

@@ -58,14 +58,25 @@ $$E_{ij} = n\cdot\frac{R_i}{n}\cdot\frac{C_j}{n} = \frac{R_i\,C_j}{n}$$
 For a 2×2 table, χ² = z² from the [[two-proportion-z-test]]. For the gender data, z = −2.555 and z² = 6.529.
 
 ```python
+import numpy as np
 from scipy import stats
-echinacea = [[88, 48, 42], [15, 4, 10]]
-chi2, p, df, E = stats.chi2_contingency(echinacea)
-print(round(chi2, 3), round(p, 3), df)          # 2.925 0.232 2
-gender = [[560, 308], [240, 92]]
-# 2x2 trap: scipy applies Yates' correction by default; Triola doesn't
-print(round(stats.chi2_contingency(gender, correction=False)[0], 3))  # 6.529
-print(stats.fisher_exact(gender))               # exact 2x2 alternative
+from statsmodels.stats.contingency_tables import Table
+O = np.array([[88, 48, 42], [15, 4, 10]])            # echinacea: infected? x treatment
+# Manual: E = (row total)(column total)/n as an outer product
+E = np.outer(O.sum(1), O.sum(0)) / O.sum()           # E[0,0] = 178*103/207 = 88.570
+chi2 = ((O - E) ** 2 / E).sum()                      # 2.925
+df = (O.shape[0] - 1) * (O.shape[1] - 1)             # (r-1)(c-1) = 2
+p = stats.chi2.sf(chi2, df)                          # 0.232
+# SciPy: chi2, p, df, E in one call
+chi2_s, p_s, df_s, E_s = stats.chi2_contingency(O, correction=False)  # 2.925 0.232 2
+# statsmodels: no Yates by default, plus per-cell detail scipy lacks
+t = Table(O)
+t.test_nominal_association().statistic               # 2.925
+t.standardized_resids    # [[-0.23, 1.52, -1.25], [0.23, -1.52, 1.25]]: sign = direction
+gender = np.array([[560, 308], [240, 92]])           # 2x2 trap: scipy's default Yates != Triola
+stats.chi2_contingency(gender)[0]                    # 6.184 (Yates-corrected)
+stats.chi2_contingency(gender, correction=False)[0]  # 6.529 (Triola)
+stats.fisher_exact(gender).pvalue                    # 0.011, exact 2x2 alternative
 ```
 
 ## In ML

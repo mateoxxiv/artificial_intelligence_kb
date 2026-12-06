@@ -59,12 +59,17 @@ So Pearson's sum is exactly a squared z-score. For general k, it adds k squared 
 $\chi^2 = 90/8 = 11.250 < \chi^2_{0.05,\,9} = 16.919$, P ≈ 0.259. We fail to reject H0. There is not enough evidence that the digits are unequal, which is consistent with weights that were actually measured.
 
 ```python
+import numpy as np
 from scipy import stats
-obs = [7, 14, 6, 10, 8, 4, 5, 6, 12, 8]
-res = stats.chisquare(obs)            # default f_exp: uniform, E = n/k = 8
-print(round(res.statistic, 3), round(res.pvalue, 3))   # 11.25 0.259
-print(round(stats.chi2.ppf(0.95, df=len(obs) - 1), 3)) # 16.919
-# Unequal proportions: pass f_exp = n * p (it must add up to n)
+O = np.array([7, 14, 6, 10, 8, 4, 5, 6, 12, 8])      # last digits 0-9, n = 80
+# Manual: E from the claimed distribution, then Pearson's sum
+E = np.full(len(O), O.sum() / len(O))                # uniform claim: E = n/k = 8
+chi2 = ((O - E) ** 2 / E).sum()                      # 11.25
+df = len(O) - 1                                      # k - 1 = 9
+crit = stats.chi2.ppf(0.95, df)                      # Table A-4: 16.919
+p = stats.chi2.sf(chi2, df)                          # right tail: 0.259
+# SciPy: same numbers; unequal claims go in f_exp = n * p (must add up to n)
+res = stats.chisquare(O, f_exp=E)                    # statistic 11.25, pvalue 0.259
 ```
 
 **Continuous distributions** (independently sourced; Triola §11-2 covers counts only): bin the data into k intervals, then compute O per bin and $E = n \cdot P(\text{bin})$ from the claimed curve. Use **equal-probability bins** (edges at the quantiles, so every $E = n/k$). Each parameter estimated from the data costs one df: $df = k-1-m$, e.g. $k-3$ for a normal fit with $\bar x, s$. Weaknesses: the result depends on the arbitrary bins, binning discards within-bin information (low power), E ≥ 5 forces wide tail bins, and with raw-data estimates the true df lies between $k-1-m$ and $k-1$ (Chernoff–Lehmann). Use χ² when the data are already grouped or discrete. Otherwise prefer:
