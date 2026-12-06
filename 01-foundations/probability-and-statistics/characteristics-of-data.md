@@ -41,12 +41,15 @@ The five are worth memorizing (rare advice from Triola, who dislikes memorizatio
 
 ```python
 import numpy as np
-from scipy import stats
 x = np.array([2, 4, 4, 4, 5, 5, 7, 9, 42])   # note the 42
-print("Center   :", np.mean(x), np.median(x))          # C: mean pulled up by 42
-print("Variation:", np.std(x, ddof=1))                 # V: sample SD
-print("Skew     :", stats.skew(x))                     # D: shape (right-skewed)
-print("Outlier? :", x[np.abs(stats.zscore(x)) > 2])    # O: 42 flagged
+
+x_bar, med = x.mean(), np.median(x)           # C: 9.11 vs 5.0 -- mean pulled up by 42
+s = x.std(ddof=1)                             # V: 12.49 -- sample SD (NumPy default ddof=0 = population)
+# D: moment skewness g1 = mean((x - x_bar)^3) / (biased SD)^3; > 0 means a long right tail
+g1 = np.mean((x - x_bar) ** 3) / x.std(ddof=0) ** 3   # 2.36 (= scipy.stats.skew default)
+z = (x - x_bar) / s                           # O: Triola's z-score uses the sample SD
+print(round(x_bar, 2), med, round(s, 2), round(g1, 2))  # 9.11 5.0 12.49 2.36
+print(x[np.abs(z) > 2], round(z.max(), 2))    # [42] 2.63 -- the 42 is flagged
 # T (time) needs an ordered/timestamped series, not shown here
 ```
 

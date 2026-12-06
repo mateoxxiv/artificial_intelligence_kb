@@ -49,7 +49,7 @@ population = rng.normal(170, 10, size=1_000_000)  # "true" population of heights
 mu = population.mean()                 # parameter: computed from everyone
 sample = rng.choice(population, 50)
 x_bar = sample.mean()                  # statistic: computed from a sample
-print(mu, x_bar)                       # ~170.0  vs  ~168.4 -- the estimate misses a bit
+print(mu, x_bar)                       # ~170.01  vs  ~169.15 -- the estimate misses a bit
 ```
 
 ## In ML

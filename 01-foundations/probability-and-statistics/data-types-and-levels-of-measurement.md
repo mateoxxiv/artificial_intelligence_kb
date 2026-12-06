@@ -49,12 +49,17 @@ So ask two questions of any dataset: **do these values measure/count something, 
 **The "twice" test for ratio** (Triola's shortcut): pick two values where one is double the other and ask if *"twice as much"* is literally true. 400 km really is twice 200 km → ratio. But 50 °F is **not** twice as hot as 25 °F (the zero is arbitrary, not "no heat") → only interval.
 
 ```python
+import numpy as np
 # Why level matters: the same numbers, a valid vs. a meaningless operation
-grades   = [4, 3, 3, 2]          # A,B,B,C coded as numbers -> ordinal
-distances = [200, 400, 100]      # km -> ratio
+grades    = np.array([4, 3, 3, 2])     # A,B,B,C coded as numbers -> ordinal
+distances = np.array([200, 400, 100])  # km -> ratio
+temps_f   = np.array([25, 50])         # degrees F -> interval (arbitrary zero)
 
-sum(distances) / len(distances)  # 233.3 km -- meaningful average
-sum(grades) / len(grades)        # 3.0 -- a GPA: common, but technically abusing ordinal data
+print(distances.mean())               # 233.33 km -- meaningful average (ratio)
+print(distances[1] / distances[0])    # 2.0 -- "twice as far" is literally true
+print(temps_f[1] / temps_f[0])        # 2.0 -- computes fine, but 50 F is NOT twice as hot
+print(grades.mean())                  # 3.0 -- a GPA: common, but technically abuses ordinal data
+print(np.median(grades))              # 3.0 -- the median needs only order: valid for ordinal
 ```
 
 ## In ML

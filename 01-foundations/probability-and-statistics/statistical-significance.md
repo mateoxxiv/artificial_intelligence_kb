@@ -38,15 +38,22 @@ Suppose a fertility technique is followed by 13 girls out of 14 births. Two expl
 Both results exceed the "expected" 7 of 14, but only the first is rare enough to move the needle — the second is well within what chance alone regularly produces.
 
 ```python
-from scipy.stats import binom
+import numpy as np
+from math import comb
+from scipy.stats import binom, binomtest
 
 n, p = 14, 0.5   # 14 births, "no effect" = fair 50/50 chance of a girl each time
 
-p_13_or_more = 1 - binom.cdf(12, n, p)   # P(X >= 13)
-p_8_or_more  = 1 - binom.cdf(7, n, p)    # P(X >= 8)
+# manual: P(X = k) = C(n, k) p^k (1-p)^(n-k), then add up the upper tail
+pmf = np.array([comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n + 1)])
+p_13_or_more = pmf[13:].sum()   # (14 + 1) / 2^14
+p_8_or_more  = pmf[8:].sum()
+print(f"{p_13_or_more:.4f} {p_8_or_more:.4f}")   # 0.0009 0.3953 -- "1 in 1000", "2 in 5"
 
-print(f"{p_13_or_more:.4f}")   # ~0.0009 -- matches the book's "1 in 1000"
-print(f"{p_8_or_more:.4f}")    # ~0.395  -- matches the book's "2 in 5"
+# SciPy: survival function sf(k) = P(X > k), so P(X >= 13) = sf(12)
+print(f"{binom.sf(12, n, p):.4f} {binom.sf(7, n, p):.4f}")   # 0.0009 0.3953
+# same tail as a one-sided exact binomial test (default is two-sided)
+print(f"{binomtest(13, n, p, alternative='greater').pvalue:.4f}")   # 0.0009
 ```
 
 **Statistical significance ≠ practical significance** — a result can be statistically significant while being practically worthless. In an Atkins-diet trial, 40 subjects lost an average of 2.1 lb over a year — a real, statistically significant effect (not due to chance). But common sense says nobody starting a weight-loss program wants just 2.1 lb: the effect is real yet too small to matter. Statistically significant means *probably a real effect*; practically significant means *an effect large enough to act on* — a result can have either without the other.
