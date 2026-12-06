@@ -48,16 +48,22 @@ Triola prints $z = 22.63$ because it rounds $\hat p$ to 0.920 first.
 **The CI is not equivalent here.** The test uses $\sqrt{pq/n}$ (claimed $p$); the interval uses $\sqrt{\hat p\hat q/n}$ (sample). So they can disagree near the boundary. Triola's rule: estimate with a CI, test with the P-value or critical value.
 
 ```python
-import math
-from scipy import stats
+import numpy as np
+from scipy.stats import norm   # norm.sf replaces Table A-2
+from statsmodels.stats.proportion import proportions_ztest
 
-def one_prop_z(x: int, n: int, p0: float, tail: str = "two") -> tuple[float, float]:
-    z = (x / n - p0) / math.sqrt(p0 * (1 - p0) / n)   # SE under H0 uses p0
-    p = {"left": stats.norm.cdf(z), "right": stats.norm.sf(z),
-         "two": 2 * stats.norm.sf(abs(z))}[tail]
-    return z, p
-
-print(one_prop_z(57, 104, 0.5))   # (0.981, 0.3268)
+x, n, p0 = 57, 104, 0.5                         # pregnancy guesses, two-tailed
+p_hat = x / n
+z = (p_hat - p0) / np.sqrt(p0 * (1 - p0) / n)   # SE under H0 uses p0, not p_hat
+p_two = 2 * norm.sf(abs(z))                     # two-tailed: double one tail
+print(round(p_hat, 3), round(z, 3), round(p_two, 4))   # 0.548 0.981 0.3268
+# statsmodels: default SE uses p_hat; prop_var=p0 reproduces Triola's p0-based SE
+z_sm, p_sm = proportions_ztest(x, n, value=p0, alternative="two-sided", prop_var=p0)
+print(round(z_sm, 3), round(p_sm, 4))                  # 0.981 0.3268
+print(np.round(proportions_ztest(x, n, value=p0), 3))  # [0.985 0.325] without prop_var
+# XSORT: 668 girls in 726 births, right-tailed
+z_x, p_x = proportions_ztest(668, 726, value=0.5, alternative="larger", prop_var=0.5)
+print(round(z_x, 2), p_x < 1e-4)                       # 22.64 True (P ~ 0)
 ```
 
 ## In ML

@@ -56,11 +56,21 @@ As with the z-test for means, all three methods agree. Compare with §8-4, where
 
 ```python
 import numpy as np
-from scipy import stats
+from scipy import stats   # t.ppf / t.sf replace Table A-3
+
+n, x_bar, s, mu0 = 40, 172.55, 26.33, 166.3          # boats, H1: mu > 166.3, alpha = 0.05
+se = s / np.sqrt(n)                                  # s stands in for the unknown sigma
+t = (x_bar - mu0) / se
+t_crit, p = stats.t.ppf(0.95, n - 1), stats.t.sf(t, n - 1)   # df = n - 1
+ci = x_bar + np.array([-1, 1]) * t_crit * se         # 90% CI (1 - 2*alpha), one-tailed test
+print(round(t, 3), round(t_crit, 3), round(p, 4), ci.round(2))  # 1.501 1.685 0.0707 [165.54 179.56]
+# WTC lead (raw data): check normality first
 lead = np.array([5.40, 1.10, 0.42, 0.73, 0.48, 1.10])
-print(stats.shapiro(lead).pvalue)                              # 0.0012 -> not normal: stop here
-res = stats.ttest_1samp(lead, popmean=1.5, alternative="greater")
-print(round(res.statistic, 3), round(res.pvalue, 4))           # 0.049 0.4814 (don't trust it)
+print(round(stats.shapiro(lead).pvalue, 4))          # 0.0012 -> not normal: don't trust what follows
+t_lead = (lead.mean() - 1.5) / (lead.std(ddof=1) / np.sqrt(lead.size))  # ddof=1: sample s
+print(round(t_lead, 3), round(stats.t.sf(t_lead, lead.size - 1), 4))   # 0.049 0.4814
+res = stats.ttest_1samp(lead, popmean=1.5, alternative="greater")      # default is two-sided
+print(round(res.statistic, 3), round(res.pvalue, 4))                    # 0.049 0.4814
 ```
 
 ## In ML

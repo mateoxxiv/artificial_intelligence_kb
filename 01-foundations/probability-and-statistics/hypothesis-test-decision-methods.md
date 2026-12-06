@@ -46,12 +46,19 @@ XSORT example (13 of 14 girls, $\hat p = 0.929$, α = 0.05, H1: $p > 0.5$):
 The CI here uses a plain Wald interval, which is poor at n = 14. Treat the lower bound as a rough check. [[adjusted-wald-and-wilson-intervals]] gives a better one.
 
 ```python
-import math
+import numpy as np
+from scipy.stats import norm   # norm.sf / ppf replace Table A-2
+from statsmodels.stats.proportion import proportion_confint
 
-p_hat, n, z90 = 13 / 14, 14, 1.645        # z for a one-sided 90% interval
-se = math.sqrt(p_hat * (1 - p_hat) / n)
-lower = p_hat - z90 * se
-print(round(lower, 3))                     # about 0.816, above 0.5 -> reject H0
+x, n, p0, alpha = 13, 14, 0.5, 0.05              # XSORT, H1: p > 0.5
+p_hat = x / n
+z = (p_hat - p0) / np.sqrt(p0 * (1 - p0) / n)    # test SE uses the claimed p0
+p_value = norm.sf(z)                             # Method 1: right-tail area
+z_crit = norm.ppf(1 - alpha)                     # Method 2: critical value
+lower = p_hat - z_crit * np.sqrt(p_hat * (1 - p_hat) / n)  # Method 3: 90% CI, SE uses p_hat
+print(round(p_value, 4), round(z, 2), round(z_crit, 3), round(lower, 3))  # 0.0007 3.21 1.645 0.815
+# statsmodels: Wald ("normal") interval; one-tailed test at alpha -> confidence 1 - 2*alpha
+print(np.round(proportion_confint(x, n, alpha=2 * alpha, method="normal"), 3))  # [0.815 1.] (upper clipped at 1)
 ```
 
 ## In ML

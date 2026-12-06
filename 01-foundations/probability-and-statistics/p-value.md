@@ -36,12 +36,19 @@ XSORT example ($z = 3.21$):
 - Two-tailed: the book doubles the rounded table value, $2 \times 0.0007 = 0.0014$. More precise computation gives 0.0013.
 
 ```python
-from scipy.stats import norm
+import numpy as np
+from scipy.stats import norm, binom   # norm.sf / cdf replace Table A-2
 
-z = 3.21
-p_right = norm.sf(z)           # area to the right of z
-p_two = 2 * norm.sf(abs(z))    # two-tailed P-value
-print(round(p_right, 4), round(p_two, 4))   # 0.0007  0.0013
+z = 3.21                                   # XSORT statistic
+p_left = norm.cdf(z)                       # left-tailed H1: area to the left
+p_right = norm.sf(z)                       # right-tailed H1: area to the right
+p_two = 2 * norm.sf(abs(z))                # two-tailed: double the tail beyond |z|
+print(round(p_left, 4), round(p_right, 4), round(p_two, 4))   # 0.9993 0.0007 0.0013
+# Exact vs approximate right tail for 13 girls in 14 births
+n, x, p0 = 14, 13, 0.5
+print(round(binom.sf(x - 1, n, p0), 4))    # 0.0009 exact P(X >= 13)
+z_cc = (x - 0.5 - n * p0) / np.sqrt(n * p0 * (1 - p0))   # continuity correction: 12.5
+print(round(norm.sf(z_cc), 4))             # 0.0016
 ```
 
 **Watch out**

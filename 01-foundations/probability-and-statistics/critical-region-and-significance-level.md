@@ -36,11 +36,15 @@ Before you see the data, decide the cutoff: "reject only if a result this extrem
 - **Decision**: if the test statistic falls in the region, reject H0. Otherwise, do not reject.
 
 ```python
-from scipy.stats import norm
+from scipy.stats import norm   # norm.ppf replaces Table A-2
 
 alpha = 0.05
-print(round(norm.ppf(1 - alpha), 3))       # right-tail critical value: 1.645
-print(round(norm.ppf(1 - alpha / 2), 2))   # two-tailed critical value: 1.96
+z_right = norm.ppf(1 - alpha)        # whole alpha in the right tail
+z_left = norm.ppf(alpha)             # whole alpha in the left tail
+z_two = norm.ppf(1 - alpha / 2)      # alpha/2 in each tail -> +-z_two
+print(round(z_right, 3), round(z_left, 3), round(z_two, 2))  # 1.645 -1.645 1.96
+z = 3.21                             # XSORT statistic, H1: p > 0.5
+print(z > z_right)                   # True -> inside the critical region: reject H0
 ```
 
 For XSORT ($z = 3.21$), $3.21 > 1.645$, so the statistic lies in the right-tail region and H0 is rejected.

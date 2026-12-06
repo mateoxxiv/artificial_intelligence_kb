@@ -54,17 +54,25 @@ $\chi^2 = 36(0.01648)^2/0.0230^2 = 18.483$, df = 36.
 Conclusion: there is enough evidence that σ < 0.0230 g, so the process meets the spec.
 
 ```python
-from scipy import stats
-n, s, s0 = 37, 0.01648, 0.0230
-chi2 = (n - 1) * s**2 / s0**2
-print(round(chi2, 3), round(stats.chi2.ppf(0.05, n - 1), 3))  # 18.483 23.269
-print(round(stats.chi2.cdf(chi2, n - 1), 4))                  # 0.0069 (left tail)
-# two-tailed H1 (sigma != sigma0): double the smaller tail
-p_two = min(1, 2 * min(stats.chi2.cdf(chi2, n - 1), stats.chi2.sf(chi2, n - 1)))
-# Non-robustness: exponential data (true sigma = 1), n = 20, two-tailed alpha = 0.05
 import numpy as np
+from scipy import stats   # chi2.ppf / cdf / sf replace Table A-4
+
+n, s, s0 = 37, 0.01648, 0.0230                   # pennies, H1: sigma < 0.0230
+df = n - 1
+chi2 = df * s**2 / s0**2                         # pivot under H0: sigma = s0
+crit_left = stats.chi2.ppf(0.05, df)             # area 0.05 on the LEFT (A-4 column 0.95)
+p_left = stats.chi2.cdf(chi2, df)                # left-tailed P-value
+print(round(chi2, 3), round(crit_left, 3), round(p_left, 4))  # 18.483 23.269 0.0069
+ci = np.sqrt(df * s**2 / stats.chi2.ppf([0.95, 0.05], df))    # 90% CI for sigma (1 - 2*alpha)
+print(ci.round(5))                                             # [0.01385 0.0205]
+# two-tailed H1 (sigma != s0): double the smaller tail, cap at 1
+p_two = min(1, 2 * min(p_left, stats.chi2.sf(chi2, df)))
+print(round(p_two, 4))                                         # 0.0137
+# No SciPy/statsmodels one-liner exists for this test.
+# Non-robustness: exponential data (true sigma = 1), n = 20, two-tailed alpha = 0.05
 v = 19 * np.random.default_rng(0).exponential(1, (20000, 20)).var(axis=1, ddof=1)
-print(((v < stats.chi2.ppf(.025, 19)) | (v > stats.chi2.ppf(.975, 19))).mean())  # ~0.27, not 0.05
+lo, hi = stats.chi2.ppf([0.025, 0.975], 19)
+print(((v < lo) | (v > hi)).mean())                            # ~0.27, not 0.05
 ```
 
 ## In ML

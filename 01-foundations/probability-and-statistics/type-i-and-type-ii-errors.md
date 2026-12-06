@@ -40,11 +40,20 @@ Triola's XSORT example (H1: $p > 0.5$):
 Trade-off at fixed n. Here is a quick check with $n = 14$, rejecting when $X \ge 13$:
 
 ```python
-from scipy.stats import binom
+import numpy as np
+from scipy.stats import binom   # binom.sf / cdf replace Table A-1
 
-alpha = binom.sf(12, 14, 0.5)     # P(X >= 13 | p = 0.5): type I error rate of this rule
-beta = binom.cdf(12, 14, 0.6)     # P(X <= 12 | p = 0.6): type II error if the true p is 0.6
-print(round(alpha, 4), round(beta, 3))   # 0.0009  0.992
+# Rule: reject H0 (p = 0.5) when X >= c, n = 14; suppose the true p is 0.6
+n, p0, p1 = 14, 0.5, 0.6
+c = np.arange(10, 14)                    # cutoffs from loose (10) to strict (13)
+alpha = binom.sf(c - 1, n, p0)           # P(X >= c | p = 0.5): type I error rate
+beta = binom.cdf(c - 1, n, p1)           # P(X <  c | p = 0.6): type II error rate
+for cut, a, b in zip(c, alpha, beta):
+    print(cut, round(a, 4), round(b, 3))
+# 10 0.0898 0.721
+# 11 0.0287 0.876
+# 12 0.0065 0.96
+# 13 0.0009 0.992   <- strict rule: tiny alpha, huge beta
 ```
 
 The rule is very strict, so α is tiny and β is huge. Loosen the cutoff and β drops, but α rises.

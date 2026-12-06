@@ -51,16 +51,18 @@ Conclusion: there is not enough evidence that the mean weight exceeds 166.3 lb. 
 **Knowing σ is rare.** In practice σ is unknown, you plug in $s$, and the statistic follows the [[student-t-distribution]]: that is the [[one-mean-t-test]] (§8-5). This section is the clean teaching case.
 
 ```python
-import math
-from scipy import stats
+import numpy as np
+from scipy.stats import norm   # norm.sf / ppf replace Table A-2
 
-def one_mean_z(x_bar: float, mu0: float, sigma: float, n: int, tail: str = "two"):
-    z = (x_bar - mu0) / (sigma / math.sqrt(n))   # SE = sigma/sqrt(n), the same under H0 and the CI
-    p = {"left": stats.norm.cdf(z), "right": stats.norm.sf(z),
-         "two": 2 * stats.norm.sf(abs(z))}[tail]
-    return z, p
-
-print(one_mean_z(172.55, 166.3, 26, 40, "right"))   # (1.520, 0.0642)
+n, x_bar, sigma, mu0, alpha = 40, 172.55, 26, 166.3, 0.05   # boats, H1: mu > 166.3
+se = sigma / np.sqrt(n)                         # same SE for the test and the CI
+z = (x_bar - mu0) / se
+p_right = norm.sf(z)                            # Method 1: right-tail area
+z_crit = norm.ppf(1 - alpha)                    # Method 2: critical value
+ci = x_bar + np.array([-1, 1]) * z_crit * se    # Method 3: 90% CI (1 - 2*alpha)
+print(round(se, 3), round(z, 3), round(p_right, 4))   # 4.111 1.52 0.0642
+print(round(z_crit, 3), ci.round(1))                  # 1.645 [165.8 179.3]
+# No library one-liner: statsmodels ztest needs raw data and plugs in s, not a known sigma
 ```
 
 ## In ML

@@ -49,29 +49,31 @@ $$n = \left(\frac{z_\alpha\sqrt{p_0 q_0} + z_\beta\sqrt{p_1 q_1}}{p_1 - p_0}\rig
 The book's text says the power at $p = 0.7$ is 0.564. That conflicts with the table and the formula, which give 0.436 for power and 0.564 for β. Treat 0.564 as β. The book also says the values were computed exactly, but they match the normal approximation, not exact binomial calculations.
 
 ```python
-import math
-from scipy.stats import norm, binom
+import numpy as np
+from scipy.stats import norm, binom   # norm / binom replace the printed tables
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
 
-def power_normal(p0: float, p1: float, n: int, alpha: float = 0.05) -> float:
-    """Power of the one-sided z-test of H0: p = p0 against H1: p > p0."""
-    z = norm.ppf(1 - alpha)
-    numerator = (p1 - p0) * math.sqrt(n) - z * math.sqrt(p0 * (1 - p0))
-    return norm.cdf(numerator / math.sqrt(p1 * (1 - p1)))
+def power_normal(p0, p1, n, alpha=0.05):
+    """Power of the right-tailed z-test of H0: p = p0 when the true p is p1."""
+    z_a = norm.ppf(1 - alpha)
+    return float(norm.cdf(((p1 - p0) * np.sqrt(n) - z_a * np.sqrt(p0 * (1 - p0))) / np.sqrt(p1 * (1 - p1))))
 
-def power_exact(p0: float, p1: float, n: int, alpha: float = 0.05) -> float:
+def power_exact(p0, p1, n, alpha=0.05):
     """Exact binomial power: smallest cutoff c with P(X >= c | p0) <= alpha."""
     c = min(k for k in range(n + 1) if binom.sf(k - 1, n, p0) <= alpha)
-    return binom.sf(c - 1, n, p1)
+    return float(binom.sf(c - 1, n, p1))
 
-def sample_size(p0: float, p1: float, alpha: float = 0.05, power: float = 0.80) -> int:
-    """Smallest n for the normal-approximation test to reach the target power."""
-    z_a, z_b = norm.ppf(1 - alpha), norm.ppf(power)
-    n = ((z_a * math.sqrt(p0 * (1 - p0)) + z_b * math.sqrt(p1 * (1 - p1))) / (p1 - p0)) ** 2
-    return math.ceil(n)
-
-print([round(power_normal(0.5, p1, 14), 3) for p1 in (0.6, 0.7, 0.8, 0.9)])  # [0.18, 0.436, 0.773, 0.988]
-print([round(power_exact(0.5, p1, 14), 3) for p1 in (0.6, 0.7, 0.8, 0.9)])   # [0.124, 0.355, 0.698, 0.956]
-print(sample_size(0.5, 0.4))   # 153, Triola's Example 12
+p1s = (0.6, 0.7, 0.8, 0.9)
+print([round(power_normal(0.5, p1, 14), 3) for p1 in p1s])  # [0.18, 0.436, 0.773, 0.988]
+print([round(power_exact(0.5, p1, 14), 3) for p1 in p1s])   # [0.124, 0.355, 0.698, 0.956]
+# Sample size, Example 12: p0 = 0.5 -> p1 = 0.4, alpha = 0.05, power = 0.80
+p0, p1, z_a, z_b = 0.5, 0.4, norm.ppf(0.95), norm.ppf(0.80)
+n = ((z_a * np.sqrt(p0 * (1 - p0)) + z_b * np.sqrt(p1 * (1 - p1))) / (p1 - p0)) ** 2
+print(round(n, 1), int(np.ceil(n)))                         # 152.5 153
+# statsmodels: arcsine effect size h, not Triola's formula (agrees here; at n = 14 it differs a bit)
+h = proportion_effectsize(p1, p0)                           # h < 0 because p1 < p0; ratio=0: one sample
+print(round(NormalIndPower().solve_power(h, alpha=0.05, power=0.80, ratio=0, alternative="smaller"), 1))  # 152.5
 ```
 
 The exact binomial version is lower because the discrete cutoff at n = 14 forces α down to 0.029. Triola's numbers match the normal approximation.

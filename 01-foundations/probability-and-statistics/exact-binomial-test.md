@@ -45,12 +45,19 @@ $$P = 2\,P(X \ge 57) = 2(0.18879) = 0.3776 > 0.05 \Rightarrow \text{fail to reje
 Same decision, but the approximation understates $P$ by 0.05 here. Almost all of the gap is the dropped [[continuity-correction]]: using $x - 0.5 = 56.5$ gives $P = 0.3775$.
 
 ```python
+import numpy as np
+from math import comb
 from scipy import stats
 
-n, x, p0 = 104, 57, 0.5
-right = stats.binom.sf(x - 1, n, p0)     # P(X >= x): sf is P(X > x-1)
-print(round(right, 5), round(2 * right, 4))         # 0.18879 0.3776
-print(round(stats.binomtest(x, n, p0).pvalue, 4))   # 0.3776
+n, x, p0 = 104, 57, 0.5                                   # pregnancy guesses, two-tailed
+k = np.arange(x, n + 1)                                   # outcomes at least as extreme as x
+terms = np.array([comb(n, int(j)) for j in k]) * p0**k * (1 - p0) ** (n - k)
+right = terms.sum()                                       # P(X >= 57) from the binomial formula
+p_two = min(1, 2 * right)                                 # p_hat > p0: double the right tail, cap at 1
+print(round(right, 5), round(p_two, 4))                   # 0.18879 0.3776
+print(round(stats.binom.sf(x - 1, n, p0), 5))             # 0.18879 (sf(x-1) = P(X > x-1) = P(X >= x))
+# SciPy: its two-sided rule sums outcomes no more likely than x; equals doubling only if p0 = 0.5
+print(round(stats.binomtest(x, n, p0, alternative="two-sided").pvalue, 4))  # 0.3776
 ```
 
 Caveat: doubling one tail can push $P$ above 1 when $x$ is near $np_0$; cap it at 1. With $p_0 \ne 0.5$ the binomial is asymmetric, and `binomtest` uses a different two-sided rule (sum all outcomes no more likely than the observed one), so its answer can differ from Triola's doubling.

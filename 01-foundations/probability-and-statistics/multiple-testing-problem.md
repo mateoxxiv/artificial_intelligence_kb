@@ -33,9 +33,21 @@ The union bound from [[addition-rule]] gives a quick upper bound that does not n
 A common fix is the Bonferroni correction: test each hypothesis at $\alpha / m$. Triola's §8-2 states the problem only. The correction below is an outside addition, not from the book.
 
 ```python
-alpha, m = 0.05, 12
-print(round(1 - (1 - alpha) ** m, 3))   # P(at least one false positive): 0.46
-print(round(alpha / m, 4))              # Bonferroni per-test level: 0.0042
+import numpy as np
+from statsmodels.stats.multitest import multipletests
+
+alpha, m = 0.05, 12                          # 12 zodiac subgroups, each tested at 5%
+print(round(1 - (1 - alpha) ** m, 3))        # P(at least one false positive), independent: 0.46
+print(round(m * alpha, 2))                   # union bound, no independence needed: 0.6
+print(round(alpha / m, 4))                   # Bonferroni per-test level: 0.0042
+# Simulation: 12 true nulls -> uniform P-values; how often does at least one test reject?
+pvals = np.random.default_rng(0).uniform(size=(100_000, m))
+print(round((pvals <= alpha).any(axis=1).mean(), 2))      # ~0.46
+print(round((pvals <= alpha / m).any(axis=1).mean(), 3))  # ~0.049 with Bonferroni
+# statsmodels: correct a family of P-values (two "significant" signs out of 12)
+p_signs = [0.03, 0.04] + [0.50] * 10
+reject, p_adj, _, _ = multipletests(p_signs, alpha=alpha, method="bonferroni")
+print(reject.any(), p_adj[:2])               # False [0.36 0.48]
 ```
 
 ## In ML
