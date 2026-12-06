@@ -45,11 +45,16 @@ $F = 0.08700^2/0.06194^2 = 1.9729 > F_{0.025}(39, 39) = 1.8907$, so reject, P = 
 ```python
 from scipy import stats
 
-s1, s2, n1, n2 = 0.08700, 0.06194, 40, 40
+s1, s2, n1, n2 = 0.08700, 0.06194, 40, 40          # pre-1964 has the larger s
 F = s1**2 / s2**2                                  # larger variance on top
-crit = stats.f.ppf(1 - 0.025, n1 - 1, n2 - 1)
-p = 2 * stats.f.sf(F, n1 - 1, n2 - 1)              # two-tailed
+d1, d2 = n1 - 1, n2 - 1
+crit = stats.f.ppf(1 - 0.025, d1, d2)              # Table A-5, alpha/2 in right tail
+p = 2 * stats.f.sf(F, d1, d2)                      # two-tailed
 print(round(F, 4), round(crit, 4), round(p, 4))    # 1.9729 1.8907 0.0368
+lo = F / stats.f.ppf(0.975, d1, d2)                # CI for sigma1^2 / sigma2^2
+hi = F * stats.f.ppf(0.975, d2, d1)
+print(round(lo**0.5, 2), round(hi**0.5, 2))        # 1.02 1.93  (CI for sigma1/sigma2)
+# SciPy and statsmodels have no F test for two variances: stats.f is all you need
 ```
 
 **Non-robustness** — true Type I error at nominal 0.05, H0 true, $n = 20$ each, 20 000 runs: normal 0.053, $t_5$ 0.160, exponential 0.266, uniform 0.006. Heavy tails inflate $s^2$ erratically, so the F test mistakes tail shape for a difference in spread. The t test averages that noise away by the CLT. The F test doesn't, because $s^2$'s variance depends on the population's kurtosis. This is why [[robust-tests-for-equal-variances]] exist.

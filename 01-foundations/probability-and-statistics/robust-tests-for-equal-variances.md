@@ -54,9 +54,13 @@ from scipy import stats
 
 rng = np.random.default_rng(0)
 x, y = rng.exponential(size=20), rng.exponential(size=20)
-dx, dy = np.abs(x - np.median(x)), np.abs(y - np.median(y))
-print(stats.ttest_ind(dx, dy).pvalue)                # Brown-Forsythe by hand
-print(stats.levene(x, y, center="median").pvalue)    # same P (Levene F = t^2)
+dx, dy = np.abs(x - np.median(x)), np.abs(y - np.median(y))   # median, not mean
+n1, n2 = len(dx), len(dy)                                     # pooled t on the deviations
+sp2 = ((n1 - 1) * dx.var(ddof=1) + (n2 - 1) * dy.var(ddof=1)) / (n1 + n2 - 2)
+t = (dx.mean() - dy.mean()) / np.sqrt(sp2 / n1 + sp2 / n2)
+print(t**2, 2 * stats.t.sf(abs(t), n1 + n2 - 2))   # Brown-Forsythe by hand: F = t^2 = 2.204, P = 0.1459
+print(stats.levene(x, y, center="median"))         # same F = 2.204, P = 0.1459
+print(stats.levene(x, y, center="mean").pvalue)    # 0.0285: Levene's 1960 original, skew-biased
 ```
 
 ## In ML

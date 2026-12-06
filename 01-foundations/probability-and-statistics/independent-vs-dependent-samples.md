@@ -44,8 +44,15 @@ import numpy as np
 from scipy import stats
 
 before = np.array([70, 80, 90]); after = np.array([72, 83, 91])
-print(stats.ttest_rel(after, before))                   # t = 3.46, df = 2, P = 0.074
-print(stats.ttest_ind(after, before, equal_var=False))  # t = 0.25, P = 0.81
+d = after - before                                       # paired: work on differences
+se_paired = d.std(ddof=1) / np.sqrt(len(d))              # ddof=1: sample s_d
+t_paired = d.mean() / se_paired
+print(round(se_paired, 3), round(t_paired, 2), round(2 * stats.t.sf(t_paired, len(d) - 1), 3))
+# 0.577 3.46 0.074  (df = n - 1 = 2)
+se_ind = np.sqrt(after.var(ddof=1) / 3 + before.var(ddof=1) / 3)  # ignores s_xy
+print(round(se_ind, 2), round(d.mean() / se_ind, 2))     # 7.98 0.25
+print(stats.ttest_rel(after, before))                    # t = 3.46, df = 2, P = 0.074
+print(stats.ttest_ind(after, before, equal_var=False))   # t = 0.25, P = 0.81 (Welch df)
 ```
 
 Same data, a 14× larger t: the independent SE (7.98) includes the 10 kg spread between people, and the paired SE (0.577) doesn't.

@@ -48,11 +48,17 @@ Word counts: $\nu = 364.26$ vs. Triola's 185, giving critical values 1.966 vs. 1
 import numpy as np
 from scipy import stats
 
+def welch_df(a, b, k1, k2):                     # Formula 9-1, a = s1^2/n1, b = s2^2/n2
+    return (a + b)**2 / (a**2 / k1 + b**2 / k2)
+
+nu = welch_df(8632.5**2 / 186, 7301.2**2 / 210, 185, 209)    # word counts
+print(round(nu, 2), round(stats.t.ppf(0.975, nu), 3))        # 364.26 1.966 (min rule: df 185)
+
 rng = np.random.default_rng(1); R, n1, n2 = 20_000, 6, 40   # H0 true; group 1 small and noisy
 x, y = rng.normal(0, 10, (R, n1)), rng.normal(0, 1, (R, n2))
-A, B = x.var(1, ddof=1) / n1, y.var(1, ddof=1) / n2
+A, B = x.var(1, ddof=1) / n1, y.var(1, ddof=1) / n2         # ddof=1: sample variances
 t = (x.mean(1) - y.mean(1)) / np.sqrt(A + B)
-nu = (A + B)**2 / (A**2 / (n1 - 1) + B**2 / (n2 - 1))
+nu = welch_df(A, B, n1 - 1, n2 - 1)                         # scipy's equal_var=False uses this
 for name, df in [("min", n1 - 1), ("welch", nu), ("n1+n2-2", n1 + n2 - 2)]:
     print(name, np.mean(abs(t) > stats.t.ppf(0.975, df)))   # 0.049, 0.049, 0.093
 ```

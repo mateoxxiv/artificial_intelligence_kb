@@ -48,13 +48,20 @@ Word counts, pooled: $s_p = 7954.1$, SE $= 800.9$, $t = -0.682$, df 394, $P = 0.
 import numpy as np
 from scipy import stats
 
+def pooled_p(x, y):                                  # manual pooled t, one test per row
+    n1, n2 = x.shape[1], y.shape[1]
+    sp2 = ((n1 - 1) * x.var(1, ddof=1) + (n2 - 1) * y.var(1, ddof=1)) / (n1 + n2 - 2)
+    t = (x.mean(1) - y.mean(1)) / np.sqrt(sp2 / n1 + sp2 / n2)
+    return 2 * stats.t.sf(np.abs(t), n1 + n2 - 2)    # exact t_{n1+n2-2} if sigma1 = sigma2
+
 rng = np.random.default_rng(2)
 for n1, sd1, n2, sd2 in [(10, 1, 10, 1), (20, 3, 20, 1), (10, 3, 40, 1), (40, 3, 10, 1)]:
     x, y = rng.normal(0, sd1, (20_000, n1)), rng.normal(0, sd2, (20_000, n2))
-    pooled = stats.ttest_ind(x, y, axis=1, equal_var=True).pvalue < 0.05
-    welch = stats.ttest_ind(x, y, axis=1, equal_var=False).pvalue < 0.05
-    print(n1, sd1, n2, sd2, pooled.mean(), welch.mean())
-# pooled: 0.051, 0.053, 0.258 (noisy small group), 0.002 (noisy big group); welch ≈ 0.05 throughout
+    p_pool = pooled_p(x, y)                          # same as ttest_ind(equal_var=True)
+    assert np.allclose(p_pool, stats.ttest_ind(x, y, axis=1, equal_var=True).pvalue)
+    p_welch = stats.ttest_ind(x, y, axis=1, equal_var=False).pvalue
+    print(n1, sd1, n2, sd2, np.mean(p_pool < 0.05), np.mean(p_welch < 0.05))
+# pooled: 0.051, 0.055, 0.256 (noisy small group), 0.001 (noisy big group); welch ≈ 0.05 throughout
 ```
 
 With equal n the pooled test survives unequal variances. With unequal n it doesn't. The direction depends on which group is noisy.

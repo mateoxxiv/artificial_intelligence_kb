@@ -46,16 +46,21 @@ $$(\hat p_1 - \hat p_2) \pm E, \qquad E = z_{\alpha/2}\sqrt{\frac{\hat p_1\hat q
 **Two warnings** — (1) The CI is **not** equivalent to the test (different SEs), so test with P-value or critical value, estimate with the CI. (2) Do not test equality by checking whether two separate CIs overlap. That rule is too conservative and has less power.
 
 ```python
-import math
+import numpy as np
 from scipy import stats
+from statsmodels.stats.proportion import proportions_ztest, confint_proportions_2indep
 
-def two_prop_z(x1: int, n1: int, x2: int, n2: int) -> tuple[float, float]:
-    pb = (x1 + x2) / (n1 + n2)                       # pooled: H0 says one shared rate
-    se = math.sqrt(pb * (1 - pb) * (1 / n1 + 1 / n2))
-    z = (x1 / n1 - x2 / n2) / se
-    return z, stats.norm.cdf(z)                      # left-tailed P-value
-
-print(two_prop_z(41, 11541, 52, 9853))               # (-1.912, 0.0280)
+x = np.array([41, 52]); n = np.array([11541, 9853])    # with airbags, without
+p1, p2 = x / n
+pb = x.sum() / n.sum()                                 # pooled: H0 says one shared rate
+z = (p1 - p2) / np.sqrt(pb * (1 - pb) * (1 / n[0] + 1 / n[1]))
+print(f"{pb:.6f} {z:.3f} {stats.norm.cdf(z):.4f}")    # 0.004347 -1.912 0.0280 (left tail)
+se_ci = np.sqrt(p1 * (1 - p1) / n[0] + p2 * (1 - p2) / n[1])   # CI: separate p-hats
+e = stats.norm.ppf(0.95) * se_ci                       # 90% CI <-> one-tailed alpha 0.05
+print(round(p1 - p2 - e, 6), round(p1 - p2 + e, 6))    # -0.003232 -0.000218
+print(proportions_ztest(x, n, alternative="smaller"))  # pooled SE by default: -1.912 0.0280
+print(confint_proportions_2indep(x[0], n[0], x[1], n[1],
+                                 method="wald", alpha=0.10))  # "wald" = Triola's unpooled CI
 ```
 
 ## In ML
