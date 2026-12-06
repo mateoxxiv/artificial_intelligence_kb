@@ -41,8 +41,25 @@ Several standard statistics are built from quartiles and percentiles:
 
 ```python
 import numpy as np
-q1, q2, q3 = np.percentile(data, [25, 50, 75])
-iqr = q3 - q1        # note: numpy's default interpolation differs from Triola's
+# 35 movie budgets ($M), sorted: reconstructed to match the landmarks Triola states (Table 3-4); verify against the book
+data = np.array([4.5, 5, 6.5, 7, 20, 20, 29, 30, 35, 40, 40, 41, 50, 52, 60, 65, 68, 68,
+                 70, 70, 70, 72, 74, 75, 80, 100, 113, 116, 120, 125, 132, 150, 160, 200, 225])
+
+def triola_percentile(sorted_data, k):              # §3-4 locator rule, 1-based positions
+    L = k / 100 * sorted_data.size
+    if L == int(L):
+        return (sorted_data[int(L) - 1] + sorted_data[int(L)]) / 2
+    return sorted_data[int(np.ceil(L)) - 1]
+
+q1, q2, q3 = (triola_percentile(data, k) for k in (25, 50, 75))
+print(q1, q2, q3)                    # 35.0 68.0 113.0   (L = 8.75 → 9th value for Q1)
+iqr = q3 - q1
+print(iqr, iqr / 2, (q1 + q3) / 2)   # 78.0 39.0 74.0   IQR, semi-IQR, midquartile
+print(triola_percentile(data, 90) - triola_percentile(data, 10))   # 143.0  10–90 percentile range
+
+# NumPy's default 'linear' rule disagrees on Q1 and Q3; this method matches Triola
+print(np.percentile(data, [25, 50, 75]))                                   # [ 37.5  68.  106.5]
+print(np.percentile(data, [25, 50, 75], method="averaged_inverted_cdf"))   # [ 35.  68. 113.]
 ```
 
 > **No universal convention** — like percentiles, quartile values vary by software (Excel's `QUARTILE.INC` vs `.EXC`, etc.). Expect small discrepancies from the hand method and report your rule.

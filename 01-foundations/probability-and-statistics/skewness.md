@@ -38,10 +38,14 @@ Two directions (the sign convention follows the tail, not the peak):
 ```python
 import numpy as np
 from scipy.stats import skew
-x = np.array([-100,1,1.5,1.7,1.8,2,3,4,5,50,50,60])
-x.mean()      # 6.7  — greater than the median...
-np.median(x)  # 2.5  ...even though the data is left-skewed
-skew(x)       # < 0  → the (moment-based) skewness confirms LEFT skew
+x = np.array([-100, 1, 1.5, 1.7, 1.8, 2, 3, 4, 5, 50, 50, 60])
+
+print(round(x.mean(), 1), np.median(x))   # 6.7 2.5 — mean > median...
+# ...yet the shape is LEFT-skewed. Moment skewness: mean cubed deviation / (pop. SD)^3
+d = x - x.mean()
+g1 = np.mean(d**3) / np.mean(d**2) ** 1.5
+print(round(g1, 3))                       # -1.277 → negative = left skew
+print(round(skew(x), 3))                  # -1.277 same (SciPy's default bias=True = this formula)
 ```
 
 ## In ML

@@ -39,10 +39,21 @@ Then: mark each outlier with its own symbol (\*), and shorten the whiskers to th
 
 ```python
 import numpy as np
-q1, med, q3 = np.percentile(data, [25, 50, 75])
-lo, hi = q1 - 1.5*(q3-q1), q3 + 1.5*(q3-q1)     # the 1.5·IQR fences
-outliers = data[(data < lo) | (data > hi)]
-# matplotlib: plt.boxplot(data)  → modified boxplot by default
+# 35 movie budgets ($M), sorted: reconstructed to match the landmarks Triola states (Table 3-4); verify against the book
+data = np.array([4.5, 5, 6.5, 7, 20, 20, 29, 30, 35, 40, 40, 41, 50, 52, 60, 65, 68, 68,
+                 70, 70, 70, 72, 74, 75, 80, 100, 113, 116, 120, 125, 132, 150, 160, 200, 225])
+
+# Triola's quartile rule; NumPy's default 'linear' would give Q3 = 106.5, not 113
+q1, med, q3 = np.percentile(data, [25, 50, 75], method="averaged_inverted_cdf")
+print(data.min(), q1, med, q3, data.max())   # 4.5 35.0 68.0 113.0 225.0
+
+def fences(q1, q3):
+    iqr = q3 - q1
+    return q1 - 1.5 * iqr, q3 + 1.5 * iqr    # modified-boxplot outlier fences
+
+lo, hi = fences(q1, q3)
+print(lo, hi, data[(data < lo) | (data > hi)])   # -82.0 230.0 [] → no budget outliers
+print(fences(68, 80))                            # (50.0, 98.0) female pulse: 104, 124 are outliers
 ```
 
 ## In ML

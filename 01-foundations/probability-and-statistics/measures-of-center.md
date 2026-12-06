@@ -44,12 +44,17 @@ For a sample of size $n$ with values $x$ (population size $N$):
 
 ```python
 import numpy as np
-from scipy import stats
 x = np.array([27531, 15684, 5638, 27997, 25433])
-x.mean()            # 20456.6  — pulled down by the small 5638
-np.median(x)        # 25433.0  — resistant
-stats.mode(x)       # no repeat → each value once
-(x.max()+x.min())/2 # 16817.5  — midrange, uses only extremes
+
+mean = x.sum() / x.size                       # 20456.6 — pulled down by the small 5638
+xs = np.sort(x)
+n = xs.size
+median = xs[n // 2] if n % 2 else (xs[n//2 - 1] + xs[n//2]) / 2   # 25433 — resistant
+values, counts = np.unique(x, return_counts=True)
+modes = values[counts == counts.max()] if counts.max() > 1 else None  # None — no repeats
+midrange = (x.max() + x.min()) / 2            # 16817.5 — uses only the extremes
+print(mean, median, modes, midrange)
+print(np.mean(x), np.median(x))               # 20456.6 25433.0 — library check
 ```
 
 ## In ML

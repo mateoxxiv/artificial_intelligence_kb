@@ -39,8 +39,11 @@ This is an **approximation** of the true mean — it discards the exact values i
 ```python
 import numpy as np
 grades  = np.array([4, 4, 3, 2, 0])   # A A B C F → quality points
-credits = np.array([3, 4, 3, 3, 1])   # weights
-np.average(grades, weights=credits)   # 3.07  (= 43/14)
+credits = np.array([3, 4, 3, 3, 1])   # weights w
+
+gpa = (credits * grades).sum() / credits.sum()   # Σ(w·x) / Σw = 43 / 14
+print(round(gpa, 2), grades.mean())              # 3.07 2.6 — the unweighted mean differs
+print(round(np.average(grades, weights=credits), 2))   # 3.07 — NumPy one-liner
 ```
 
 > ⚠️ **The per-capita trap (Triola Ex. 7).** The mean of the 50 U.S. state per-capita incomes ($33,442) is *not* the national per-capita income ($34,586) — states have wildly different populations, so you must **weight each state's mean by its population**. Averaging means without weights silently assumes equal group sizes.

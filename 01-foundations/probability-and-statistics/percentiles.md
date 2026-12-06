@@ -42,11 +42,25 @@ $$\text{percentile of }x=\frac{\text{number of values} < x}{\text{total number o
 
 ```python
 import numpy as np
-data = np.sort(budgets)
-pct_of = (np.sum(data < 29) / data.size) * 100      # value → percentile
-# value at a percentile — numpy's default 'linear' interpolation, which can differ
-# slightly from Triola's locator rule (no numpy method matches it exactly):
-p90 = np.percentile(data, 90, method="linear")       # software methods vary!
+# 35 movie budgets ($M), sorted: reconstructed to match the landmarks Triola states (Table 3-4); verify against the book
+data = np.array([4.5, 5, 6.5, 7, 20, 20, 29, 30, 35, 40, 40, 41, 50, 52, 60, 65, 68, 68,
+                 70, 70, 70, 72, 74, 75, 80, 100, 113, 116, 120, 125, 132, 150, 160, 200, 225])
+
+# (1) value → percentile: share of values strictly below x
+print(round(np.sum(data < 29) / data.size * 100))      # 17
+
+# (2) percentile → value: Triola's locator rule (positions are 1-based)
+def triola_percentile(sorted_data, k):
+    L = k / 100 * sorted_data.size
+    if L == int(L):                                     # integer → mean of L-th and (L+1)-th
+        return (sorted_data[int(L) - 1] + sorted_data[int(L)]) / 2
+    return sorted_data[int(np.ceil(L)) - 1]             # not integer → round L up
+
+print(triola_percentile(data, 90), triola_percentile(data, 60))   # 150.0 71.0
+# NumPy's DEFAULT ('linear') interpolates between neighbours → disagrees with the book
+print(np.percentile(data, [90, 60]))                    # [142.8  70.8]
+# 'averaged_inverted_cdf' is the same rule as Triola's locator
+print(np.percentile(data, [90, 60], method="averaged_inverted_cdf"))  # [150.  71.]
 ```
 
 > **Warning** — calculators and libraries disagree on the interpolation rule, so a computed percentile may differ slightly from the hand method. State which convention you used.

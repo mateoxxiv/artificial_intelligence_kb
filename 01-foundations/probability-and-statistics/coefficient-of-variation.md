@@ -37,9 +37,15 @@ You *cannot* compare 3.02 in against 26.33 lb — but you *can* compare 4.42% ag
 
 ```python
 import numpy as np
+
 def cv(data):
     data = np.asarray(data, float)
-    return data.std(ddof=1) / data.mean() * 100   # sample CV in %
+    return data.std(ddof=1) / data.mean() * 100   # ddof=1 → sample s (NumPy default is ddof=0)
+
+# Triola's summary statistics (raw data not needed for the formula)
+print(round(3.02 / 68.34 * 100, 2))     # 4.42  heights (in)
+print(round(26.33 / 172.55 * 100, 2))   # 15.26 weights (lb)
+print(round(cv([1, 3, 14]), 1))         # 116.7 → s = 7.0 over mean 6.0
 ```
 
 > **When to use which:** compare raw standard deviations *only* when datasets share the same units/scale **and** similar means. Otherwise — different units, or very different means — switch to the CV.

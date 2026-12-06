@@ -45,10 +45,19 @@ Chebyshev's 75% is *consistent* with (and weaker than) the normal case's 95% —
 
 ```python
 import numpy as np
+
 def chebyshev_min_fraction(K):
-    return 1 - 1/K**2 if K > 1 else 0.0
-chebyshev_min_fraction(2)  # 0.75
-chebyshev_min_fraction(3)  # 0.888...
+    return 1 - 1 / K**2 if K > 1 else 0.0   # vacuous for K <= 1
+
+print(chebyshev_min_fraction(2), chebyshev_min_fraction(3))   # 0.75 0.888...
+mean, s = 100, 15                            # Triola's IQ example
+for K in (2, 3):
+    print(K, mean - K * s, mean + K * s)     # 2 70 130 / 3 55 145
+
+# Holds for ANY shape: check on a strongly right-skewed sample
+x = np.random.default_rng(0).exponential(size=10_000)
+within_2s = np.mean(np.abs(x - x.mean()) <= 2 * x.std(ddof=1))
+print(within_2s >= chebyshev_min_fraction(2), round(within_2s, 3))  # True ~0.95
 ```
 
 ## In ML

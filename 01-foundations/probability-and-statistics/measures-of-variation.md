@@ -64,9 +64,17 @@ $s^2$ and $\sigma^2$. It's the key quantity for inference (ANOVA, the additivity
 ```python
 import numpy as np
 x = np.array([1, 3, 14])
-x.std(ddof=1)   # 7.0   sample s   (ddof=1 → divide by n-1)
-x.std(ddof=0)   # 5.72  population σ (divide by N)
-x.var(ddof=1)   # 49.0  sample variance s²
+n = x.size
+
+dev = x - x.mean()                         # -5, -3, 8 (always sum to 0)
+mad = np.abs(dev).sum() / n                # 5.33 mean absolute deviation
+s = np.sqrt((dev**2).sum() / (n - 1))      # 7.0  formula 3-4: 98 / 2 = 49 → √49
+s_short = np.sqrt((n * (x**2).sum() - x.sum()**2) / (n * (n - 1)))  # 7.0 formula 3-5
+sigma = np.sqrt((dev**2).sum() / n)        # 5.72 population σ (divide by N)
+print(dev, round(mad, 2), s, s_short, round(sigma, 2))
+
+# NumPy's default is ddof=0 (population!) — pass ddof=1 for Triola's sample s
+print(x.std(ddof=1), round(x.std(), 2), x.var(ddof=1))   # 7.0 5.72 49.0
 ```
 
 ## Interpreting s — three tools

@@ -43,9 +43,18 @@ The **unusual** cutoff comes straight from §3-3's range rule of thumb (most dat
 
 ```python
 import numpy as np
+
 def zscore(x, data):
     d = np.asarray(data, float)
-    return (x - d.mean()) / d.std(ddof=1)   # ddof=1 → sample s
+    return (x - d.mean()) / d.std(ddof=1)   # ddof=1 → sample s (NumPy default ddof=0 is σ)
+
+# Triola's worked values from summary statistics: z = (x - x̄) / s, round to 2 decimals
+print(round((76.2 - 68.34) / 3.02, 2))      # 2.6 (= 2.60) height
+print(round((237.1 - 172.55) / 26.33, 2))   # 2.45  weight → the height is more extreme
+print(round((61.3 - 68.34) / 3.02, 2))      # -2.33 below the mean and unusual (|z| > 2)
+
+z = zscore(np.array([1, 3, 14]), [1, 3, 14])
+print(np.round(z, 2), round(z.mean(), 10), z.std(ddof=1))   # [-0.71 -0.43  1.14] 0.0 1.0
 ```
 
 ## In ML
