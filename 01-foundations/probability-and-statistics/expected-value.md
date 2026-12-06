@@ -39,9 +39,16 @@ Expected value **is** the [[mean-and-variance-of-a-probability-distribution|mean
 Both are negative (the house always wins long-run — see [[odds]]), but craps loses *less* per bet, so it's the better decision. Higher $E$ wins, even when the flashier bet offers a bigger jackpot.
 
 ```python
-# Roulette: net gain and its probabilities
-x = [-5, 175]; P = [37/38, 1/38]
-E = sum(xi*pi for xi,pi in zip(x,P))     # ≈ -0.263  → about -26 cents
+import numpy as np
+
+# Net gain x and its probability P(x) for a $5 bet
+roulette_x, roulette_p = np.array([-5, 175]), np.array([37/38, 1/38])
+craps_x, craps_p = np.array([-5, 5]), np.array([251/495, 244/495])
+
+e_roulette = np.sum(roulette_x * roulette_p)   # -0.263 → about -26 cents
+e_craps = np.sum(craps_x * craps_p)            # -0.071 → about -7 cents
+print(round(e_roulette, 3), round(e_craps, 3))
+print("better bet:", "craps" if e_craps > e_roulette else "roulette")  # craps
 ```
 
 ## In ML

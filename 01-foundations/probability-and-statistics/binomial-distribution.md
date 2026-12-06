@@ -57,22 +57,24 @@ Rule of thumb: approximation valid when np ≥ 5 and n(1−p) ≥ 5.
 ```python
 import numpy as np
 from math import comb
+from scipy.stats import binom
 
-def binomial_pmf(k, n, p):
-    return comb(n, k) * (p**k) * ((1-p)**(n-k))
+n, p = 5, 0.75                        # pea pods: success = green, p = 0.75
+one_way = p**3 * (1 - p)**2           # one specific sequence (GGGNN)
+print(round(one_way, 4), comb(5, 3))  # 0.0264 10 arrangements
+pmf = np.array([comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n + 1)])
+print(pmf.round(3))       # [0.001 0.015 0.088 0.264 0.396 0.237]
+print(pmf.sum())          # 1.0
 
-# P(exactly 3 successes in 10 trials, p=0.3)
-print(f"P(X=3) = {binomial_pmf(3, 10, 0.3):.4f}")  # ~0.2668
+k = np.arange(n + 1)
+mu = np.sum(k * pmf)                  # = np
+var = np.sum((k - mu)**2 * pmf)       # = np(1-p)
+print(mu, var)                        # 3.75 0.9375
 
-# Verify probabilities sum to 1
-n, p = 10, 0.3
-total = sum(binomial_pmf(k, n, p) for k in range(n+1))
-print(f"Sum of all probs: {total:.6f}")  # must be 1.0
-
-# Verify E[X] and Var(X) by simulation
-samples = np.random.binomial(n=n, p=p, size=100000)
-print(f"E[X]   = {samples.mean():.4f}  (expected {n*p})")
-print(f"Var(X) = {samples.var():.4f}  (expected {n*p*(1-p):.4f})")
+# SciPy equivalent (replaces Triola's Table A-1)
+print(binom.pmf(3, n, p).round(4))    # 0.2637
+print(binom.sf(3, n, p).round(4))     # 0.6328  P(X >= 4): sf(x) = P(X > x)
+print(binom.mean(n, p), binom.var(n, p))  # 3.75 0.9375
 ```
 
 > Runnable: [[code/foundations/binomial_distribution.py]]

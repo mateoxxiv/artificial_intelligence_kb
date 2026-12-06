@@ -42,10 +42,24 @@ $$[\,\mu - 2\sigma,\ \mu + 2\sigma\,] = [\,np - 2\sqrt{npq},\ np + 2\sqrt{npq}\,
 **Worked (Mendel).** $n=580$, $p=0.75$: $\mu = 580(0.75) = 435$, $\sigma = \sqrt{580(0.75)(0.25)} = 10.4$. Usual range $435 \pm 20.9 = [414,\,456]$. Mendel observed **428** → *inside* the range → consistent with the 75% claim, not unusual.
 
 ```python
+import numpy as np
 from scipy.stats import binom
-n, p = 580, 0.75
-mu, sd = binom.mean(n, p), binom.std(n, p)   # 435.0, 10.43
-lo, hi = mu - 2*sd, mu + 2*sd                 # 414.1, 455.9  → 428 is inside
+
+n, p = 580, 0.75                     # Mendel: 580 offspring, P(green) = 0.75
+q = 1 - p
+mu = n * p                           # 435.0
+sd = np.sqrt(n * p * q)              # 10.43
+lo, hi = mu - 2*sd, mu + 2*sd        # 414.1, 455.9  → 428 is inside, not unusual
+print(mu, sd.round(2), lo.round(1), hi.round(1))
+
+# Check: the general §5-2 sums give the same answer as the shortcuts
+x = np.arange(n + 1)
+P = binom.pmf(x, n, p)               # replaces a (huge) probability table
+mu_sum = np.sum(x * P)               # 435.0
+var_sum = np.sum(x**2 * P) - mu_sum**2   # 108.75 = npq
+print(mu_sum.round(2), var_sum.round(2))
+
+print(binom.mean(n, p), binom.std(n, p).round(2))  # 435.0 10.43
 ```
 
 ## In ML

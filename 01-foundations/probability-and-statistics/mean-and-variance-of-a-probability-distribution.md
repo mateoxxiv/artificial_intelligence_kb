@@ -41,10 +41,17 @@ For a discrete random variable with distribution $P(x)$:
 **Rounding rule.** Round $\mu, \sigma, \sigma^2$ to one more decimal place than the values of $x$. Integer $x$ → one decimal.
 
 ```python
-x = [0,1,2,3,4,5]; P = [0.001,0.015,0.088,0.264,0.396,0.237]
-mu  = sum(xi*pi for xi,pi in zip(x,P))               # 3.8
-var = sum((xi-mu)**2*pi for xi,pi in zip(x,P))       # 0.9
-sd  = var**0.5                                        # 1.0
+import numpy as np
+
+x = np.array([0, 1, 2, 3, 4, 5])                       # green pods in 5
+P = np.array([0.001, 0.015, 0.088, 0.264, 0.396, 0.237])
+
+mu = np.sum(x * P)                                     # 5-1: 3.752 → 3.8
+var_def = np.sum((x - mu)**2 * P)                      # 5-2: 0.9406 → 0.9
+var_short = np.sum(x**2 * P) - mu**2                   # 5-3: 0.9265 → 0.9
+sd = np.sqrt(var_short)                                # 5-4: 0.9625 → 1.0
+print(mu.round(3), var_def.round(4), var_short.round(4), sd.round(4))
+# 5-2 and 5-3 agree only when sum P(x) = 1 exactly; this rounded table sums to 1.001
 ```
 
 ## In ML

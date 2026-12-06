@@ -47,21 +47,25 @@ This is **binary cross-entropy** — derived from first principles, not chosen a
 
 ```python
 import numpy as np
-
-def bernoulli_pmf(k: int, p: float) -> float:
-    return p**k * (1 - p)**(1 - k)
+from scipy.stats import bernoulli
 
 p = 0.3
-print(bernoulli_pmf(1, p))  # 0.3
-print(bernoulli_pmf(0, p))  # 0.7
+k = np.array([0, 1])
+pmf = p**k * (1 - p)**(1 - k)          # compact PMF covers both outcomes
+print(pmf, pmf.sum())                  # [0.7 0.3] 1.0
+mu = np.sum(k * pmf)                   # E[X] = p
+var = np.sum((k - mu)**2 * pmf)        # Var(X) = p(1-p)
+print(round(mu, 2), round(var, 2))     # 0.3 0.21
 
-def binary_cross_entropy(y_true, y_pred, eps=1e-9):
-    return -np.mean(y_true * np.log(y_pred + eps) +
-                    (1 - y_true) * np.log(1 - y_pred + eps))
+# SciPy equivalent
+print(bernoulli.pmf(k, p), bernoulli.mean(p), bernoulli.var(p))  # [0.7 0.3] 0.3 0.21
 
+# Binary cross-entropy = mean negative Bernoulli log-likelihood
 y_true = np.array([1, 0, 1, 1, 0])
 y_pred = np.array([0.9, 0.1, 0.8, 0.7, 0.3])
-print(f"Loss: {binary_cross_entropy(y_true, y_pred):.4f}")
+y_pred = np.clip(y_pred, 1e-9, 1 - 1e-9)   # avoid log(0)
+bce = -np.mean(y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))
+print(f"{bce:.4f}")                    # 0.2294
 ```
 
 > Runnable: [[code/foundations/bernoulli_distribution.py]]

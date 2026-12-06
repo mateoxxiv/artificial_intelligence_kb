@@ -44,23 +44,24 @@ $$E[X] = \lambda \qquad \text{Var}(X) = \lambda \qquad \sigma = \sqrt{\lambda}$$
 
 ```python
 import numpy as np
-from math import factorial, exp
-
-def poisson_pmf(k, lam):
-    return (lam**k * exp(-lam)) / factorial(k)
+from math import factorial
+from scipy.stats import poisson
 
 lam = 3.0
-# Verify probabilities sum to ~1
-print(sum(poisson_pmf(k, lam) for k in range(20)))  # ~1.0
+k = np.arange(30)                    # truncate the infinite support; tail is negligible
+pmf = np.array([lam**i * np.exp(-lam) / factorial(i) for i in k])
+print(pmf[0].round(4), pmf.sum().round(6))   # 0.0498 1.0  (P(X=0) = e^-3)
+mean = np.sum(k * pmf)                       # 3.0
+var = np.sum((k - mean)**2 * pmf)            # 3.0 → E[X] = Var(X) = lam
+print(mean.round(4), var.round(4))
 
-# E=Var diagnostic
-samples = np.random.poisson(lam=lam, size=100000)
-print(f"E[X]   = {samples.mean():.4f}  (expected {lam})")
-print(f"Var(X) = {samples.var():.4f}  (expected {lam})")
+# SciPy equivalent
+print(poisson.pmf(0, lam).round(4), poisson.mean(lam), poisson.var(lam))  # 0.0498 3.0 3.0
 
-# Overdispersion check: Var/Mean ratio should be ~1 for Poisson
-ratio = samples.var() / samples.mean()
-print(f"Var/Mean = {ratio:.3f}  (Poisson ≈ 1.0)")
+# Overdispersion diagnostic on data: Var/Mean should be ~1 for Poisson
+rng = np.random.default_rng(0)
+samples = rng.poisson(lam=lam, size=100_000)
+print(round(samples.var(ddof=1) / samples.mean(), 2))  # ~1.0
 ```
 
 > Runnable: [[code/foundations/poisson_distribution.py]]

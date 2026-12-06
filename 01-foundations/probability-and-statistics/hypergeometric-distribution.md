@@ -50,10 +50,23 @@ x=2:  C(2,2)C(8,1)/120 =  8/120 = 0.0667   (sum = 1 ✓)
 Then $\mu = 3\cdot\frac{2}{10} = 0.6$ and $\sigma \approx 0.61$ via the [[mean-and-variance-of-a-probability-distribution|distribution formulas]].
 
 ```python
+import numpy as np
+from math import comb
 from scipy.stats import hypergeom
-rv = hypergeom(M=10, n=2, N=3)      # M=pop, n=successes in pop, N=draws
-print(rv.pmf([0,1,2]))              # [0.4667 0.4667 0.0667]
-print(rv.mean(), rv.std())          # 0.6 0.611
+
+N, K, n = 10, 2, 3                     # 10 altimeters, 2 miscalibrated, draw 3
+x = np.arange(0, min(K, n) + 1)
+pmf = np.array([comb(K, k) * comb(N - K, n - k) / comb(N, n) for k in x])
+print(pmf.round(4), pmf.sum())         # [0.4667 0.4667 0.0667] 1.0
+
+mu = n * K / N                                         # 0.6
+var = n * (K/N) * ((N - K)/N) * ((N - n)/(N - 1))      # 0.3733 (FPC = 7/9)
+print(mu, round(var, 4), round(np.sqrt(var), 3))       # 0.6 0.3733 0.611
+print(np.sum(x * pmf).round(4))        # 0.6 — same mean from sum x·P(x)
+
+# SciPy: careful, its names differ from the formula's letters
+rv = hypergeom(M=N, n=K, N=n)          # M = population, n = successes, N = draws
+print(rv.pmf(x).round(4), rv.mean(), rv.std().round(3))  # [0.4667 0.4667 0.0667] 0.6 0.611
 ```
 
 ## In ML

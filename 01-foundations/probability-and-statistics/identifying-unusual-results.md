@@ -43,9 +43,20 @@ Values outside $[\mu-2\sigma,\ \mu+2\sigma]$ are unusual. The "2" is a guideline
 **Worked example (peas: $\mu=3.8,\ \sigma=1.0$).** Range rule: usual values lie in $[1.8, 5.8]$, so getting only **1** green pod is unusual. Probability rule: $P(1\text{ or fewer}) = P(1)+P(0) = 0.015+0.001 = 0.016 \le 0.05$ → unusually low. Both agree.
 
 ```python
-# Rare event rule: is 1 green pod (of 5) unusually low?
-P = {0:0.001, 1:0.015}
-p_one_or_fewer = P[0] + P[1]          # 0.016  ≤ 0.05  → unusual
+from scipy.stats import binom
+
+# Peas (n=5, p=0.75): mu = 3.8, sigma = 1.0
+mu, sigma = 3.8, 1.0
+print(round(mu - 2*sigma, 1), mu + 2*sigma)  # 1.8 5.8 → 1 green pod is outside: unusual
+
+# Rare event rule with Triola's rounded table values
+P = {0: 0.001, 1: 0.015}
+print(round(P[0] + P[1], 3))          # 0.016 ≤ 0.05 → unusually low
+print(binom.cdf(1, 5, 0.75).round(4)) # 0.0156  exact P(X ≤ 1)
+
+# 1000 fair-coin flips: exactly 501 is rare, 501 or more is not
+print(binom.pmf(501, 1000, 0.5).round(4))  # 0.0252
+print(binom.sf(500, 1000, 0.5).round(3))   # 0.487  P(X ≥ 501) = sf(500), sf(x) = P(X > x)
 ```
 
 ## In ML

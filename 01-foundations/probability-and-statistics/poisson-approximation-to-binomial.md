@@ -47,11 +47,19 @@ $$P(1) = \frac{0.365^1 e^{-0.365}}{1!} = 0.253.$$
 The exact binomial gives **0.254** — the Poisson approximation is essentially spot-on.
 
 ```python
+import numpy as np
+from math import comb, factorial
 from scipy.stats import binom, poisson
-n, p = 365, 1/1000
-mu = n * p                          # 0.365
-poisson.pmf(1, mu)                  # 0.2534  (approximation)
-binom.pmf(1, n, p)                  # 0.2536  (exact) → nearly identical
+
+n, p, x = 365, 1/1000, 1             # Pick 3 daily for a year, win exactly once
+mu = n * p                           # 0.365  (n ≥ 100 and np ≤ 10 ✓)
+
+p_poisson = mu**x * np.exp(-mu) / factorial(x)          # 0.2534 (approximation)
+p_binom = comb(n, x) * p**x * (1 - p)**(n - x)          # 0.2536 (exact)
+print(round(p_poisson, 4), round(p_binom, 4))
+
+# SciPy equivalents
+print(poisson.pmf(x, mu).round(4), binom.pmf(x, n, p).round(4))  # 0.2534 0.2536
 ```
 
 ## In ML
