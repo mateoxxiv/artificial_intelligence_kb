@@ -46,11 +46,26 @@ $\hat y=7.5+0.707x_1+0.164x_2$, with $R^2=0.675$, adjusted $R^2=0.637$, F = 17.6
 The mother's slope **changes** when the father enters, because it now means "holding father fixed." The two predictors are slightly correlated, so some credit shifts between them. These two fits were independently computed from Tabla 10-6.
 
 ```python
-import statsmodels.formula.api as smf   # df: columns mother, father, daughter
-res = smf.ols("daughter ~ mother + father", data=df).fit()
-print(res.params)                  # 7.45, 0.707, 0.164
-print(res.rsquared, res.rsquared_adj, res.f_pvalue)   # 0.675, 0.637, ~0.0001
-print(res.predict({"mother": [63], "father": [69]}))  # 63.4
+import numpy as np
+from scipy import stats
+import statsmodels.api as sm
+
+# Tabla 10-6 (n = 20): heights in inches
+mom = np.array([63, 67, 64, 60, 65, 67, 59, 60, 58, 72, 63, 67, 62, 69, 63, 64, 63, 64, 60, 65])
+dad = np.array([64, 65, 67, 72, 72, 72, 67, 71, 66, 75, 69, 70, 69, 62, 66, 76, 69, 68, 66, 68])
+y = np.array([58.6, 64.7, 65.3, 61.0, 65.4, 67.4, 60.9, 63.1, 60.0, 71.1,
+              62.2, 67.2, 63.4, 68.4, 62.2, 64.7, 59.6, 61.0, 64.0, 65.4])
+X = np.column_stack([np.ones(len(y)), mom, dad])          # column of 1s -> intercept b0
+b = np.linalg.lstsq(X, y, rcond=None)[0]                  # solves X^T X b = X^T y
+n, k = X.shape[0], X.shape[1] - 1
+sse = ((y - X @ b)**2).sum(); sst = ((y - y.mean())**2).sum()
+r2 = 1 - sse / sst
+F = ((sst - sse) / k) / (sse / (n - k - 1))               # overall test, H0: b1 = b2 = 0
+print(b.round(3), round(r2, 3), round(F, 2), stats.f.sf(F, k, n - k - 1))
+# [7.454 0.707 0.164] 0.675 17.67 7.1e-05 (Minitab: P = 0.000)
+print(round(b @ [1, 63, 69], 1))   # 63.3 (Triola gets 63.4 from the rounded coefficients)
+fit = sm.OLS(y, X).fit()                                  # statsmodels: same numbers + full table
+print(fit.params.round(3), round(fit.rsquared_adj, 3), round(fit.fvalue, 2))  # ... 0.637 17.67
 ```
 
 ## In ML

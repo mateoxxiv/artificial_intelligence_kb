@@ -39,14 +39,17 @@ $r$ compresses a whole cloud of points into one number. Compression throws infor
 
 ```python
 import numpy as np
-from scipy import stats
+
+def r(x, y):                                          # Formula 10-2 via z-scores
+    zx = (x - x.mean()) / x.std(ddof=1); zy = (y - y.mean()) / y.std(ddof=1)
+    return (zx * zy).sum() / (len(x) - 1)
 
 x = np.array([0.15, 0.35, 1.00, 1.25, 1.75, 2.00])
 y = np.array([0.15, 0.35, 1.00, 1.35, 1.50, 2.00])
-print(stats.pearsonr(x, y)[0])                                   # 0.988
-print(stats.pearsonr(np.append(x, 10), np.append(y, 0.2))[0])    # -0.267
-t = np.linspace(0, 4, 20)
-print(stats.pearsonr(t, 20 * t - 5 * t**2)[0])                   # ~0: perfect curve
+print(round(r(x, y), 3))                              # 0.988
+print(round(r(np.append(x, 10), np.append(y, 0.2)), 3))   # -0.267: one outlier flips the sign
+t = np.linspace(0, 4, 20)                             # symmetric around t = 2
+print(round(r(t, 20 * t - 5 * t**2), 3))              # 0.0: exact curve, no linear correlation
 ```
 
 **Causation needs design** — only a randomized experiment breaks the link between a lurking variable and the treatment ([[observational-study-vs-experiment]], [[experimental-design-principles]]). Teacher evaluations correlate with grades, but the Duke study showed the grade *expectation* changes the evaluation, so the arrow points the other way.

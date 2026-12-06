@@ -47,13 +47,19 @@ The cross term vanishes for least squares. With $e=y-\hat y$ and $\hat y-\bar y=
 **Ej. 1 (pizza → fare):** $r=0.988\Rightarrow r^2=0.976$. About 97.6% of the variation in fares is explained by pizza price, and 2.4% by other factors. It is a sample estimate, so a different sample would give a different value.
 
 ```python
-x = [.15, .35, 1, 1.25, 1.75, 2]; y = [.15, .35, 1, 1.35, 1.5, 2]
-b0, b1, my = 0.034560, 0.945021, sum(y) / 6
-yh = [b0 + b1 * a for a in x]
-sst = sum((v - my) ** 2 for v in y)                 # 2.4971
-ssr = sum((h - my) ** 2 for h in yh)                # 2.4366  explained
-sse = sum((v - h) ** 2 for v, h in zip(y, yh))      # 0.0605  unexplained
-print(round(ssr / sst, 3), round(ssr + sse - sst, 6))  # 0.976, 0.0
+import numpy as np
+from scipy import stats
+
+x = np.array([.15, .35, 1, 1.25, 1.75, 2]); y = np.array([.15, .35, 1, 1.35, 1.5, 2])
+b1 = ((x - x.mean()) * (y - y.mean())).sum() / ((x - x.mean())**2).sum()   # Sxy / Sxx
+b0 = y.mean() - b1 * x.mean()
+y_hat = b0 + b1 * x
+sst = ((y - y.mean())**2).sum()                     # 2.4971  total
+ssr = ((y_hat - y.mean())**2).sum()                 # 2.4366  explained
+sse = ((y - y_hat)**2).sum()                        # 0.0605  unexplained
+print(round(sst, 4), round(ssr, 4), round(sse, 4), np.isclose(ssr + sse, sst))  # True: cross term = 0
+print(round(ssr / sst, 3), round(1 - sse / sst, 3))  # 0.976 0.976
+print(round(stats.linregress(x, y).rvalue**2, 3))    # 0.976: r squared, same number
 ```
 
 ## In ML

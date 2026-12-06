@@ -55,11 +55,23 @@ The log rules come from [[exponent-log-root-properties]]. "Linear regression" me
 **SSE, $\sum(y-\hat y)^2$, the lower the better (Ej. 19).** Compute it on the **original y** for every model, so all of them are measured in the same units, million². The data are the same for all models, so SST = 88,024 is shared, and ranking by SSE is the same as ranking by $R^2$ on y ($R^2=1-SSE/SST$). Neither one penalizes the quadratic's extra coefficient. For that, use $s_e=\sqrt{SSE/(n-p)}$ or [[adjusted-r-squared]].
 
 ```python
-import numpy as np; x = np.arange(1, 12); y = np.array([5, 10, 17, 31, 50, 76, 106, 132, 179, 227, 281])
-c = np.polyfit(x, y, 2)                     # [2.77, -6.00, 10.01]
-print(np.polyval(c, 12), np.polyval(c, -14.4))   # 336 (2020), 670 (1492!)
-b1, b0 = np.polyfit(x, np.log(y), 1)        # exponential via ln y = ln a + x ln b
-print(np.exp(b0), np.exp(b1))               # a = 5.24, b = 1.48 (48% growth per 20 years)
+import numpy as np
+
+x = np.arange(1, 12)                                      # coded year: 1800 -> 1, ..., 2000 -> 11
+y = np.array([5, 10, 17, 31, 50, 76, 106, 132, 179, 227, 281])   # Tabla 10-9, millions
+sst = ((y - y.mean())**2).sum()                           # 88,024: shared by every model
+r2 = lambda y_hat: 1 - ((y - y_hat)**2).sum() / sst       # R2 measured on the original y
+
+c = np.polyfit(x, y, 2)                                   # quadratic: regression on x and x^2
+print(c.round(2), round(r2(np.polyval(c, x)), 4))         # [ 2.77 -6.   10.01] 0.9992
+print(np.polyval(c, [12, -14.4]).round(1))                # [336.4 670.2] (2020, 1492!)
+# Triola's 337 and 671 come from plugging in the rounded coefficients
+
+b1, b0 = np.polyfit(x, np.log(y), 1)                      # exponential: ln y = ln a + x ln b
+a, b = np.exp(b0), np.exp(b1)
+print(round(a, 2), round(b, 2))                           # 5.24 1.48 (48% growth per 20 years)
+ln_fit = 1 - ((np.log(y) - b0 - b1 * x)**2).sum() / ((np.log(y) - np.log(y).mean())**2).sum()
+print(round(ln_fit, 3), round(r2(a * b**x), 3))           # 0.963 on ln y vs 0.806 on y
 ```
 
 ## In ML

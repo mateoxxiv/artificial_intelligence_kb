@@ -44,13 +44,25 @@ $E=2.776(0.122987)\sqrt{1+\frac16+\frac{6(1.1666667)^2}{6(9.77)-6.50^2}}=2.776(0
 $\Rightarrow 1.72<y<2.60$, which matches Minitab's (1.7202, 2.6015). The interval is wide because $n=6$, and $x_0=2.25$ is past the largest x (2.00).
 
 ```python
-t, se, n, xbar, sx, sx2 = 2.776, 0.122987, 6, 6.5 / 6, 6.50, 9.77
-yhat, x0 = 0.034560 + 0.945021 * 2.25, 2.25
-lev = n * (x0 - xbar) ** 2 / (n * sx2 - sx ** 2)
-E_pi = t * se * (1 + 1 / n + lev) ** 0.5          # individual fare
-E_ci = t * se * (1 / n + lev) ** 0.5              # mean fare (Ej. 26)
-print(round(yhat - E_pi, 2), round(yhat + E_pi, 2))  # 1.72 2.6
-print(round(yhat - E_ci, 2), round(yhat + E_ci, 2))  # 1.88 2.44
+import numpy as np
+from scipy import stats
+import statsmodels.api as sm
+
+x = np.array([.15, .35, 1, 1.25, 1.75, 2]); y = np.array([.15, .35, 1, 1.35, 1.5, 2])
+n, x0 = len(x), 2.25
+b1, b0 = np.polyfit(x, y, 1)
+se = np.sqrt(((y - b0 - b1 * x)**2).sum() / (n - 2))      # 0.122987
+t = stats.t.ppf(0.975, n - 2)                             # 2.776 (Table A-3)
+lev = 1 / n + (x0 - x.mean())**2 / ((x - x.mean())**2).sum()   # line uncertainty
+y0 = b0 + b1 * x0                                         # 2.1609
+E_pi = t * se * np.sqrt(1 + lev)                          # one new fare: 0.441
+E_ci = t * se * np.sqrt(lev)                              # mean fare (Ej. 26)
+print(round(y0 - E_pi, 4), round(y0 + E_pi, 4))           # 1.7202 2.6015
+print(round(y0 - E_ci, 2), round(y0 + E_ci, 2))           # 1.88 2.44
+fit = sm.OLS(y, sm.add_constant(x)).fit()                 # statsmodels: both intervals at once
+frame = fit.get_prediction(np.array([[1, x0]])).summary_frame(alpha=0.05)
+print(frame[["mean_ci_lower", "mean_ci_upper", "obs_ci_lower", "obs_ci_upper"]].round(4))
+# mean_ci: 1.8823 2.4394 | obs_ci (prediction interval): 1.7202 2.6015
 ```
 
 ## In ML

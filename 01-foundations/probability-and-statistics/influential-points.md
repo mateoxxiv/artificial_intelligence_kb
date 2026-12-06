@@ -46,11 +46,17 @@ which grows with the horizontal distance from $\bar x$. Influence is roughly lev
 
 ```python
 import numpy as np
+import statsmodels.api as sm
+
 x = np.array([.15, .35, 1, 1.25, 1.75, 2]); y = np.array([.15, .35, 1, 1.35, 1.5, 2])
-print(np.polyfit(x, y, 1)[0])                                    # 0.945
-print(np.polyfit(np.append(x, 2), np.append(y, -20), 1)[0])      # -4.05 -> influential
-h = 1/len(x) + (x - x.mean())**2 / ((x - x.mean())**2).sum()
-print(np.round(h, 2))   # [0.49 0.36 0.17 0.18 0.33 0.48] - the ends have the most leverage
+x7, y7 = np.append(x, 2), np.append(y, -20)               # add the -$20 fare
+print(round(np.polyfit(x, y, 1)[0], 3), round(np.polyfit(x7, y7, 1)[0], 2))  # 0.945 -4.05
+print(round(np.corrcoef(x7, y7)[0, 1], 3))                # -0.385: one point flips r
+h = 1 / len(x) + (x - x.mean())**2 / ((x - x.mean())**2).sum()   # leverage h_i
+print(np.round(h, 2))   # [0.49 0.36 0.17 0.18 0.33 0.47]: the ends have the most leverage
+infl = sm.OLS(y7, sm.add_constant(x7)).fit().get_influence()   # statsmodels diagnostics
+print(np.round(infl.hat_matrix_diag, 2))   # [0.47 0.36 0.16 0.14 0.23 0.32 0.32] (7 points)
+print(np.round(infl.cooks_distance[0], 2))  # [0.06 0.01 0.01 0.02 0.09 0.27 1.19]: last one > 1
 ```
 
 **Policy:** remove a point only if it is a *known error*. Otherwise, report the results with and without it ([[regression-requirements]]).

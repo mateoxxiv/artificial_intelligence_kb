@@ -48,10 +48,29 @@ Adding a variable lowers SSE but also lowers $n-k-1$. $R^2_{adj}$ rises only whe
 Adding the father raises $R^2$ by 0.032 but $R^2_{adj}$ only by 0.013. Most of what he adds, the mother already covers.
 
 ```python
-def adj_r2(r2: float, n: int, k: int) -> float:
-    return 1 - (n - 1) / (n - k - 1) * (1 - r2)   # penalty grows with k, shrinks with n
-print(round(adj_r2(0.675, 20, 2), 3))   # 0.637
-print(round(adj_r2(0.675, 20, 15), 3))  # -0.544: same R², 15 predictors -> worse than y-bar
+import numpy as np
+import statsmodels.api as sm
+
+mom = np.array([63, 67, 64, 60, 65, 67, 59, 60, 58, 72, 63, 67, 62, 69, 63, 64, 63, 64, 60, 65])
+dad = np.array([64, 65, 67, 72, 72, 72, 67, 71, 66, 75, 69, 70, 69, 62, 66, 76, 69, 68, 66, 68])
+y = np.array([58.6, 64.7, 65.3, 61.0, 65.4, 67.4, 60.9, 63.1, 60.0, 71.1,
+              62.2, 67.2, 63.4, 68.4, 62.2, 64.7, 59.6, 61.0, 64.0, 65.4])   # Tabla 10-6
+
+def r_squared(*cols):                              # least-squares fit, then 1 - SSE/SST
+    X = np.column_stack([np.ones(len(y)), *cols])
+    sse = ((y - X @ np.linalg.lstsq(X, y, rcond=None)[0])**2).sum()
+    return 1 - sse / ((y - y.mean())**2).sum()
+
+def adj_r2(r2, n, k):
+    return 1 - (n - 1) / (n - k - 1) * (1 - r2)   # Formula 10-7: penalty grows with k
+
+for cols in [(dad,), (mom,), (mom, dad)]:
+    r2 = r_squared(*cols)
+    print(round(r2, 3), round(adj_r2(r2, 20, len(cols)), 3))
+# 0.1 0.05 | 0.643 0.623 | 0.675 0.637: adding dad gives R2 +0.032, adjusted only +0.013
+print(round(adj_r2(0.675, 20, 15), 3))   # -0.544: same R2 with 15 predictors -> worse than y-bar
+X = sm.add_constant(np.column_stack([mom, dad]))
+print(round(sm.OLS(y, X).fit().rsquared_adj, 3))   # 0.637 (statsmodels)
 ```
 
 ## In ML

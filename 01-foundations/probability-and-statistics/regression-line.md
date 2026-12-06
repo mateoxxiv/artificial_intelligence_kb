@@ -52,12 +52,17 @@ Here x is the **explanatory** (predictor) variable and y is the **response**. $b
 
 ```python
 import numpy as np
+from scipy import stats
+
 x = np.array([.15, .35, 1, 1.25, 1.75, 2]); y = np.array([.15, .35, 1, 1.35, 1.5, 2])
-b1 = np.corrcoef(x, y)[0, 1] * y.std(ddof=1) / x.std(ddof=1)   # r * sy / sx
-b0 = y.mean() - b1 * x.mean()
-e = y - (b0 + b1 * x)
-print(round(b0, 4), round(b1, 3), np.isclose(e.sum(), 0), np.isclose((x*e).sum(), 0))
-# 0.0346 0.945 True True
+r = np.corrcoef(x, y)[0, 1]                          # 0.987811
+b1 = r * y.std(ddof=1) / x.std(ddof=1)               # Formula 10-3: r * sy / sx (ddof=1: sample s)
+b0 = y.mean() - b1 * x.mean()                        # line passes through (x-bar, y-bar)
+e = y - (b0 + b1 * x)                                # residuals
+print(round(b0, 4), round(b1, 3))                    # 0.0346 0.945
+print(np.isclose(e.sum(), 0), np.isclose((x * e).sum(), 0))   # True True: normal equations
+res = stats.linregress(x, y)                         # SciPy: same fit in one call
+print(round(res.intercept, 4), round(res.slope, 3))  # 0.0346 0.945
 ```
 
 ## In ML

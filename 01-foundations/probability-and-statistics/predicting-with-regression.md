@@ -49,11 +49,21 @@ If all three hold, $\hat y=b_0+b_1x$. If not, predict $\bar y$.
 
 ```python
 import numpy as np
-fare = np.array([.15, .35, 1, 1.35, 1.5, 2]); pizza = np.array([.15, .35, 1, 1.25, 1.75, 2])
+from scipy import stats
+
+pizza = np.array([.15, .35, 1, 1.25, 1.75, 2]); fare = np.array([.15, .35, 1, 1.35, 1.5, 2])
 runs = np.array([82, 45, 59, 42, 85, 38])
-b1, b0 = np.polyfit(pizza, fare, 1)
-print(round(b0 + b1 * 2.25, 2))   # 2.16 -> good model, use y-hat
-print(round(fare.mean(), 2))      # 1.06 -> runs model fails, use y-bar
+
+def predict(x, y, x0, alpha=0.05):
+    r, p = stats.pearsonr(x, y)                       # Figure 10-5 step 2: is r significant?
+    if p < alpha:                                     # yes -> use the regression line
+        b1 = r * y.std(ddof=1) / x.std(ddof=1)        # ddof=1: sample s
+        b0 = y.mean() - b1 * x.mean()
+        return float(round(r, 3)), float(round(b0 + b1 * x0, 2))
+    return float(round(r, 3)), float(round(y.mean(), 2))   # no -> best guess is y-bar
+
+print(predict(pizza, fare, 2.25))   # (0.988, 2.16): P = 0.00022 -> y-hat
+print(predict(runs, fare, 33))      # (-0.332, 1.06): P = 0.520 -> y-bar
 ```
 
 ## In ML

@@ -48,13 +48,17 @@ Even when two variables are unrelated, a sample will show some $r \ne 0$ by chan
 import numpy as np
 from scipy import stats
 
-def critical_r(n: int, alpha: float = 0.05) -> float:
-    t = stats.t.ppf(1 - alpha / 2, n - 2)        # invert the t test
-    return t / np.sqrt(t**2 + n - 2)
-
-r, n = 0.9878, 6
-t = r * np.sqrt((n - 2) / (1 - r**2))
-print(critical_r(6), t, 2 * stats.t.sf(abs(t), n - 2))  # 0.811 12.69 0.00022
+x = np.array([0.15, 0.35, 1.00, 1.25, 1.75, 2.00])   # pizza
+y = np.array([0.15, 0.35, 1.00, 1.35, 1.50, 2.00])   # subway
+n, r = len(x), np.corrcoef(x, y)[0, 1]               # r = 0.9878 (unrounded)
+t = r * np.sqrt((n - 2) / (1 - r**2))                # test statistic, df = n - 2
+p = 2 * stats.t.sf(abs(t), n - 2)                    # two-tailed P (replaces Table A-3)
+t_c = stats.t.ppf(1 - 0.05 / 2, n - 2)               # 2.776
+r_c = t_c / np.sqrt(t_c**2 + n - 2)                  # critical r (Table A-6)
+print(round(t, 3), round(p, 5), round(r_c, 3))       # 12.692 0.00022 0.811
+print(abs(r) > r_c, p < 0.05)                        # True True -> reject H0
+r_sp, p_sp = stats.pearsonr(x, y)                    # SciPy: same r and P in one call
+print(round(r_sp, 4), round(p_sp, 5))                # 0.9878 0.00022
 ```
 
 Software uses the same t: `stats.pearsonr(x, y)` returns $r$ and this P-value. Rejecting H0 means "a nonzero **linear** association". It says nothing about strength, cause, or nonlinear structure ([[correlation-pitfalls]]).

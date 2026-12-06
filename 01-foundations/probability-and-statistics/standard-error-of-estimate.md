@@ -43,12 +43,21 @@ $$s_e=\sqrt{\frac{\sum y^2-b_0\sum y-b_1\sum xy}{n-2}}$$
 $s_e=\sqrt{(9.2175-0.2194571-8.9375396)/4}=\sqrt{0.0151258}=0.123$. Keep many decimals in $b_0,b_1$, because the numerator is a small difference of large numbers.
 
 ```python
-n, sy2, sy, sxy = 6, 9.2175, 6.35, 9.4575
-b0, b1 = 0.034560171, 0.94502138
-se = ((sy2 - b0 * sy - b1 * sxy) / (n - 2)) ** 0.5
-print(round(se, 3))               # 0.123
-b0r, b1r = 0.03, 0.95             # coarsely rounded coefficients
-print(round(((sy2 - b0r * sy - b1r * sxy) / (n - 2)) ** 0.5, 3))  # 0.103: off by 16%
+import numpy as np
+import statsmodels.api as sm
+
+x = np.array([.15, .35, 1, 1.25, 1.75, 2]); y = np.array([.15, .35, 1, 1.35, 1.5, 2])
+n = len(x)
+b1, b0 = np.polyfit(x, y, 1)                         # 0.94502138, 0.034560171
+se = np.sqrt(((y - (b0 + b1 * x))**2).sum() / (n - 2))   # definition: SSE / (n - 2)
+print(round(se, 3))                                  # 0.123
+# Formula 10-6 shortcut: only sums and the coefficients
+se_short = np.sqrt(((y**2).sum() - b0 * y.sum() - b1 * (x * y).sum()) / (n - 2))
+print(round(se_short, 3))                            # 0.123
+b0r, b1r = 0.03, 0.95                                # coarsely rounded coefficients
+print(round(np.sqrt(((y**2).sum() - b0r * y.sum() - b1r * (x * y).sum()) / (n - 2)), 3))  # 0.103: off by 16%
+fit = sm.OLS(y, sm.add_constant(x)).fit()            # statsmodels: s_e = sqrt(MSE of residuals)
+print(round(fit.mse_resid ** 0.5, 3))                # 0.123
 ```
 
 ## In ML

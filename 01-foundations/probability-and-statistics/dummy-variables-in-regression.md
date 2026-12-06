@@ -42,10 +42,22 @@ Mother 63 in, father 69 in: daughter $25.6+0.377(63)+0.195(69)=62.8$ in, son $62
 **Bridge to Ch. 9.** Regress y on the dummy alone: $b_0=\bar y_0$, $b_1=\bar y_1-\bar y_0$, and the slope's t test is *exactly* the [[pooled-two-mean-t-test]]. A two-group comparison is a regression with one dummy.
 
 ```python
-import statsmodels.formula.api as smf   # df: mother, father, sex (0/1), height
-res = smf.ols("height ~ mother + father + sex", data=df).fit()
-new = {"mother": [63, 63], "father": [69, 69], "sex": [0, 1]}
-print(res.predict(new))   # 62.8 (daughter), 67.0 (son): gap = coef of sex = 4.15
+import numpy as np
+import statsmodels.api as sm
+
+# Tabla 10-8 (n = 20): first 10 sons (sex = 1), then 10 daughters (sex = 0)
+mom = np.array([66, 66, 64, 66, 64, 64, 62, 62, 63, 65, 63, 64, 65, 59, 58, 63, 62, 63, 63, 60])
+dad = np.array([70, 64, 68, 74, 62, 67, 72, 72, 71, 71, 64, 67, 72, 67, 66, 69, 69, 66, 69, 66])
+sex = np.repeat([1, 0], 10)                               # dummy: 0 = daughter, 1 = son
+y = np.array([62.5, 69.1, 67.1, 71.1, 67.4, 64.9, 66.5, 66.5, 67.5, 71.9,
+              58.6, 65.3, 65.4, 60.9, 60.0, 62.2, 63.4, 62.2, 59.6, 64.0])
+X = np.column_stack([np.ones(20), mom, dad, sex])
+b = np.linalg.lstsq(X, y, rcond=None)[0]                  # least squares, as with any x
+print(b.round(3))                                         # [25.588  0.377  0.195  4.148]
+daughter, son = b @ [1, 63, 69, 0], b @ [1, 63, 69, 1]
+print(round(daughter, 1), round(son, 1), round(son - daughter, 3))   # 62.8 67.0 4.148 = b3
+fit = sm.OLS(y, X).fit()                                  # statsmodels: is the gap significant?
+print(round(fit.tvalues[3], 2), round(fit.pvalues[3], 4))  # 3.11 0.0068: H0 beta_sex = 0 rejected
 ```
 
 ## In ML

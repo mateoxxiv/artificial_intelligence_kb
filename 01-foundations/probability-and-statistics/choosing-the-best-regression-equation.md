@@ -47,12 +47,27 @@ Triola picks **plastic alone**, $\hat y=1.08+1.38x$. Sorting and weighing four c
 **Collinearity in practice (NBA box):** minutes played and points scored were highly correlated, and points correlated more with salary, so minutes was dropped. Assists and rebounds weren't significant and were dropped too. The best single predictor, points, still predicted poorly, because popularity was missing: a variable no amount of selection can supply.
 
 ```python
-import itertools, statsmodels.formula.api as smf
-cands = ["plastic", "glass", "metal", "food", "paper"]
-fits = [(smf.ols(f"size ~ {' + '.join(c)}", df).fit(), c)
-        for k in (1, 2, 3, 4) for c in itertools.combinations(cands, k)]
-for res, c in sorted(fits, key=lambda t: -t[0].rsquared_adj)[:5]:
-    print(c, round(res.rsquared_adj, 3), res.f_pvalue)   # top 5 by adjusted R²
+import itertools
+import numpy as np
+import statsmodels.formula.api as smf
+# df: Data Set 22 (GARBAGE, n = 62): size, metal, paper, plastic, glass, food, yard, text, other
+y, n = df["size"].to_numpy(), len(df)
+sst = ((y - y.mean())**2).sum()
+
+def adj_r2(cols):                                         # 1 - (SSE/(n-k-1)) / (SST/(n-1))
+    X = np.column_stack([np.ones(n)] + [df[c] for c in cols])
+    sse = ((y - X @ np.linalg.lstsq(X, y, rcond=None)[0])**2).sum()
+    return 1 - (sse / (n - len(cols) - 1)) / (sst / (n - 1))
+
+for c in (["yard"], ["plastic", "glass", "metal", "other"], ["plastic"], ["plastic", "food"]):
+    print(c, round(adj_r2(c), 3))                         # 0.005 | 0.672 | 0.556 | 0.551
+cands = ["metal", "paper", "plastic", "glass", "food", "yard", "text", "other"]
+for k in (1, 2, 3, 4):                                    # best combination for each k
+    best = max(itertools.combinations(cands, k), key=adj_r2)
+    print(k, best, round(adj_r2(best), 3))
+# plastic 0.556 | + other 0.646 | + glass 0.66 | + metal 0.672: each gain is small
+res = smf.ols("size ~ plastic", data=df).fit()           # statsmodels: P-value and coefficients
+print(res.params.round(2).tolist(), res.f_pvalue)         # [1.08, 1.38] 2.2e-12 -> P = 0.000
 ```
 
 ## In ML

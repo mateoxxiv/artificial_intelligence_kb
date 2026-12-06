@@ -47,13 +47,21 @@ $r = 15.47 / (\sqrt{16.37}\sqrt{14.9825}) = 0.988$. By z-scores: $\sum z_x z_y =
 
 ```python
 import numpy as np
+from scipy import stats
 
 x = np.array([0.15, 0.35, 1.00, 1.25, 1.75, 2.00])   # pizza
 y = np.array([0.15, 0.35, 1.00, 1.35, 1.50, 2.00])   # subway
-zx = (x - x.mean()) / x.std(ddof=1)                   # ddof=1: sample s
+n = len(x)
+# Formula 10-1: only sums, no means needed
+num = n * (x * y).sum() - x.sum() * y.sum()                       # 15.47
+den = np.sqrt(n * (x**2).sum() - x.sum()**2) * np.sqrt(n * (y**2).sum() - y.sum()**2)
+print(round(num, 2), round(num / den, 4))                         # 15.47 0.9878
+# Formula 10-2: mean product of z-scores (ddof=1: sample s, NumPy defaults to ddof=0)
+zx = (x - x.mean()) / x.std(ddof=1)
 zy = (y - y.mean()) / y.std(ddof=1)
-print((zx * zy).sum() / (len(x) - 1))                 # 0.9878
-print(np.corrcoef(x, y)[0, 1])                        # same
+print(round((zx * zy).sum(), 5), round((zx * zy).sum() / (n - 1), 4))   # 4.93905 0.9878
+r, p = stats.pearsonr(x, y)                  # SciPy: r plus the P-value of H0: rho = 0
+print(round(r, 4), round(r**2, 3))           # 0.9878 0.976
 ```
 
 ## In ML
