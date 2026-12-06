@@ -38,9 +38,10 @@ Let p̂ = x / n, where x is the number of successes in a sample of size n. Each 
 import numpy as np
 rng = np.random.default_rng(0)
 p, n = 0.70, 1501
-p_hats = rng.binomial(1, p, size=(10_000, n)).mean(axis=1)   # 10,000 surveys
-print(p_hats.mean())   # ≈ 0.70, unbiased
-print(p_hats.std())    # ≈ √(0.7·0.3/1501) ≈ 0.0118
+# 10,000 surveys; each p̂ is the mean of n 0/1 answers, i.e. Binomial(n, p) / n
+p_hats = rng.binomial(n, p, size=10_000) / n
+print(p_hats.mean())                              # ≈ 0.70, unbiased
+print(p_hats.std(), np.sqrt(p * (1 - p) / n))     # both ≈ 0.0118
 ```
 
 ## In ML

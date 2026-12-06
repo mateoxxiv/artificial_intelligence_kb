@@ -48,13 +48,17 @@ The confidence interval is a recipe. The recipe only works when the sample is ra
 Triola's conclusion is that the interval lies entirely above 0.5, so the majority holds the view. Be careful with the exact claim: the interval supports "more than half," given the confidence level.
 
 ```python
-import math
+import numpy as np
 from scipy.stats import norm
+from statsmodels.stats.proportion import proportion_confint
 p_hat, n = 0.70, 1501                              # the reported 70%
-assert n * p_hat >= 5 and n * (1 - p_hat) >= 5     # requirement check
-z = norm.ppf(0.975)                                # 1.96
-E = z * math.sqrt(p_hat * (1 - p_hat) / n)         # ≈ 0.0232
+assert n * p_hat >= 5 and n * (1 - p_hat) >= 5     # requirement: ≥ 5 successes and failures
+z = norm.ppf(0.975)                                # 1.96, replaces Table A-2
+E = z * np.sqrt(p_hat * (1 - p_hat) / n)           # ≈ 0.0232
 print(round(p_hat - E, 3), round(p_hat + E, 3))    # 0.677 0.723
+# statsmodels needs the count x; method="normal" is Triola's textbook (Wald) interval
+x = round(p_hat * n)                               # 1051, so p̂ = 0.7002
+print(np.round(proportion_confint(x, n, alpha=0.05, method="normal"), 3))  # [0.677 0.723]
 ```
 
 ## In ML

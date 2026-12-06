@@ -44,12 +44,14 @@ Rearranging the inside gives p̂ − z·SE < p < p̂ + z·SE. The true SE uses t
 **Worked (Triola Ejemplo 3).** p̂ = 0.70, n = 1501, z = 1.96: E ≈ 0.0232, so 0.677 < p < 0.723.
 
 ```python
-import math
+import numpy as np
 from scipy.stats import norm
 p_hat, n, conf = 0.70, 1501, 0.95
-z = norm.ppf(1 - (1 - conf) / 2)              # 1.96
-E = z * math.sqrt(p_hat * (1 - p_hat) / n)    # ≈ 0.0232
-print(p_hat - E, p_hat + E)                   # 0.677, 0.723
+alpha = 1 - conf
+z = norm.ppf(1 - alpha / 2)                       # 1.96, replaces Table A-2
+se = np.sqrt(p_hat * (1 - p_hat) / n)             # ≈ 0.0118, standard error of p̂
+E = z * se                                        # ≈ 0.0232
+print(round(p_hat - E, 3), round(p_hat + E, 3))   # 0.677 0.723
 ```
 
 | Change | Effect on width |

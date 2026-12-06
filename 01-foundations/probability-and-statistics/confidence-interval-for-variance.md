@@ -55,10 +55,12 @@ import numpy as np
 from scipy import stats
 
 s, n, alpha = 0.15, 10, 0.05
-chi_r = stats.chi2.ppf(1 - alpha / 2, n - 1)   # 19.023
-chi_l = stats.chi2.ppf(alpha / 2, n - 1)       # 2.700
-lo, hi = (n - 1) * s**2 / chi_r, (n - 1) * s**2 / chi_l
-print(np.sqrt([lo, hi]))                       # ~[0.103, 0.274]
+df = n - 1
+chi_r = stats.chi2.ppf(1 - alpha / 2, df)      # 19.023, area α/2 to its right
+chi_l = stats.chi2.ppf(alpha / 2, df)          # 2.700, area α/2 to its left
+var_lo, var_hi = df * s**2 / chi_r, df * s**2 / chi_l   # larger χ² gives the LOWER bound
+print(round(var_lo, 6), round(var_hi, 6))      # 0.010645 0.074989 (0.075000 with table's 2.700)
+print(np.round(np.sqrt([var_lo, var_hi]), 2))  # [0.1  0.27] volts
 ```
 
 ## In ML

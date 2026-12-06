@@ -51,10 +51,14 @@ Without prior information you need more people, because the worst-case 0.25 is l
 ```python
 import math
 from scipy.stats import norm
-z = norm.ppf(0.975)                              # 1.96
+from statsmodels.stats.proportion import samplesize_confint_proportion
+z = norm.ppf(0.975)                              # 1.96, replaces Table A-2
 E = 0.03
-n_known = math.ceil(z**2 * 0.73 * 0.27 / E**2)   # 842
-n_unknown = math.ceil(z**2 * 0.25 / E**2)        # 1068
+n_known = math.ceil(z**2 * 0.73 * 0.27 / E**2)   # 842  (841.3 rounded UP)
+n_unknown = math.ceil(z**2 * 0.25 / E**2)        # 1068 (1067.1 rounded UP)
+# statsmodels returns the raw float; rounding up is still our job
+print(math.ceil(samplesize_confint_proportion(0.73, E, alpha=0.05)))  # 842
+print(math.ceil(samplesize_confint_proportion(0.5, E, alpha=0.05)))   # 1068
 ```
 
 ## In ML

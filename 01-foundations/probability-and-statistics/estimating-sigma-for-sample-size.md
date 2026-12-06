@@ -35,10 +35,15 @@ Triola gives three practical options:
 **The conservative rule.** Overestimating σ gives an n larger than needed, which wastes resources but still meets the target. Underestimating σ gives an n too small, so the margin falls short of E without any warning. Triola: "cualquier error siempre debe ser conservador."
 
 ```python
+import math
 import numpy as np
+from scipy.stats import norm
 pilot = np.array([20, 31, 25, 52, 38, 27, 44, 33])
-sigma_range = (pilot.max() - pilot.min()) / 4     # 8.0, rough planning value
-sigma_sample = pilot.std(ddof=1)                  # ≈ 10.5, from the pilot itself
+sigma_range = (pilot.max() - pilot.min()) / 4     # 8.0, range rule of thumb
+sigma_sample = pilot.std(ddof=1)                  # ≈ 10.5; ddof=1 gives s (NumPy default is 0)
+z, E = norm.ppf(0.975), 2                         # plan for E = 2 at 95%
+for sigma in (sigma_range, sigma_sample):
+    print(math.ceil((z * sigma / E) ** 2))        # 62, then 107: range/4 understated σ here
 ```
 
 ## In ML

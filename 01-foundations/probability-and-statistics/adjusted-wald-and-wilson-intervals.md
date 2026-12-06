@@ -48,19 +48,26 @@ Its coverage is generally close to the nominal level, comparable to the adjusted
 The adjusted and Wilson intervals are nearly identical here. The adjusted interval is also a bit narrower than the textbook one, because p̃ = 0.5 and the denominator is n + 4. The benefit is coverage, not width: width alone doesn't tell you whether an interval is reliable.
 
 ```python
-import math
+import numpy as np
 from scipy.stats import norm
+from statsmodels.stats.proportion import proportion_confint
 x, n = 10, 20
-z = norm.ppf(0.975)
-# adjusted Wald: add 2 successes and 2 failures
+z = norm.ppf(0.975)                                     # 1.96, replaces Table A-2
+# adjusted Wald (Triola): add 2 successes and 2 failures
 p_t, n_t = (x + 2) / (n + 4), n + 4
-E = z * math.sqrt(p_t * (1 - p_t) / n_t)
-print(round(p_t - E, 3), round(p_t + E, 3))         # 0.300 0.700
-# Wilson score
+E = z * np.sqrt(p_t * (1 - p_t) / n_t)
+print(round(p_t - E, 3), round(p_t + E, 3))             # 0.3 0.7
+# Wilson score, Triola's formula
 p_hat = x / n
 center = (p_hat + z**2 / (2 * n)) / (1 + z**2 / n)
-half = z * math.sqrt(p_hat * (1 - p_hat) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
-print(round(center - half, 3), round(center + half, 3))   # 0.299 0.701
+half = z * np.sqrt(p_hat * (1 - p_hat) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+print(round(center - half, 3), round(center + half, 3)) # 0.299 0.701
+# statsmodels: one call per method
+for m in ("normal", "agresti_coull", "wilson"):
+    print(m, np.round(proportion_confint(x, n, alpha=0.05, method=m), 3))
+# normal        [0.281 0.719]  textbook Wald
+# agresti_coull [0.299 0.701]  adds z²/2 ≈ 1.92 per side, not Triola's 2
+# wilson        [0.299 0.701]  matches the manual formula
 ```
 
 ## In ML

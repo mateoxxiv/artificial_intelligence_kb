@@ -46,10 +46,18 @@ The $n-1$ (not $n$) appears because $\bar{x}$ is estimated from the same data, w
 | Table lookup | Tables give right-tail areas | Left-tail critical values need $1-\alpha/2$ |
 
 ```python
+import numpy as np
 from scipy import stats
-
-print(stats.chi2.ppf(0.025, df=9))  # 2.700  (left critical value)
-print(stats.chi2.ppf(0.975, df=9))  # 19.023 (right critical value)
+# Table A-4 replacement: critical values for df = 9
+print(stats.chi2.ppf(0.025, df=9))   # 2.700  (left: area 0.025 to its left)
+print(stats.chi2.ppf(0.975, df=9))   # 19.023 (right: area 0.025 to its right)
+# Check the law by simulation: (n-1)s²/σ² for normal samples of size n = 10
+rng = np.random.default_rng(0)
+n, sigma = 10, 2.0
+samples = rng.normal(0, sigma, size=(100_000, n))
+q = (n - 1) * samples.var(axis=1, ddof=1) / sigma**2   # ddof=1 gives s² (NumPy default is 0)
+print(q.mean(), q.var())                               # ≈ 9 (= k), ≈ 18 (= 2k)
+print(np.mean(q < 2.700), np.mean(q > 19.023))         # ≈ 0.025 in each tail
 ```
 
 ## In ML

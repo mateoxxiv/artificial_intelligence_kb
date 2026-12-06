@@ -52,11 +52,14 @@ So E = z_{α/2}·σ/√n, and the interval is x̄ ± E.
 **Rounding.** With the raw data, round the limits to one more decimal place than the data use. With only a summary (n, x̄, s), round to the same decimals as x̄.
 
 ```python
-import math
+import numpy as np
 from scipy.stats import norm
 x_bar, sigma, n = 172.55, 26, 40
-E = norm.ppf(0.975) * sigma / math.sqrt(n)            # ≈ 8.0575
+se = sigma / np.sqrt(n)                               # ≈ 4.1110
+E = norm.ppf(0.975) * se                              # ≈ 8.0573 (8.0575 with z = 1.96)
 print(round(x_bar - E, 2), round(x_bar + E, 2))       # 164.49 180.61
+# SciPy: same z-interval, read off the normal sampling distribution of x̄
+print(np.round(norm.interval(0.95, loc=x_bar, scale=se), 2))   # [164.49 180.61]
 ```
 
 **Reading the interval.** The 95% describes the procedure, as in [[interpreting-confidence-intervals]]. The interval is a set of plausible values for μ. In Triola's example, the old standard of 166.3 lb falls inside it, so it is not ruled out. But the point estimate 172.55 sits well above it, which is why the authors call for more data. Plausible is not the same as likely. A value outside the interval is one that a two-sided test at the same α would reject.
