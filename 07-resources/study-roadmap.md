@@ -1,8 +1,9 @@
 # Study Roadmap
 
 **Created**: 2026-02-24
-**Last updated**: 2026-11-04 (re-audit. Vault grew 190 → **229 domain notes** + 8 literature notes. **T3 Probability 76 → 109**: Triola Ch. 6 finished except §6-5 CLT, **all of Ch. 7** (point estimates, CIs for p / μ / σ², margin of error, sample size, t and χ² distributions) and **Ch. 8 §8-1–8-3** (H₀/H₁, test statistic, critical region, p-value, tails, Type I/II errors, power, decision methods, multiple testing, one-proportion z-test, exact binomial test). **Claude 101 jumped ~20% → ~70%** (+6 notes: ai-fluency-framework, work modes, projects, artifacts, skills, enterprise-search). ⚠️ **New critical gap**: [[central-limit-theorem]], [[standard-error-of-the-mean]] and [[probabilities-for-sample-means]] are listed in the Triola chapter map but **the files do not exist** — Ch. 7–8 were built on top of a missing foundation. Still 0 promotions in the probability cluster beyond 10 growing; seed share rose to 85%.)
-**Previous update**: 2026-10-03 (re-audit. Vault grew 155 → **190 domain notes** + 8 literature notes. **T3 Probability 49 → 76**: Triola Ch. 4 (probability rules, Bayes, counting, simulation), all of Ch. 5 (discrete distributions) and Ch. 6 §6-1–6-3 (PDF, uniform, standard normal, critical values, standardization, inverse normal) landed. **First theory-sourced T4 algorithm note**: logistic-regression (ISLR Ch. 4). **B2 Prompt Engineering STARTED** (3 notes, from Claude 101). **B6/B7 Fabric + Medallion STARTED** (4 notes, Udemy Fabric course). New sections this audit: **Course Progress**, **T4b Evaluation**, **T11 Reinforcement Learning**, **T12 Generative Models**, **F1 Algorithms & DS**, **F2 Databases**, **B10–B12 fleshed out**, **B13 AI Safety & Security**. Prior audit 2026-09-10: Since 2026-08-09 the vault grew 116 → 155 domain notes. **T3 Probability jumped 23 → 49**: the entire Triola Ch. 2-3 descriptive-statistics block landed — frequency distributions, all graph types (histogram, ogive, stem-and-leaf, Pareto, boxplots, etc.), measures of center/variation, z-scores, percentiles, quartiles/IQR, Chebyshev, skewness, coefficient of variation. **T4 Supervised/Unsupervised ML has actually STARTED (0 → 7 notes)** from the Platzi "Fundamentos de ML" course — types-of-machine-learning, supervised + algorithms, unsupervised, and a feature-engineering trio (feature-engineering, feature-scaling, one-hot-encoding); note these are *practical-course-derived companion notes*, not the deep theory notes T4 ultimately needs. **Constitutional AI** note added to the LLM track (04/architectures). **MLOps opened (0 → 1)**: python-and-jupyter-environment-setup. Literature notes grew 2 → 7 (Anton LA, Platzi LA, Triola, Platzi ML, Platzi People Analytics, Claude 101, AI frontier-models landscape). **Still unresolved from every prior audit**: matrix-transpose is still 3 competing drafts in `00-inbox/proposals/` with no promoted note; `code/` is still 100% empty — zero runnable `.py` files despite 155 notes. Prior 2026-08-09: added T3 "Data skepticism & study design" reading block.)
+**Last updated**: 2026-12-06 (re-audit. Vault grew 229 → **270 domain notes** + 8 literature notes, all of the growth in T3. **T3 Probability 109 → 150**: ✅ the **CLT trio** (§6-5) is written, closing the critical gap from the last audit. Triola **Ch. 8 finished** (one-mean z/t, χ² test for σ²). **Ch. 9 two samples** (10 notes: two-proportion z, Welch/pooled t, F test, robust variance tests). **Ch. 10 correlation and regression** (16 notes, from r to multiple regression and modeling). **Ch. 11 χ² tests** (goodness of fit, independence/homogeneity, McNemar). **Ch. 12 §12-2** (one-way ANOVA + Bonferroni). Plus 4 cross-chapter tools: requirements table, test chooser, `statsmodels`, model-formula syntax. Every Triola code block was rewritten as manual NumPy → SciPy/statsmodels and validated. ⚠️ The **builder track stalled**: 0 new notes outside T3 in five weeks. Seed share rose to 87% with 0 promotions.)
+**Previous update**: 2026-11-04 (re-audit. Vault grew 190 → 229 domain notes. T3 76 → 109: Ch. 6 except §6-5, all of Ch. 7, Ch. 8 §8-1–8-3. Claude 101 ~20% → ~70%. Flagged the missing CLT trio.)
+**Earlier**: 2026-10-03 (re-audit. Vault grew 155 → **190 domain notes** + 8 literature notes. **T3 Probability 49 → 76**: Triola Ch. 4 (probability rules, Bayes, counting, simulation), all of Ch. 5 (discrete distributions) and Ch. 6 §6-1–6-3 (PDF, uniform, standard normal, critical values, standardization, inverse normal) landed. **First theory-sourced T4 algorithm note**: logistic-regression (ISLR Ch. 4). **B2 Prompt Engineering STARTED** (3 notes, from Claude 101). **B6/B7 Fabric + Medallion STARTED** (4 notes, Udemy Fabric course). New sections this audit: **Course Progress**, **T4b Evaluation**, **T11 Reinforcement Learning**, **T12 Generative Models**, **F1 Algorithms & DS**, **F2 Databases**, **B10–B12 fleshed out**, **B13 AI Safety & Security**. Prior audit 2026-09-10: Since 2026-08-09 the vault grew 116 → 155 domain notes. **T3 Probability jumped 23 → 49**: the entire Triola Ch. 2-3 descriptive-statistics block landed — frequency distributions, all graph types (histogram, ogive, stem-and-leaf, Pareto, boxplots, etc.), measures of center/variation, z-scores, percentiles, quartiles/IQR, Chebyshev, skewness, coefficient of variation. **T4 Supervised/Unsupervised ML has actually STARTED (0 → 7 notes)** from the Platzi "Fundamentos de ML" course — types-of-machine-learning, supervised + algorithms, unsupervised, and a feature-engineering trio (feature-engineering, feature-scaling, one-hot-encoding); note these are *practical-course-derived companion notes*, not the deep theory notes T4 ultimately needs. **Constitutional AI** note added to the LLM track (04/architectures). **MLOps opened (0 → 1)**: python-and-jupyter-environment-setup. Literature notes grew 2 → 7 (Anton LA, Platzi LA, Triola, Platzi ML, Platzi People Analytics, Claude 101, AI frontier-models landscape). **Still unresolved from every prior audit**: matrix-transpose is still 3 competing drafts in `00-inbox/proposals/` with no promoted note; `code/` is still 100% empty — zero runnable `.py` files despite 155 notes. Prior 2026-08-09: added T3 "Data skepticism & study design" reading block.)
 **Goal**: Become an expert AI architect and engineer — design, implement, and orchestrate intelligent systems end-to-end.
 
 > **2026-09-14 addition**: Added a third **Human Skills Track (H1–H6)** — soft, social & leadership skills — as a co-equal complement to the Theory and Builder tracks. Rationale: the "architect / orchestrate end-to-end" goal is inherently a *team* role, so communication, collaboration, and leadership are load-bearing, not optional. Notes will live in a new `09-professional-skills/` folder once the first one is written.
@@ -54,43 +55,46 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 
 | Area | Notes | Status |
 |------|-------|--------|
-| 01-foundations/linear-algebra | 60 | **Essentially complete** (8 evergreen / 10 growing / 42 seed) — no change. Transpose, matrix calculus, pseudoinverse, matrix norms, quadratic forms remain |
-| 01-foundations/calculus | 9 | Core complete (6 growing / 3 seed) — no change for 2 audits |
-| 01-foundations/probability | 109 | **+33** — Triola Ch. 6 rest (sampling distributions, estimators, normal approx. + continuity correction, normality assessment), **all of Ch. 7**, **Ch. 8 §8-1–8-3**. 10 growing / 99 seed. ⚠️ **CLT trio missing** (see hygiene #1) |
+| 01-foundations/linear-algebra | 60 | **Essentially complete** (8 evergreen / 10 growing / 42 seed) — no change for 2 audits. Transpose, matrix calculus, pseudoinverse, matrix norms, quadratic forms remain |
+| 01-foundations/calculus | 9 | Core complete (6 growing / 3 seed) — no change for 3 audits |
+| 01-foundations/probability | 150 | **+41** — CLT trio ✅, Ch. 8 rest, **all of Ch. 9, 10 and 11**, Ch. 12 §12-2, 4 cross-chapter tools. 10 growing / 140 seed |
 | 01-foundations/algorithms | 0 | Not started (F1) |
 | 01-foundations/databases | 0 | Not started (F2) |
 | 02-machine-learning | 8 | No change — 7 Platzi orientation notes + logistic-regression. All seed |
 | 03-deep-learning | 0 | Not started |
-| 04-llms-and-agents | 21 | **+6** — Claude 101 Lessons 3–7, 9 (ai-fluency-framework, claude-work-modes, claude-projects, claude-artifacts, claude-skills, enterprise-search). All seed |
-| 05-mlops | 5 | No change |
+| 04-llms-and-agents | 21 | No change — all seed |
+| 05-mlops | 5 | No change for 2 audits |
 | 08-applied-domains/people-analytics | 17 | **Side track** — course complete, all seed |
 
-**Total notes**: 229 domain notes + 8 literature notes | **8 evergreen** | **26 growing** | **195 seed**
+**Total notes**: 270 domain notes + 8 literature notes | **8 evergreen** | **26 growing** | **236 seed**
 
-### Progress at a glance (2026-11-04)
+### Progress at a glance (2026-12-06)
 
 | Track | Done / target | % |
 |---|---|---|
 | T1 Linear Algebra | 60 / ~66 | ~91% |
 | T2 Calculus | 9 / ~14 | ~64% |
-| T3 Probability & Statistics | 109 / ~142 | ~77% |
+| T3 Probability & Statistics | 150 / ~173 | ~87% (target raised: Triola Ch. 13–14 added) |
 | T4 Supervised ML | 8 / ~19 | ~42% |
 | T5 Unsupervised ML | 1 / ~7 | ~14% |
 | T10 LLM Internals | 1 / ~10 | ~10% |
 | T4b, T6, T6b, T7–T9, T11, T12, F1, F2 | 0 / ~77 | 0% |
-| **Theory + foundations** | **188 / ~315** | **~60% by notes · ~19% with every track weighted equally** |
-| **Builder (B1–B13)** | **~25 / ~160 items** | **~16%** |
+| **Theory + foundations** | **229 / ~346** | **~66% by notes · ~19% with every track weighted equally** |
+| **Builder (B1–B13)** | **~25 / ~160 items** | **~16%** (no change) |
 | **Human skills (H1–H6)** | 0 / ~30 | 0% |
-| **Whole roadmap** | **~213 / ~505** | **~42%** |
+| **Whole roadmap** | **~254 / ~536** | **~47%** |
 
-> **Reading the numbers**: the note-count figure is inflated by T3 (Triola is very granular — 109 notes). The track-weighted ~19% is the more honest "how far along the journey" measure. And with 85% of notes still `seed`, *mastered* progress is lower than either.
+> **Reading the numbers**: the note-count figure is inflated by T3 (Triola is very granular: 150 notes, 56% of the vault). The track-weighted figure stayed at ~19% because every new note landed in a track that was already far along. With 87% of notes still `seed`, *mastered* progress is lower than either.
 
 **Vault hygiene gaps**:
-1. ⚠️ **NEW — dangling CLT foundation**: [[central-limit-theorem]], [[standard-error-of-the-mean]] and [[probabilities-for-sample-means]] are mapped in `triola-estadistica.md` (Ch. 6 row) and planned in its Gaps list, but **no files exist**. Every CI (Ch. 7) and test (Ch. 8) already in the vault depends on them. Highest-priority fix in the whole vault.
-2. `00-inbox/proposals/` still has three unresolved `matrix-transpose` drafts — **open for 5 audits**. Promote one or delete them.
-3. `code/` is entirely empty (only `.gitkeep`). By CLAUDE.md this is a choice — files only on explicit request.
-4. **195 of 229 notes are `status/seed` (85%)** — was 156/190 (82%). 39 new notes, 0 promotions this cycle. The `/review` pass is overdue for a third audit running.
-5. Literature-note drift (carried over): `udemy-microsoft-fabric` still lists [[medallion-architecture]] as a gap; `platzi-fundamentos-machine-learning` Class 4 doesn't link [[python-and-jupyter-environment-setup]]. Also: [[one-proportion-z-test]] is 75 lines (over the ~70 limit).
+1. ✅ **Resolved: the CLT foundation.** [[central-limit-theorem]], [[standard-error-of-the-mean]] and [[probabilities-for-sample-means]] now exist.
+2. ⚠️ **NEW: small numeric errors in the prose.** They were flagged during the Triola code rewrite (2026-12) and are not fixed yet, in about 12 notes: sample-size-for-proportion, measures-of-center (the median *is* valid for ordinal data), central-limit-theorem, pooled-two-mean-t-test, adjusted-r-squared, influential-points, two-mean-t-test, critical-values-and-z-alpha, probabilities-for-sample-means, mathematical-modeling, multiple-regression and margin-of-error. Fix them before a `/review` promotes any of these notes.
+3. ⚠️ **NEW: 24 notes link to `.py` files that don't exist.** `code/` is still empty (by choice, per CLAUDE.md), but older notes such as probability-fundamentals and the distribution notes still point to files like `code/foundations/normal_distribution.py`. Remove the links or write the files.
+4. **Planned links with no note yet** (T3): [[paired-t-test]], [[fishers-exact-test]], [[t-interval-for-mean]], [[sample-size-for-variance]], [[two-way-anova]], [[kruskal-wallis-test]]; (T4): [[linear-regression]], [[cross-entropy]].
+5. **236 of 270 notes are `status/seed` (87%)**, up from 85%. 41 new notes and 0 promotions: the `/review` pass has now been overdue for four audits.
+6. **Over-long notes**: 8 probability notes exceed 90 lines (measures-of-variation 109, requirements-of-inference-procedures 100, bias-correction 98, chi-squared-goodness-of-fit-test 98, binomial-distribution 96, chi-squared-test-of-independence 96, statistical-power 95, mathematical-modeling 92). Rule: about 70. Split them or trim them during review.
+7. `00-inbox/proposals/` still has three unresolved `matrix-transpose` drafts, **open for 6 audits**.
+8. Literature-note drift (carried over, still open): `udemy-microsoft-fabric` lists [[medallion-architecture]] under Gaps although the note exists; `platzi-fundamentos-machine-learning` Class 4 doesn't link [[python-and-jupyter-environment-setup]].
 
 ---
 
@@ -100,14 +104,14 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 |---|---|---|---|---|
 | **Anton — Álgebra Lineal** | Theory (textbook) | ✅ Ch. 1–7 covered (~100%) | 58 | [[quadratic-forms]] (only listed gap) |
 | **Platzi — Álgebra Lineal** | Practical companion | ✅ Complete | 2 own + links | — |
-| **Triola — Estadística** | Theory (textbook) | 🟡 Ch. 1–7 done (except §6-5 CLT), **Ch. 8 §8-1–8-3 done** → ~7.4 / 12 ch. (**~62%**) | 109 | **§6-5 CLT trio (missing!)**; §7-5 sample size for variance; Ch. 8 §8-4 onward (testing a mean, then σ); Ch. 9–12 |
+| **Triola — Estadística** | Theory (textbook) | 🟡 **Ch. 1–11 done**, Ch. 12 §12-2 done → ~11.5 / 14 ch. (**~82%**) | 150 | §12-3 two-way ANOVA; Ch. 13 nonparametric (6 sections); Ch. 14 control charts (optional); leftovers §7-4 t-interval, §7-5 sample size for σ, §9-4 paired t, §11-3 Fisher |
 | **Platzi — Fundamentos de ML** | Practical companion | 🟡 8 / 20 classes mapped (**40%**) | 7 | Classes 9–20: feature selection, train-test split, linear regression, metrics, R², trees, K-Means, PCA, pipeline, MLP, sentiment |
 | **Platzi — People Analytics con Excel** | Practical | ✅ 13 / 13 classes | 17 | — (side track) |
 | **Claude Academy — Claude 101** | Product course | 🟡 Lessons 1–7 + 9 done → ~9 / 13 (**~70%**) | 9 | claude-connectors (L8), claude-research-mode (L10), Lessons 11–13 + quiz |
 | **Udemy — Microsoft Fabric** | Practical (vendor) | 🟡 Modules 1–2 + medallion (part of 7) → ~2.5 / 9 (**~28%**) | 4 | Data Factory, Lakehouse + Spark, Warehouse, storage comparison, Power BI, DP-600/700 prep |
 | **AI Frontier Models Landscape 2026-09** | News snapshot | — | 0 | gemini-api, grok-api, deepseek-api, open-weight-vs-closed-models |
 
-**Reading:** the only *theory* source actively in progress is Triola — keep it as the main line. Anton is finished. Three practical courses (Platzi ML, Claude 101, Fabric) are open in parallel; that's fine as long as they stay companions, but **don't open a 4th practical course** until one of them closes.
+**Reading:** the only *theory* source actively in progress is Triola, and it is close to done: about 2.5 chapters left. Finish it, then move the main line to MLE and information theory (Wasserman, or Bishop Ch. 1–2) and on to ISLR for T4. Anton is finished. Three practical courses (Platzi ML, Claude 101, Fabric) are open in parallel; that's fine as long as they stay companions, but **don't open a 4th practical course** until one of them closes.
 
 ---
 
@@ -212,7 +216,7 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 
 ---
 
-### T3: Probability and Statistics — IN PROGRESS (109/~142 notes)
+### T3: Probability and Statistics — IN PROGRESS (150/~173 notes)
 
 > *Why*: ML is applied statistics. Bayesian thinking, distributions, hypothesis testing.
 
@@ -286,21 +290,46 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 - [x] Hypothesis Test Decision Methods · Concluding Hypothesis Tests in Plain Language · Multiple Testing Problem
 - [x] One-Proportion z-Test · Exact Binomial Test (§8-3)
 
-**Remaining — ⚠️ the missing foundation (Triola §6-5) ← DO FIRST:**
-- [ ] Central Limit Theorem — **the most important missing note in the vault**; every z/t interval and test already written assumes it
-- [ ] Standard Error of the Mean — σ/√n derived from Var(Σxᵢ/n); the √n law; finite population correction
-- [ ] Probabilities for Sample Means — z for x̄ vs. z for one x (the "individual or mean?" trap)
+**Done — the CLT foundation, Triola §6-5 (3 new) ← critical gap from 2026-11-04 closed:**
+- [x] Central Limit Theorem · Standard Error of the Mean · Probabilities for Sample Means
 
-**Remaining — Triola Ch. 7–8 leftovers:**
+**Done — Triola Ch. 8 rest, §8-4–8-6 (3 new):**
+- [x] One-Mean z-Test · One-Mean t-Test · Chi-Squared Test for Variance
+
+**Done — two samples, Triola Ch. 9 (10 new):**
+- [x] Two-Proportion z-Test (= the A/B test) · Independent vs. Dependent Samples · Variance of a Difference
+- [x] Two-Mean t-Test · Welch–Satterthwaite Degrees of Freedom · Pooled Two-Mean t-Test · Choosing a Two-Means Method
+- [x] F Distribution · F Test for Two Variances · Robust Tests for Equal Variances (Levene, Brown–Forsythe)
+
+**Done — correlation and regression, Triola Ch. 10 (16 new):**
+- [x] Linear Correlation Coefficient · Correlation Hypothesis Test · Correlation Pitfalls
+- [x] Regression Line · Regression Requirements · Predicting with Regression · Influential Points · Residual Plot
+- [x] Coefficient of Determination · Standard Error of Estimate · Prediction Interval
+- [x] Multiple Regression · Adjusted R² · Choosing the Best Regression Equation · Dummy Variables in Regression · Mathematical Modeling
+
+**Done — χ² tests, Triola Ch. 11 (3 new):**
+- [x] Chi-Squared Goodness-of-Fit Test · Chi-Squared Test of Independence (and homogeneity) · McNemar's Test
+
+**Done — ANOVA, Triola Ch. 12 §12-2 (2 new):**
+- [x] One-Way ANOVA · Bonferroni Multiple Comparison Test
+
+**Done — cross-chapter synthesis and tools (4 new):**
+- [x] Requirements of Inference Procedures · Choosing a Hypothesis Test · statsmodels · Model Formula Syntax
+
+**Remaining — Triola leftovers (all already linked from existing notes):**
+- [ ] Two-Way ANOVA (§12-3): interaction first, then row and column effects; `y ~ C(a) * C(b)`. ← **NEXT**
+- [ ] Paired t-Test (§9-4): the most-linked missing note in T3
+- [ ] Fisher's Exact Test (§11-3): 2×2 tables with E < 5
+- [ ] t-Interval for a Mean (§7-4): the σ-unknown CI
 - [ ] Sample Size for Variance (§7-5, Table 7-2)
-- [ ] Testing a Claim About a Mean (§8-4 onward) — z with σ known, t with σ unknown; links [[student-t-distribution]]
-- [ ] Testing a Claim About a Standard Deviation or Variance — χ² test; links [[chi-squared-distribution]]
 
-**Remaining — Triola Ch. 9–12:**
-- [ ] Inferences from Two Samples (Ch. 9) — two-proportion z-test (= the A/B test), paired vs. independent t-test
-- [ ] Correlation and Regression (Ch. 10) — Pearson r, least-squares line, residuals; **bridge to T4 linear regression**
-- [ ] Chi-Squared Goodness-of-Fit and Contingency Tables (Ch. 11)
-- [ ] ANOVA and the F Distribution (Ch. 12)
+**Remaining — Triola Ch. 13, nonparametric statistics ← NEW 2026-12-06 (6 notes):**
+> *Why*: these are the fallback column of [[requirements-of-inference-procedures]]. When normality fails and n is small, the rank tests replace the t tests and ANOVA. Ranks are also how ML handles skewed metrics and outliers (Spearman for feature screening, rank-based model comparisons).
+- [ ] Sign Test (§13-2) · Wilcoxon Signed-Ranks Test (§13-3, paired) · Wilcoxon Rank-Sum Test / Mann–Whitney (§13-4, two independent samples)
+- [ ] Kruskal–Wallis Test (§13-5, the rank version of one-way ANOVA) · Rank Correlation / Spearman (§13-6) · Runs Test for Randomness (§13-7)
+
+**Remaining — Triola Ch. 14, statistical process control (optional, 2 notes):**
+- [ ] Control Charts for Variation and Mean (§14-2) · Control Charts for Attributes (§14-3). These are a direct ancestor of ML **drift monitoring** (B12), so keep them if you go deep on MLOps.
 
 **Remaining — beyond Triola (needs Wasserman / Bishop / MacKay):**
 - [ ] Maximum Likelihood Estimation (MLE) — derives ALL loss functions from distributions
@@ -312,7 +341,7 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 - [ ] Log-Normal, Gamma distributions
 - [ ] **Causal inference basics** ← added 2026-10-03 — confounding, DAGs, potential outcomes; the formal follow-up to [[observational-study-vs-experiment]] and essential for A/B testing and uplift modeling
 
-**Estimated remaining**: ~33 notes (≈ 3 CLT trio + 3 Ch. 7–8 leftovers + ~18 Ch. 9–12 at the current granularity + 9 beyond)
+**Estimated remaining**: ~23 notes (≈ 5 Triola leftovers + 6 Ch. 13 + 2 Ch. 14, optional + ~10 beyond Triola)
 
 **Reading resources (optional / enrichment — not critical path):**
 - ✅ **How to Lie with Statistics** — Darrell Huff (1954). Short (~1 hr), foundational data-literacy classic; still the best "spot the misuse" primer. Pairs directly with [[common-misuses-of-statistics]]. Referenced in Triola Ch. 1 §1-4.
@@ -351,7 +380,7 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 - [x] Logistic Regression ← NEW (ISLR Ch. 4; links forward to the not-yet-written [[cross-entropy]] and [[linear-regression]])
 
 **Remaining — the deep, derive-and-implement notes:**
-- [ ] Linear Regression (closed-form + gradient descent, normal equations) ← NEXT — [[least-squares]] already exists; [[logistic-regression]] links to it
+- [ ] Linear Regression (closed-form + gradient descent, normal equations) ← NEXT. [[least-squares]] already exists; [[logistic-regression]] links to it. The **inferential** side is done in T3 (Triola Ch. 10: [[regression-line]], [[multiple-regression]], [[coefficient-of-determination]], [[dummy-variables-in-regression]]), so this note only needs the ML side: matrix derivation, GD and the bias–variance link.
 - [ ] Bias-Variance Tradeoff
 - [ ] Regularization (L1/L2, Ridge, Lasso)
 - [ ] Decision Trees (Gini / entropy splits)
@@ -895,9 +924,10 @@ DE + C++ + SWE + System Design = production-grade AI architect.
 ```
 Weeks 1-3   | Linear Algebra (✓ done)          | B1: APIs (✓ done)
 Weeks 4-5   | Calculus (✓ core done)            | B2: Prompt engineering (started)
-Weeks 6-12  | Probability: Triola Ch.1-6 (✓ done, CLT gap) | B6: Fabric course (started, ~28%)
-Weeks 13-15 | Triola Ch.7-8 (✓ Ch.7, Ch.8 in progress) + CLT trio + MLE (now) | B1: finish Claude 101 (~70%) → B3: Providers
-Weeks 16-17 | Info theory + Triola Ch.9-10       | B4: Embeddings + vector DBs (+F1 ANN)
+Weeks 6-12  | Probability: Triola Ch.1-6 (✓ done)  | B6: Fabric course (started, ~28%)
+Weeks 13-15 | Triola Ch.7-8 + CLT trio (✓ done)  | B1: finish Claude 101 (~70%, stalled) → B3: Providers
+Weeks 16-17 | Triola Ch.9-12 (✓ Ch.9-11, Ch.12 in progress) | B4: Embeddings + vector DBs (+F1 ANN)
+Weeks 17-18 | Triola Ch.12-13 + leftovers, then MLE + info theory (now) | B1: close Claude 101 (catch up)
 Weeks 18-20 | Supervised ML + T4b Evaluation    | B5: RAG pipeline
 Weeks 21-22 | Unsupervised + Ensemble           | B10: Tool use & agents
 Weeks 23-25 | Deep Learning Fundamentals        | B11: LLM evals + B7-DE: SQL/Spark/dbt
@@ -914,13 +944,16 @@ Weeks 35+   | Capstone projects                 | B9: System design
 
 **Immediate priorities (theory):**
 
-1. **Write the CLT trio NOW** — `/note central-limit-theorem`, `/note standard-error-of-the-mean`, `/note probabilities-for-sample-means` (Triola §6-5). They're already mapped as if they existed; Ch. 7–8 notes rest on them. 3 notes, ~1 session.
-2. **Continue Triola Ch. 8** — §8-4 testing a claim about a mean (z and t), then the test for σ/σ² (χ²). ~3–4 notes; closes the chapter you're in.
-3. **`/review` pass on the inference core** — promote seed → growing for the load-bearing notes: sampling-distribution, confidence-interval, p-value, test-statistic, type-i-and-type-ii-errors, statistical-power. 0 promotions in two audits.
-4. **Triola Ch. 9** — two-sample inference; the two-proportion z-test is the A/B test, the direct bridge to T4b evaluation and B9 experimentation.
-5. `/note maximum-likelihood-estimation` + `/note cross-entropy-and-kl-divergence` — bridge from probability to ML losses ([[logistic-regression]] still links the missing `[[cross-entropy]]`).
-6. Then Triola Ch. 10 → `/session linear-regression` (derive normal equations from [[least-squares]]).
-7. Housekeeping: resolve the `matrix-transpose` drafts (5 audits open); write `matrix-calculus` before T7.
+1. **Finish Triola Ch. 12**: `/note two-way-anova` (§12-3). One note closes the chapter you're in, and the interaction idea comes back in ML as feature interactions.
+2. **Close the Triola leftovers**: [[paired-t-test]] first (the most-linked missing note), then [[fishers-exact-test]], [[t-interval-for-mean]] and [[sample-size-for-variance]]. 4 notes, about 1–2 sessions.
+3. **Triola Ch. 13, nonparametric**: 6 notes. Write them right after ANOVA while the parametric versions are fresh; each rank test pairs with a test you already have.
+4. **Housekeeping session**: fix the ~12 flagged numeric errors and the 24 dead `.py` links (hygiene #2–3). Do this before the review, so you don't promote notes that contain errors.
+5. **`/review` pass on the inference core**: promote seed → growing for sampling-distribution, central-limit-theorem, confidence-interval, p-value, test-statistic, type-i-and-type-ii-errors and statistical-power. There have been 0 promotions in three audits.
+6. **Bridge to ML**: `/note maximum-likelihood-estimation` + `/note cross-entropy-and-kl-divergence`, then `/session linear-regression`. The statistical side is already done (Ch. 10 notes); what's missing is the ML side: normal equations from [[least-squares]], gradient descent, and the [[linear-regression]] note that [[logistic-regression]] links to.
+7. Ch. 14 control charts: optional, only if you go deep on B12 monitoring.
+8. Old housekeeping: resolve the `matrix-transpose` drafts (open for 6 audits); write `matrix-calculus` before T7.
+
+> ⚖️ **Balance warning**: all 41 notes this cycle went to T3, and the builder track hasn't moved since 2026-11-04. Pair each Triola session with one builder item; the cheapest is closing Claude 101 (2 notes).
 
 **Immediate priorities (builder):**
 
@@ -954,6 +987,6 @@ Weeks 35+   | Capstone projects                 | B9: System design
 **Quality improvements:**
 - Promote `singular-value-decomposition` from seed to growing — still the biggest quality gap given how central SVD is to ML (PCA, pseudoinverse, low-rank approximation)
 - `spectral-decomposition` promoted seed → growing since last update ✓
-- **195 of 229 content notes are still `status/seed`** (was 156/190, before that 121/155) — the seed backlog grew by 39 this cycle and nothing was promoted. Worth a `/review` pass on the load-bearing linear-algebra seeds (subspaces, kernel-and-range, rank-nullity-theorem, diagonalization) and on the new descriptive-statistics cluster before building on top of them
+- **236 of 270 content notes are still `status/seed`** (was 195/229, then 156/190, then 121/155). The seed backlog grew by 41 this cycle and nothing was promoted. Worth a `/review` pass on the load-bearing linear-algebra seeds (subspaces, kernel-and-range, rank-nullity-theorem, diagonalization) and on the inference core (CLT → CIs → tests) before building T4 on top of them
 - All 17 people-analytics notes are `status/seed` with zero code — lowest priority for now (side track), but if a 06-projects capstone gets built from this material (see S1 above), promote the notes it exercises to `growing`
 - **Vault-wide**: write at least one runnable file in `code/` — right now every single implementation described in every note (Gauss-Jordan, Gram-Schmidt, Cronbach's alpha, ONA centrality, sentiment scoring) exists only as an inline snippet, never as an actual tested `.py` file
