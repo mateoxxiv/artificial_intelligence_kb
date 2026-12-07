@@ -48,7 +48,10 @@ Under H0 with normal data, $SS_{tr}/\sigma^2\sim\chi^2_{k-1}$ and $SS_{err}/\sig
 
 ```python
 import numpy as np
+import pandas as pd
 from scipy import stats
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
 g = [np.array([44, 43, 44, 54, 38, 43, 42, 45, 44, 50]),  # compact
      np.array([41, 49, 43, 41, 47, 42, 37, 43, 44, 34]),  # midsize
      np.array([32, 37, 38, 45, 37, 33, 38, 45, 43, 42])]  # large
@@ -58,7 +61,11 @@ ss_tr = (n * (m - x.mean()) ** 2).sum()                  # 162.87, between group
 ss_err = sum(((s - s.mean()) ** 2).sum() for s in g)     # 537.0, within groups
 F = (ss_tr / (k - 1)) / (ss_err / (N - k))               # 81.43 / 19.89 = 4.094
 p = stats.f.sf(F, k - 1, N - k)                          # 0.028, right tail only
-print(stats.f_oneway(*g))                                # SciPy check: same F and P
+# SciPy: one call, F and P only (statistic=4.094, pvalue=0.028)
+res = stats.f_oneway(*g)
+# statsmodels: the full ANOVA table (df, SS, MS, F, P) that Minitab/SPSS print
+df = pd.DataFrame({"y": x, "size": np.repeat(["compact", "midsize", "large"], n)})
+print(anova_lm(ols("y ~ C(size)", data=df).fit()))      # C(size) row: 2, 162.87, 81.43, 4.094, 0.028
 ```
 
 ## In ML
