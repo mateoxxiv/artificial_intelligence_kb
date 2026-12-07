@@ -29,6 +29,8 @@ Three car sizes, ten crash tests each. The group means differ a bit, but data al
 
 ## Mechanics
 
+**Notation.** **k** = number of groups being compared (car sizes: k = 3). **nᵢ** = number of values in group i (10 crash tests each; written **n** when all groups are the same size). **N** = Σnᵢ = total number of values (30). x̄ᵢ and sᵢ² are the mean and variance of group i, and $\bar{\bar x}$ is the grand mean of all N values.
+
 **Two estimates of σ² (equal n).** By the [[standard-error-of-the-mean]], Var(x̄) = σ²/n, so **n·s²ₓ̄** estimates σ², but only if all μᵢ are equal. The pooled variance **s²ₚ = mean of the sᵢ²** estimates σ² whether or not H0 holds, because shifting a group does not change its variance. Then F = n·s²ₓ̄ / s²ₚ.
 
 **General n (Formulas 12-1 to 12-8).** The total variation splits exactly into two parts. The cross term vanishes because $\sum_j(x_{ij}-\bar x_i)=0$ within each group.
@@ -60,7 +62,7 @@ df = pd.DataFrame({"y": [44, 43, 44, 54, 38, 43, 42, 45, 44, 50,     # compact
                    "size": np.repeat(["compact", "midsize", "large"], 10)})
 # Manual: n_i, mean_i, s_i^2 per group, then Formulas 12-2 and 12-3
 grp = df.groupby("size")["y"].agg(["count", "mean", "var"])
-N, k = len(df), len(grp)
+N, k = len(df), len(grp)                                             # N = 30 values in total, k = 3 groups
 ss_tr = (grp["count"] * (grp["mean"] - df["y"].mean()) ** 2).sum()  # 162.87, between
 ss_err = ((grp["count"] - 1) * grp["var"]).sum()                     # 537.0, within
 F = (ss_tr / (k - 1)) / (ss_err / (N - k))                           # 81.43 / 19.89 = 4.094
