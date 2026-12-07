@@ -26,9 +26,10 @@ related:
   - "[[student-t-distribution]]"
   - "[[f-distribution]]"
   - "[[independent-vs-dependent-samples]]"
+  - "[[one-way-anova]]"
 domain: probability
 sources:
-  - "Triola, Estadística 11e, Ch. 8–11 (§8-3 to §8-6, §9-2 to §9-5, §10-2, §10-5, §11-2, §11-3)"
+  - "Triola, Estadística 11e, Ch. 8–12 (§8-3 to §8-6, §9-2 to §9-5, §10-2, §10-5, §11-2, §11-3, §12-2)"
 ---
 
 > **TL;DR** — Pick the test from three questions: **what kind of data** (counts or measurements), **which parameter** (p, μ, σ, ρ, or a whole distribution), and **how many samples**. The answer fixes the statistic, and the statistic's distribution (z, t, χ², F, or an exact one) fixes the critical values.
@@ -55,6 +56,7 @@ $$\chi^2_k=\textstyle\sum_{i=1}^k Z_i^2,\qquad t_k=\dfrac{Z}{\sqrt{\chi^2_k/k}},
 | Two means, independent | $(\bar x_1-\bar x_2)/\sqrt{s_1^2/n_1+s_2^2/n_2}$ | t, Welch ν or min(n₁−1, n₂−1) | L / R / 2 | [[two-mean-t-test]] |
 | Two means, σ₁ = σ₂ | uses pooled $s_p^2$ | t, n₁ + n₂ − 2 | L / R / 2 | [[pooled-two-mean-t-test]] |
 | Two means, paired | $\bar d/(s_d/\sqrt n)$ | t, n − 1 (pairs) | L / R / 2 | [[paired-t-test]] |
+| Three or more means | MS_tr / MS_err | F, (k − 1, N − k) | R | [[one-way-anova]] |
 | Two variances | $s_1^2/s_2^2$, larger on top | F, (n₁ − 1, n₂ − 1) | R (α/2 if two-sided) | [[f-test-for-two-variances]] |
 | Correlation ρ = 0 | $r\sqrt{(n-2)/(1-r^2)}$ | t, n − 2 | 2 (usually) | [[correlation-hypothesis-test]] |
 | Regression, all β = 0 | MSR / MSE | F, (k, n − k − 1) | R | [[multiple-regression]] |

@@ -7,7 +7,7 @@ related:
   - "[[student-t-distribution]]"
   - "[[f-test-for-two-variances]]"
   - "[[pooled-two-mean-t-test]]"
-  - "[[analysis-of-variance]]"
+  - "[[one-way-anova]]"
   - "[[sampling-distribution]]"
   - "[[cdf-and-quantiles]]"
 domain: probability
@@ -51,7 +51,7 @@ The reciprocal property follows directly from the definition: flip the ratio and
 
 ## In ML
 
-**ANOVA and regression F statistics** — "between-group variance / within-group variance" ([[analysis-of-variance]]) and the regression overall-significance test ("explained / residual mean square") are both F ratios. Every `F-statistic` line in a `statsmodels` OLS summary comes from this distribution.
+**ANOVA and regression F statistics** — "between-group variance / within-group variance" ([[one-way-anova]]) and the regression overall-significance test ("explained / residual mean square") are both F ratios. Every `F-statistic` line in a `statsmodels` OLS summary comes from this distribution.
 
 **Feature selection** — scikit-learn's `f_classif` and `f_regression` (in `SelectKBest`) rank features by a one-way ANOVA F or a $t^2 = F_{1,n-2}$ statistic.
 

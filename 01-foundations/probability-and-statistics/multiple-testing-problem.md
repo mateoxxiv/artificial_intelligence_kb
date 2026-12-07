@@ -7,6 +7,7 @@ related:
   - "[[addition-rule]]"
   - "[[one-tailed-vs-two-tailed-tests]]"
   - "[[statistical-significance]]"
+  - "[[bonferroni-multiple-comparison-test]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §8-2 (Detectores de mentiras y leyes; Recuadro: La aspirina no es útil para las personas de los signos Géminis y Libra)"
@@ -30,7 +31,7 @@ With $m = 12$ and α = 0.05: $1 - 0.95^{12} \approx 0.46$.
 
 The union bound from [[addition-rule]] gives a quick upper bound that does not need independence: $P(\text{at least one}) \le m\alpha$.
 
-A common fix is the Bonferroni correction: test each hypothesis at $\alpha / m$. Triola's §8-2 states the problem only. The correction below is an outside addition, not from the book.
+A common fix is the Bonferroni correction: test each hypothesis at $\alpha / m$. Triola's §8-2 states the problem only. The book applies the correction in §12-2, after ANOVA ([[bonferroni-multiple-comparison-test]]).
 
 ```python
 import numpy as np

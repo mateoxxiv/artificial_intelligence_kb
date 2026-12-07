@@ -27,9 +27,10 @@ related:
   - "[[chi-squared-goodness-of-fit-test]]"
   - "[[chi-squared-test-of-independence]]"
   - "[[fishers-exact-test]]"
+  - "[[one-way-anova]]"
 domain: probability
 sources:
-  - "Triola, Estadística 11e, Ch. 6–11 (§6-6 conditions; Requisitos sections of §7-2 to §10-2, §9-4, §11-2, §11-3)"
+  - "Triola, Estadística 11e, Ch. 6–12 (§6-6 conditions; Requisitos sections of §7-2 to §10-2, §9-4, §11-2, §11-3, §12-2)"
 ---
 
 > **TL;DR** — Every Triola procedure needs a random sample. Beyond that, the requirements depend on the parameter: proportions need enough successes and failures, means need normality *or* large n (the CLT rescues them), variances need strict normality (nothing rescues them), and χ² count tests need every expected count E ≥ 5.
@@ -51,6 +52,7 @@ A test statistic is only useful if you know its distribution under H0. The requi
 | μ: [[one-mean-z-test]] / [[one-mean-t-test]] | SRS (σ known / unknown) | normal **or** n > 30 | Yes (mild), not to outliers |
 | μ₁ − μ₂: [[two-mean-t-test]] | 2 independent SRS | both normal **or** both n > 30 | Yes (mild) |
 | [[pooled-two-mean-t-test]] | same as above + σ₁ = σ₂ | same | Yes, unless unequal n *and* unequal σ |
+| μ₁ = … = μₖ: [[one-way-anova]] | k independent SRS, one factor | all ≈ normal (else [[kruskal-wallis-test]]), equal σ | Yes (mild); equal σ can vary up to 9× in variance with equal n (Box) |
 | μ_d: [[paired-t-test]] | SRS of matched pairs (dependent samples) | differences normal **or** pairs n > 30 | Yes (mild) |
 | σ: [[chi-squared-test-for-variance]] | SRS | **strictly** normal, any n | **No** |
 | σ₁/σ₂: [[f-test-for-two-variances]] | 2 independent SRS | **both strictly** normal | **No** |
