@@ -40,9 +40,10 @@ Under H0 with normal data, $SS_{tr}/\sigma^2\sim\chi^2_{k-1}$ and $SS_{err}/\sig
 | H0 / H1 | all μᵢ equal / **at least one** differs (ANOVA does not say which) |
 | Requirements | ≈ normal (else [[kruskal-wallis-test]], §13-5); equal σ (Box: with equal n, the largest variance can be up to 9× the smallest); SRS; independent samples; one factor |
 | df | numerator k − 1, denominator N − k (equal n: k(n − 1)) |
+| Critical value | $F_\alpha$ with df (k − 1, N − k), **right tail only** (Table A-5 or `stats.f.ppf(1 - α, k - 1, N - k)`); reject if F > $F_\alpha$ |
 | k = 2 | F = t² of the [[pooled-two-mean-t-test]] |
 
-**Table 12-2**: adding 10 to sample 1 leaves s²ₚ = 2.333 unchanged, but n·s²ₓ̄ jumps from 0.333 to 120.333. F goes from 0.143 to 51.57 and P from 0.869 to 0.0000118. (Triola prints 0.1428 and 51.5721 because it rounds s²ₓ̄ to 0.0833 first. The exact F is 1/7.) F responds only to the means.
+**Table 12-2**: adding 10 to sample 1 leaves s²ₚ = 2.333 unchanged, but n·s²ₓ̄ jumps from 0.333 to 120.333. F goes from 0.143 to 51.57 and P from 0.869 to 0.0000118. With df (2, 9), the critical value is $F_{0.05}$ = 4.2565: set A is not in the critical region, set B is. (Triola prints 0.1428 and 51.5721 because it rounds s²ₓ̄ to 0.0833 first. The exact F is 1/7.) F responds only to the means.
 
 **Crash tests (Table 12-1)**: x̄ = 44.7, 42.1, 39.0 g; SS_tr = 162.87, SS_err = 537.0; MS = 81.43 / 19.89. F = 4.094 with df (2, 27) and critical value 3.354, so **P = 0.028 < 0.05: reject**. The means are not all equal. To find which ones differ, use [[bonferroni-multiple-comparison-test]].
 
@@ -64,6 +65,8 @@ ss_tr = (grp["count"] * (grp["mean"] - df["y"].mean()) ** 2).sum()  # 162.87, be
 ss_err = ((grp["count"] - 1) * grp["var"]).sum()                     # 537.0, within
 F = (ss_tr / (k - 1)) / (ss_err / (N - k))                           # 81.43 / 19.89 = 4.094
 p = stats.f.sf(F, k - 1, N - k)                                      # 0.028, right tail only
+f_crit = stats.f.ppf(1 - 0.05, k - 1, N - k)                         # 3.354: all of α in the right tail
+print(F > f_crit, p < 0.05)                                          # True True: both methods reject
 # statsmodels: ANOVA is a regression of y on the k - 1 dummies that C() builds
 model = ols("y ~ C(size)", data=df).fit()
 print(anova_lm(model))   # C(size) row: df 2, SS 162.87, MS 81.43, F 4.094, P 0.028
