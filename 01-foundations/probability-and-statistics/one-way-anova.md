@@ -52,20 +52,22 @@ import pandas as pd
 from scipy import stats
 from statsmodels.formula.api import ols
 from statsmodels.stats.anova import anova_lm
-g = [np.array([44, 43, 44, 54, 38, 43, 42, 45, 44, 50]),  # compact
-     np.array([41, 49, 43, 41, 47, 42, 37, 43, 44, 34]),  # midsize
-     np.array([32, 37, 38, 45, 37, 33, 38, 45, 43, 42])]  # large
-x = np.concatenate(g); N, k = x.size, len(g)
-n = np.array([len(s) for s in g]); m = np.array([s.mean() for s in g])
-ss_tr = (n * (m - x.mean()) ** 2).sum()                  # 162.87, between groups
-ss_err = sum(((s - s.mean()) ** 2).sum() for s in g)     # 537.0, within groups
-F = (ss_tr / (k - 1)) / (ss_err / (N - k))               # 81.43 / 19.89 = 4.094
-p = stats.f.sf(F, k - 1, N - k)                          # 0.028, right tail only
-# SciPy: one call, F and P only (statistic=4.094, pvalue=0.028)
-res = stats.f_oneway(*g)
-# statsmodels: the full ANOVA table (df, SS, MS, F, P) that Minitab/SPSS print
-df = pd.DataFrame({"y": x, "size": np.repeat(["compact", "midsize", "large"], n)})
-print(anova_lm(ols("y ~ C(size)", data=df).fit()))      # C(size) row: 2, 162.87, 81.43, 4.094, 0.028
+# Long format: one row per crash test, one column for the factor (what ols expects)
+df = pd.DataFrame({"y": [44, 43, 44, 54, 38, 43, 42, 45, 44, 50,     # compact
+                         41, 49, 43, 41, 47, 42, 37, 43, 44, 34,     # midsize
+                         32, 37, 38, 45, 37, 33, 38, 45, 43, 42],    # large
+                   "size": np.repeat(["compact", "midsize", "large"], 10)})
+# Manual: n_i, mean_i, s_i^2 per group, then Formulas 12-2 and 12-3
+grp = df.groupby("size")["y"].agg(["count", "mean", "var"])
+N, k = len(df), len(grp)
+ss_tr = (grp["count"] * (grp["mean"] - df["y"].mean()) ** 2).sum()  # 162.87, between
+ss_err = ((grp["count"] - 1) * grp["var"]).sum()                     # 537.0, within
+F = (ss_tr / (k - 1)) / (ss_err / (N - k))                           # 81.43 / 19.89 = 4.094
+p = stats.f.sf(F, k - 1, N - k)                                      # 0.028, right tail only
+# statsmodels: ANOVA is a regression of y on the k - 1 dummies that C() builds
+model = ols("y ~ C(size)", data=df).fit()
+print(anova_lm(model))   # C(size) row: df 2, SS 162.87, MS 81.43, F 4.094, P 0.028
+print(model.params)      # Intercept 44.7 = compact mean; large -5.7, midsize -2.6 = gaps
 ```
 
 ## In ML
