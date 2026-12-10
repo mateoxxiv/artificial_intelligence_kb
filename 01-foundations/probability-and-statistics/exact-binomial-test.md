@@ -8,6 +8,7 @@ related:
   - "[[p-value]]"
   - "[[normal-approximation-to-binomial]]"
   - "[[identifying-unusual-results]]"
+  - "[[sign-test]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §8-3 Parte 2 (Ejemplo 4)"

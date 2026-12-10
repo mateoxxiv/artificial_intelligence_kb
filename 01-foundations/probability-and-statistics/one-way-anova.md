@@ -14,6 +14,7 @@ related:
   - "[[choosing-a-hypothesis-test]]"
   - "[[experimental-design-principles]]"
   - "[[kruskal-wallis-test]]"
+  - "[[two-way-anova]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §12-2 (ANOVA de un factor; Requisitos, Ejemplo 1 con Tabla 12-1, Figura 12-2, Tabla 12-2, Fórmulas 12-1 a 12-8)"

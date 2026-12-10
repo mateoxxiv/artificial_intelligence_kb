@@ -56,7 +56,10 @@ $$\chi^2_k=\textstyle\sum_{i=1}^k Z_i^2,\qquad t_k=\dfrac{Z}{\sqrt{\chi^2_k/k}},
 | Two means, independent | $(\bar x_1-\bar x_2)/\sqrt{s_1^2/n_1+s_2^2/n_2}$ | t, Welch ν or min(n₁−1, n₂−1) | L / R / 2 | [[two-mean-t-test]] |
 | Two means, σ₁ = σ₂ | uses pooled $s_p^2$ | t, n₁ + n₂ − 2 | L / R / 2 | [[pooled-two-mean-t-test]] |
 | Two means, paired | $\bar d/(s_d/\sqrt n)$ | t, n − 1 (pairs) | L / R / 2 | [[paired-t-test]] |
+| Median, paired median, or p = 0.5 (no normality) | x = less frequent sign | Bin(n, ½): Table A-7 if n ≤ 25, else z | L (one-tailed) / 2 | [[sign-test]] |
+| Paired median or one median, using magnitudes (no normality) | T = smaller signed-rank sum | Table A-8 if n ≤ 30, else z | L (one-tailed) / 2 | [[wilcoxon-signed-ranks-test]] |
 | Three or more means | MS_tr / MS_err | F, (k − 1, N − k) | R | [[one-way-anova]] |
+| Means across two factors | MS_effect / MS_err (interaction first) | F, (effect df, ab(n − 1)) | R | [[two-way-anova]] |
 | Two variances | $s_1^2/s_2^2$, larger on top | F, (n₁ − 1, n₂ − 1) | R (α/2 if two-sided) | [[f-test-for-two-variances]] |
 | Correlation ρ = 0 | $r\sqrt{(n-2)/(1-r^2)}$ | t, n − 2 | 2 (usually) | [[correlation-hypothesis-test]] |
 | Regression, all β = 0 | MSR / MSE | F, (k, n − k − 1) | R | [[multiple-regression]] |

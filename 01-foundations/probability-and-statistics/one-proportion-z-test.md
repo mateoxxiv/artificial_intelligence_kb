@@ -10,6 +10,8 @@ related:
   - "[[confidence-interval-for-proportion]]"
   - "[[exact-binomial-test]]"
   - "[[binomial-distribution-requirements]]"
+  - "[[binomial-mean-and-variance]]"
+  - "[[sign-test]]"
 domain: probability
 sources:
   - "Triola, Estadística 11e, §8-3 Parte 1 (Ejemplos 1–3; Fundamentos del estadístico de prueba)"
@@ -27,8 +29,15 @@ Under H0 the count of successes is binomial. When $n$ is large enough, that bino
 
 **Requirements** — (1) simple random sample; (2) binomial conditions: fixed $n$, independent trials, two outcomes, constant $p$ ([[binomial-distribution-requirements]]); (3) $np \ge 5$ and $nq \ge 5$, using the **claimed** $p$, not $\hat p$.
 
-**Where the statistic comes from** — the [[normal-approximation-to-binomial]] gives $z = (x - np)/\sqrt{npq}$. Divide top and bottom by $n$ and write $\hat p = x/n$:
-$$z = \frac{x/n - p}{\sqrt{npq}/n} = \frac{\hat p - p}{\sqrt{pq/n}}$$
+**Where the statistic comes from** — under H0 the count of successes is $X \sim \text{Bin}(n, p)$, with mean $\mu = np$ and standard deviation $\sigma = \sqrt{npq}$ ([[binomial-mean-and-variance]]). The [[normal-approximation-to-binomial]] treats $X$ as $N(np, npq)$, so $z = (x - \mu)/\sigma = (x - np)/\sqrt{npq}$. Dividing $X$ by the constant $n$ divides its mean and SD by $n$ too, so $\hat p = X/n$ has mean $p$ and SD $\sqrt{npq}/n = \sqrt{pq/n}$, the **standard error of $\hat p$**. Same z on two scales:
+$$z = \underbrace{\frac{x - np}{\sqrt{npq}}}_{\text{count scale}} = \frac{x/n - p}{\sqrt{npq}/n} = \underbrace{\frac{\hat p - p}{\sqrt{pq/n}}}_{\text{proportion scale}}$$
+
+| Scale | Variable | Mean | SD |
+|---|---|---|---|
+| Count | $X$ | $np$ | $\sqrt{npq}$ |
+| Proportion | $\hat p = X/n$ | $p$ | $\sqrt{pq/n}$ |
+| Sign test ($p = q = ½$) | $X$ | $n/2$ | $\sqrt{n}/2$ ([[sign-test]]) |
+
 No [[continuity-correction]]: with large $n$ its effect is tiny.
 
 **Getting $x$ from a percentage** — 55% of 104 is 57.2, so $x = 57$ (round to a whole count). Then use $\hat p = 57/104 = 0.548$, not 0.55.

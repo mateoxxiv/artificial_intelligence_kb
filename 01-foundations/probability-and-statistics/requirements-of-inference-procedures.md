@@ -53,6 +53,9 @@ A test statistic is only useful if you know its distribution under H0. The requi
 | μ₁ − μ₂: [[two-mean-t-test]] | 2 independent SRS | both normal **or** both n > 30 | Yes (mild) |
 | [[pooled-two-mean-t-test]] | same as above + σ₁ = σ₂ | same | Yes, unless unequal n *and* unequal σ |
 | μ₁ = … = μₖ: [[one-way-anova]] | k independent SRS, one factor | all ≈ normal (else [[kruskal-wallis-test]]), equal σ | Yes (mild); equal σ can vary up to 9× in variance with equal n (Box) |
+| Median, paired median or p = 0.5: [[sign-test]] | SRS only | none (distribution-free); n > 25 for the z version | n/a (only signs are used) |
+| Paired median or one median: [[wilcoxon-signed-ranks-test]] | SRS of pairs (or of values vs. a claimed median) | differences ≈ **symmetric**; no normality; n > 30 for the z version | Yes to outliers (ranks); not to strong skew |
+| Row, column and interaction effects: [[two-way-anova]] | independent SRS, two factors, **balanced** (equal n per cell) | each cell ≈ normal, equal σ | Yes (mild); with n = 1 per cell, no interaction must be assumed |
 | μ_d: [[paired-t-test]] | SRS of matched pairs (dependent samples) | differences normal **or** pairs n > 30 | Yes (mild) |
 | σ: [[chi-squared-test-for-variance]] | SRS | **strictly** normal, any n | **No** |
 | σ₁/σ₂: [[f-test-for-two-variances]] | 2 independent SRS | **both strictly** normal | **No** |
