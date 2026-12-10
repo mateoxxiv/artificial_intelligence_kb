@@ -3,6 +3,7 @@ tags:
   - status/seed
   - probability
 related:
+  - "[[wilcoxon-signed-rank-distribution]]"
   - "[[rank-transformation]]"
   - "[[sign-test]]"
   - "[[paired-t-test]]"
@@ -45,34 +46,11 @@ The [[sign-test]] counts only who won each pair. Wilcoxon also asks **by how muc
 | 7 | n ≤ 30: T with Table A-8. n > 30: z (below) | critical value 6 (α = 0.05, two-tailed) |
 | 8 | Reject if **T ≤ critical value**; one-tailed tests treated as left-tailed, as in the [[sign-test]] | 5 ≤ 6, so reject: students gained weight |
 
-**Where the z comes from (n > 30).** The ranks sum to n(n + 1)/2 (45 here), so under H0 each side should get about n(n + 1)/4 (22.5). More precisely, rank i joins the + sum with probability ½, independently: T⁺ = Σ i·Bᵢ with Bᵢ ~ Bernoulli(½). So E = Σ i/2 = n(n + 1)/4 and Var = Σ i²/4 = n(n + 1)(2n + 1)/24:
+**Decision rule (step 7).** The ranks sum to n(n + 1)/2 (45 here), so under H0 each side should get about n(n + 1)/4 (22.5). The further T falls below that, the stronger the evidence.
+- **n ≤ 30**: Table A-8, which tabulates the [[wilcoxon-signed-rank-distribution]]. Reject if T ≤ the critical value.
+- **n > 30**: that distribution is close to normal, with the mean and SD derived in the distribution note:
 $$z=\frac{T-\frac{n(n+1)}{4}}{\sqrt{\frac{n(n+1)(2n+1)}{24}}}$$
-**The Wilcoxon signed-rank distribution (behind Table A-8).** Triola never names it. It is neither binomial (coin i adds i, not 1) nor normal (only approximately, for large n). Under H0 all 2ⁿ sign patterns are equally likely, so
-$$P(T^+=s)=\frac{c_n(s)}{2^n},\qquad c_n(s)=c_{n-1}(s)+c_{n-1}(s-n),\quad c_0(0)=1,$$
-where $c_n(s)$ counts the subsets of the ranks {1, …, n} that sum to s. The recursion says "rank n is either out of the + sum or in it". Equivalently, $c_n(s)$ is the coefficient of $x^s$ in $\prod_{i=1}^{n}(1+x^i)$. For n = 3, the subsets {}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3} sum to 0, 1, 2, 3, 3, 4, 5, 6, so the counts for s = 0…6 are 1, 1, 1, 2, 1, 1, 1, out of 8.
-
-| Shape feature | Value | Why |
-|---|---|---|
-| Support | s = 0, 1, …, n(n + 1)/2 | from all signs − to all signs + |
-| Symmetry | about n(n + 1)/4 | flipping every sign turns T⁺ = s into n(n + 1)/2 − s |
-| Mean, SD | n(n + 1)/4 and √(n(n + 1)(2n + 1)/24) | from T⁺ = Σ i·Bᵢ |
-| Small n | a lumpy plateau. n = 4: counts 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1 | few patterns spread over many sums |
-| Growing n | bell-shaped, tending to the normal (CLT for a sum of independent terms) | n = 10: 56 values, peak 0.039 at 27–28; P(T ≤ 8) is 0.0244 exact vs. 0.0264 normal |
-| Ties | the exact pmf assumes **no** ties | mean ranks like 2.5 fall between support points, so the table is approximate then |
-
-```python
-import numpy as np
-def wilcoxon_pmf(n):                                 # P(T+ = s), s = 0..n(n+1)/2
-    c = np.zeros(n * (n + 1) // 2 + 1); c[0] = 1     # c_0: only the empty sum, 0
-    for i in range(1, n + 1):
-        c[i:] = c[i:] + c[:-i]                       # c_i(s) = c_{i-1}(s) + c_{i-1}(s - i)
-    return c / 2**n
-p = wilcoxon_pmf(10); cdf = np.cumsum(p)
-print(np.allclose(p, p[::-1]), cdf[8])               # True (symmetric), 0.0244
-print(max(np.where(cdf <= 0.025)[0]))                # 8 = Table A-8 for n = 10, two-tailed 0.05
-```
-
-Table A-8 lists the largest c with P(T ≤ c) ≤ α/2 from this pmf, or the value whose tail is closest to α/2. For n = 9, P(T ≤ 5) = 0.0195 and P(T ≤ 6) = 0.0273. A strict α/2 = 0.025 cutoff would be **5**. Triola's Table A-8 prints 6, so "reject if T ≤ 6" actually has α ≈ 0.055. T = 5 rejects under either rule.
+For n = 9 Triola's Table A-8 prints 6. The exact strict cutoff is 5, so "reject if T ≤ 6" has α ≈ 0.055 ([[wilcoxon-signed-rank-distribution]]). T = 5 rejects under either rule.
 
 **Same data, three tests (weights).** Sign test: P = 0.180, fail to reject. **Wilcoxon: P = 0.043, reject.** Paired t: P = 0.032, reject. Ranks recover most of the magnitude information that the signs discard (efficiency 0.95 vs. 0.63, the asymptotic values 3/π and 2/π).
 
@@ -106,6 +84,6 @@ print(round(z, 2))                               # -2.07 (only for n > 30; shown
 
 **Basic**: Differences 3, −1, 4, −2, 5, 6. Compute the signed ranks, T⁺, T⁻ and T, and check that T⁺ + T⁻ = n(n + 1)/2.
 
-**Intermediate**: Derive E[T⁺] = n(n + 1)/4 and Var(T⁺) = n(n + 1)(2n + 1)/24 from T⁺ = Σ i·Bᵢ. Then use z for Triola's temperature numbers.
+**Intermediate**: One-median use: test H0 median = 50 for 41, 56, 62, 38, 70, 65, 59, 68 at α = 0.05, two-tailed. Find d, the ties, T and n, and decide with Table A-8. (Answer: T = 7, n = 8, critical value 4, so fail to reject.)
 
 **Advanced**: Why does the median test need the symmetry requirement when the sign test does not? Build a skewed population with median 0 where Wilcoxon rejects too often.
