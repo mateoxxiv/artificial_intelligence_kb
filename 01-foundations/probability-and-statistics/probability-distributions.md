@@ -11,6 +11,7 @@ related:
   - "[[exponential-distribution]]"
   - "[[beta-distribution]]"
   - "[[dirichlet-distribution]]"
+  - "[[distributions-in-triola]]"
 domain: probability
 sources:
   - "https://www.youtube.com/watch?v=zeJD6dqJ5lo"

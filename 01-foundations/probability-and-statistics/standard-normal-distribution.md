@@ -26,6 +26,15 @@ Every normal curve is fixed by just two numbers, the mean $\mu$ and the standard
 
 The horizontal axis is **z-scores** (distances, measured in SDs). The body of the table holds **areas** (probabilities). Triola's main warning: **don't mix up z-scores and areas.**
 
+**Tiny example: why one table works for every normal.** Ana scores 80 on test A (μ = 70, σ = 5). Ben scores 85 on test B (μ = 80, σ = 10). Both tests are normal. Who did better? The raw scores can't tell you, because the two curves have different centers and widths. Convert each score to z, and both land on the same N(0, 1) curve:
+
+| Test | Score | μ | σ | z = (score − μ)/σ | Area to the left, Φ(z) |
+|---|---|---|---|---|---|
+| A | 80 | 70 | 5 | 10/5 = **2.0** | 0.9772 |
+| B | 85 | 80 | 10 | 5/10 = **0.5** | 0.6915 |
+
+Ana is 2 SDs above her mean and beats about 97.7% of her class. Ben is only half an SD above his and beats about 69.1%. So the smaller raw score is the better result. Both answers came from the same table. Note the two columns: 2.0 and 0.5 are z-scores (distances), while 0.9772 and 0.6915 are areas (probabilities).
+
 ## Mechanics
 
 $$\phi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}, \qquad \Phi(z)=P(Z<z)=\int_{-\infty}^{z}\phi(t)\,dt$$

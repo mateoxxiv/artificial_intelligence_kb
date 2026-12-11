@@ -4,6 +4,7 @@ tags:
   - probability
 related:
   - "[[requirements-of-inference-procedures]]"
+  - "[[distributions-in-triola]]"
   - "[[choosing-a-two-means-method]]"
   - "[[test-statistic]]"
   - "[[one-tailed-vs-two-tailed-tests]]"
@@ -58,6 +59,7 @@ $$\chi^2_k=\textstyle\sum_{i=1}^k Z_i^2,\qquad t_k=\dfrac{Z}{\sqrt{\chi^2_k/k}},
 | Two means, paired | $\bar d/(s_d/\sqrt n)$ | t, n − 1 (pairs) | L / R / 2 | [[paired-t-test]] |
 | Median, paired median, or p = 0.5 (no normality) | x = less frequent sign | Bin(n, ½): Table A-7 if n ≤ 25, else z | L (one-tailed) / 2 | [[sign-test]] |
 | Paired median or one median, using magnitudes (no normality) | T = smaller signed-rank sum | Table A-8 if n ≤ 30, else z | L (one-tailed) / 2 | [[wilcoxon-signed-ranks-test]] |
+| Two independent medians (no normality, or ordinal data) | $z=(R-\mu_R)/\sigma_R$, R = rank sum of sample 1 | z (each n > 10) | L / R / 2 | [[wilcoxon-rank-sum-test]] |
 | Three or more means | MS_tr / MS_err | F, (k − 1, N − k) | R | [[one-way-anova]] |
 | Means across two factors | MS_effect / MS_err (interaction first) | F, (effect df, ab(n − 1)) | R | [[two-way-anova]] |
 | Two variances | $s_1^2/s_2^2$, larger on top | F, (n₁ − 1, n₂ − 1) | R (α/2 if two-sided) | [[f-test-for-two-variances]] |

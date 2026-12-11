@@ -25,6 +25,16 @@ Each squared standardized value $(x-\mu)^2/\sigma^2$ is a small, non-negative qu
 
 It matters for variance because $s^2$ is exactly such a sum (divided by $n-1$). Its distribution, unlike $\bar{x}$'s, is skewed and bounded at zero, so the usual "estimate ± margin" recipe with a symmetric critical value does not work.
 
+**Tiny example: why χ² piles up near 0 and has a long right tail.** Take one z score and square it. A z between −1 and 1 is common, and its square lands between 0 and 1. A z beyond ±2 is rare, but its square is above 4.
+
+| z falls in | z² falls in | Chance |
+|---|---|---|
+| −1 to 1 | 0 to 1 | ≈ 68% |
+| 1 to 2 (either sign) | 1 to 4 | ≈ 27% |
+| beyond ±2 | above 4 | ≈ 5% |
+
+So χ² with k = 1 is crowded just above 0 (its median is only 0.45), and a few big squares stretch the right tail. Squaring also folds −1.2 and +1.2 onto the same 1.44, so negatives never appear. Each z² averages exactly 1, so a sum of k squares averages k. Example: z = 0.5, −1.2, 0.3 gives 0.25 + 1.44 + 0.09 = 1.78, one draw of χ² with k = 3, whose mean is 3.
+
 ## Mechanics
 
 Let $Z_1, \dots, Z_k$ be independent standard normal variables. Then

@@ -24,6 +24,14 @@ sources:
 
 The [[sign-test]] flips n coins and **counts** heads, which gives the [[binomial-distribution]]. The Wilcoxon test flips the same coins, but coin i is worth **i points**. Flipping heads on coin 9 adds 9, on coin 1 only 1. The total T⁺ can be anything from 0 (all tails) to 1 + 2 + … + n (all heads). Many sign patterns reach middle totals and only one reaches each extreme, so the extremes are rare. That rarity is what Table A-8 measures. Triola prints the table but never names the distribution behind it, because before computers it could only be counted, not written as a formula.
 
+**Tiny example: why the extremes are rare.** Take n = 3, so the ranks are 1, 2, 3. Each rank gets a + or − sign by a fair coin, which gives 2³ = 8 equally likely patterns. T⁺ adds up the ranks that got a +:
+
+| Signs on ranks 1, 2, 3 | − − − | + − − | − + − | − − + | + + − | + − + | − + + | + + + |
+|---|---|---|---|---|---|---|---|---|
+| T⁺ | **0** | 1 | 2 | 3 | 3 | 4 | 5 | **6** |
+
+Only one pattern (all −) gives T⁺ = 0, and only one (all +) gives 6. So each extreme has probability 1/8. The middle value 3 has two routes: rank 3 alone, or ranks 1 and 2 together. As n grows, the middle sums gain many routes, but each extreme keeps exactly one. For n = 10, T⁺ = 0 has probability 1/1024 ≈ 0.001, against 0.039 at the peak. The "n = 3 by hand" counts and the recursion in Mechanics do this counting for any n. With n = 3, even the most extreme result has a two-tailed P-value of 2/8 = 0.25, so no n = 3 sample can reject H0 at α = 0.05.
+
 ## Mechanics
 
 **Model.** T⁺ = Σᵢ i·Bᵢ, with Bᵢ ~ Bernoulli(½) independent, for ranks without ties. All 2ⁿ sign patterns are equally likely.

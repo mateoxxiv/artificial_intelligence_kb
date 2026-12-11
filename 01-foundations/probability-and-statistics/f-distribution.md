@@ -24,6 +24,16 @@ sources:
 
 Draw two samples from normal populations with the **same** σ and divide one sample variance by the other. Each $s^2$ is a noisy estimate of the same σ², so the ratio wobbles around 1. It can't go below 0, but it can shoot far above 1 when the bottom variance happens to come out small. That is why the curve has a long right tail. Repeat the experiment many times and the histogram of $s_1^2/s_2^2$ is the F distribution. Small samples give noisy variances and a wide F. Large samples give a curve pinched tightly around 1.
 
+**Tiny example: why F is never negative, sits near 1 and leans right.** Take three samples of size 3. A = 2, 4, 6 and B = 3, 5, 7 both have s² = 4. C = 1, 4, 7 has s² = 9.
+
+| Ratio | F | Reading |
+|---|---|---|
+| A / B = 4 / 4 | 1 | same spread: F sits at 1 |
+| A / C = 4 / 9 | 0.44 | top spread smaller: F is squeezed between 0 and 1 |
+| C / A = 9 / 4 | 2.25 | top spread bigger: F is free to run past 1 |
+
+Rows 2 and 3 are the same disagreement, just flipped (2.25 = 1/0.44). Yet 0.44 sits only 0.56 below 1, while 2.25 sits 1.25 above it. Every "smaller on top" case is packed into the short stretch from 0 to 1. Every "bigger on top" case spreads over the endless stretch from 1 to ∞. That is the long right tail. Both variances are squares, so neither they nor their ratio can be negative. With equal σ, "top bigger" and "bottom bigger" are equally likely, so half of all F values fall below 1 when both df are equal.
+
 ## Mechanics
 
 For normal data, $(n_i-1)s_i^2/\sigma_i^2 \sim \chi^2_{n_i-1}$ ([[chi-squared-distribution]]). Divide each χ² by its df to get $s_i^2/\sigma_i^2$, then take the ratio. If the samples are independent:

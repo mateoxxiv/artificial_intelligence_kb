@@ -29,6 +29,16 @@ The Normal distribution is the natural shape when many independent random influe
 
 The bell shape comes from one principle: maximize entropy (spread probability as widely as possible) subject to having a fixed mean and variance. The Normal distribution is the unique solution.
 
+**Tiny example: why sums of dice turn into a bell.** Roll some dice, add them up, and count how many ways each total can happen.
+
+| Dice | Totals | Ways to get each total | Shape |
+|---|---|---|---|
+| 1 | 1 to 6 | 1, 1, 1, 1, 1, 1 (of 6) | flat |
+| 2 | 2 to 12 | 1, 2, 3, 4, 5, **6**, 5, 4, 3, 2, 1 (of 36) | triangle |
+| 3 | 3 to 18 | 1, 3, 6, 10, 15, 21, 25, **27, 27**, 25, 21, 15, 10, 6, 3, 1 (of 216) | already a bell |
+
+The middle wins because it can be built in many ways. A total of 3 needs every die to show 1 (one way). A total of 10 lets high and low dice cancel out (27 ways). With 3 dice, μ = 10.5 and σ ≈ 2.96. Totals 8 to 13 (within 1σ) cover 146/216 ≈ 67.6%, and totals 5 to 16 (within 2σ) cover 208/216 ≈ 96.3%. Only three small influences, and the 68-95 rule is already almost there.
+
 ## Mechanics
 
 **PDF** (motivated by e^{−x²} → add center μ and scale σ → normalize):

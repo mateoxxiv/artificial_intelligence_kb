@@ -24,6 +24,18 @@ You have a finite pile with two kinds of things — say 2 defective altimeters a
 
 Contrast with the [[binomial-distribution|binomial]]: there, each trial is independent (you replace, or the pool is effectively infinite). Same question — "how many successes in $n$ draws?" — the *only* difference is replacement. When the population is huge relative to your sample, the two nearly coincide (the pool barely shrinks); when it's small, you must use hypergeometric.
 
+**Tiny example: why not putting back changes the probabilities.** A box has 2 red and 2 blue chips (N = 4, K = 2). Draw n = 2 and count the reds. The first chip is red with chance ½. If you put it back, the second is red with chance ½ again. If you keep it, the box now has 1 red and 2 blue, so the second is red with chance only ⅓.
+
+| Reds drawn x | With replacement (binomial) | Without replacement (hypergeometric) |
+|---|---|---|
+| 0 | ½ × ½ = 1/4 | ½ × ⅓ = 1/6 |
+| 1 | 1/2 | 2/3 |
+| 2 | ½ × ½ = 1/4 | ½ × ⅓ = 1/6 |
+| Mean | 1 | 1 |
+| Variance | 0.5 | 1/3 |
+
+Without replacement, each red you take makes the next red less likely, so the box pushes you toward a mix: "one of each" rises from 1/2 to 2/3. The mean stays 1, but the spread shrinks. The variance 1/3 is the binomial 0.5 times (N − n)/(N − 1) = 2/3, the finite population correction.
+
 ## Mechanics
 
 Population of $N$ items, of which $K$ are "successes." Draw $n$ without replacement; $x$ = number of successes drawn:

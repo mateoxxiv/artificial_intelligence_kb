@@ -25,6 +25,15 @@ Dividing by the true σ gives a clean yardstick. Dividing by s is a noisier yard
 
 The question it answers is "how far can the sample mean be from μ, measured in standard errors, when I only have s?" It matters because using z there would make intervals too narrow and overstate your confidence.
 
+**Tiny example: why a small s makes the tails heavy.** The population is normal with μ = 50 and σ = 10. You draw n = 3 values and get 52, 53, 54. Then x̄ = 53, but s = 1, far below the true σ = 10, just by luck. The same sample gives two very different statistics:
+
+| Divide by | Statistic | Reading |
+|---|---|---|
+| σ = 10 (true) | z = 3/(10/√3) ≈ 0.52 | an ordinary sample |
+| s = 1 (estimated) | t = 3/(1/√3) ≈ 5.20 | looks extreme |
+
+This luck is not rare. With n = 3, about 22% of samples have s < σ/2. Each time, t grows to more than twice z. These blown-up values fill the tails, so with ν = 2 about 19% of t values land beyond ±1.96 (not 5%). The cutoff has to move out: t₀.₀₂₅ = 4.303 for ν = 2, 2.228 for ν = 10, 2.042 for ν = 30, and z₀.₀₂₅ = 1.960. A bigger n means s rarely misses σ by much, so t gets close to z.
+
 ## Mechanics
 
 Start with the known-σ case. If the population is normal, Z = (x̄ − μ)/(σ/√n) is exactly standard normal. Replace σ with s:

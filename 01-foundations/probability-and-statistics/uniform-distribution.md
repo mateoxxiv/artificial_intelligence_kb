@@ -24,6 +24,18 @@ sources:
 
 Triola uses it as a teaching bridge before the normal. The normal's bell is hard to measure, but the *principle* is identical: find the area of the region you care about.
 
+**Tiny example: probability = width × height.** The bus comes at a random moment in the next 10 minutes, any moment equally likely. Draw a flat rectangle from 0 to 10. Its total area must be 1, and its width is 10, so its height must be 1/10 = 0.1.
+
+| Question | Width | × Height | = Probability |
+|---|---|---|---|
+| wait less than 3 min | 3 | 0.1 | 0.3 |
+| wait between 4 and 6 min | 2 | 0.1 | 0.2 |
+| wait more than 8 min | 2 | 0.1 | 0.2 |
+| wait exactly 5 min | 0 | 0.1 | 0 |
+| wait between 0 and 10 min | 10 | 0.1 | 1 |
+
+Only the width matters, not where the slice sits: 4 to 6 and 8 to 10 have the same chance. A single exact moment has width 0, so its probability is 0. The average wait is the middle of the range, 5 minutes.
+
 ## Mechanics
 
 $X \sim U(a,b)$ has [[probability-density-function|density]]

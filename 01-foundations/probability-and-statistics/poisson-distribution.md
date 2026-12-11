@@ -25,6 +25,17 @@ Poisson answers: "I know events arrive at an average rate of λ per hour. How li
 
 The key diagnostic: in Poisson data, the mean should equal the variance. If your count data has variance much greater than mean (overdispersion), Poisson is the wrong model.
 
+**Tiny example: a rare event is many tiny chances, and that forces mean = variance.** A shop gets 2 customers per hour on average. Cut the hour into n small slices, and say each slice has a chance 2/n of one customer. The count is then Binomial(n, 2/n): the mean is always n × 2/n = 2, and the variance is n × p × (1 − p) = 2 × (1 − p).
+
+| Slices n | Chance per slice p | P(0 customers) | Mean | Variance |
+|---|---|---|---|---|
+| 6 (10 minutes) | 1/3 | 0.0878 | 2 | 1.333 |
+| 60 (minutes) | 1/30 | 0.1308 | 2 | 1.933 |
+| 3600 (seconds) | 1/1800 | 0.1353 | 2 | 1.999 |
+| Poisson(2) | → 0 | e⁻² ≈ 0.1353 | 2 | 2 |
+
+The thinner the slices, the smaller p, so the factor (1 − p) gets close to 1 and the variance climbs up to the mean. In the limit, the binomial becomes Poisson(2) and mean = variance = 2 exactly. That is why the one parameter λ is both the mean and the variance.
+
 ## Mechanics
 
 **PMF** (derived from Binomial limit: n→∞, p→0, np=λ):

@@ -39,6 +39,17 @@ Binomial is the answer to: "I flip a coin n times, each with probability p of he
 
 Put together: $P(k)=\underbrace{C(n,k)}_{\text{how many ways}}\cdot\underbrace{p^k q^{n-k}}_{\text{one way}}$. Drop the $C(n,k)$ and you undercount the arrangements (the classic mistake); drop $p^k q^{n-k}$ and you count paths without weighting how likely each is.
 
+**Tiny example: where the 1, 3, 3, 1 comes from.** Flip a fair coin 3 times. There are only 2 × 2 × 2 = 8 possible rows. Write them all down and sort them by the number of heads:
+
+| Heads k | Rows | Count = C(3,k) | P(k), fair coin |
+|---|---|---|---|
+| 0 | TTT | 1 | 1/8 |
+| 1 | HTT, THT, TTH | 3 | 3/8 |
+| 2 | HHT, HTH, THH | 3 | 3/8 |
+| 3 | HHH | 1 | 1/8 |
+
+Each row has probability ½ × ½ × ½ = 1/8, so P(k) is just (count) × 1/8. The counts 1, 3, 3, 1 are exactly C(3,0), C(3,1), C(3,2), C(3,3). They add up to 8 = 2³. Now make the coin unfair, p = 0.6. Each 2-heads row still has the same probability, 0.6 × 0.6 × 0.4 = 0.144, so P(2) = 3 × 0.144 = 0.432. The average number of heads for the fair coin is 0 × 1/8 + 1 × 3/8 + 2 × 3/8 + 3 × 1/8 = 12/8 = 1.5, which is n × p = 3 × ½.
+
 ## Mechanics
 
 **Prerequisite:** the procedure must first pass the four [[binomial-distribution-requirements|binomial requirements]] (fixed n, independent trials, two categories, constant p). Only then does the formula apply.
